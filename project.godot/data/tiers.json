@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Common", "fraction": 0.10, "base_pts": 200 },
+  { "id": 2, "name": "Uncommon", "fraction": 0.14, "base_pts": 420 },
+  { "id": 3, "name": "Rare", "fraction": 0.18, "base_pts": 680 },
+  { "id": 4, "name": "Deep Cut", "fraction": 0.24, "base_pts": 880 },
+  { "id": 5, "name": "One-in-a-Million", "fraction": 0.30, "base_pts": 1000 }
+]

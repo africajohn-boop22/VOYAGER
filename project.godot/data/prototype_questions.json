@@ -1,0 +1,315 @@
+[
+  {
+    "id": "geo_south_america_01",
+    "family": "Geography",
+    "prompt": "Name a country in South America.",
+    "entities": [
+      { "label": "Brazil", "norm": "brazil", "aliases": [], "tier": 1, "rank": 1 },
+      { "label": "Argentina", "norm": "argentina", "aliases": [], "tier": 1, "rank": 2 },
+      { "label": "Colombia", "norm": "colombia", "aliases": [], "tier": 1, "rank": 3 },
+      { "label": "Peru", "norm": "peru", "aliases": [], "tier": 1, "rank": 4 },
+      { "label": "Chile", "norm": "chile", "aliases": [], "tier": 1, "rank": 5 },
+      { "label": "Venezuela", "norm": "venezuela", "aliases": [], "tier": 2, "rank": 6 },
+      { "label": "Ecuador", "norm": "ecuador", "aliases": [], "tier": 2, "rank": 7 },
+      { "label": "Bolivia", "norm": "bolivia", "aliases": [], "tier": 2, "rank": 8 },
+      { "label": "Paraguay", "norm": "paraguay", "aliases": [], "tier": 3, "rank": 9 },
+      { "label": "Uruguay", "norm": "uruguay", "aliases": [], "tier": 3, "rank": 10 },
+      { "label": "Guyana", "norm": "guyana", "aliases": [], "tier": 4, "rank": 11 },
+      { "label": "Suriname", "norm": "suriname", "aliases": [], "tier": 4, "rank": 12 },
+      { "label": "French Guiana", "norm": "french guiana", "aliases": [], "tier": 5, "rank": 13 }
+    ]
+  },
+  {
+    "id": "geo_asia_01",
+    "family": "Geography",
+    "prompt": "Name a country in Asia.",
+    "entities": [
+      { "label": "China", "norm": "china", "aliases": ["prc"], "tier": 1, "rank": 1 },
+      { "label": "India", "norm": "india", "aliases": [], "tier": 1, "rank": 2 },
+      { "label": "Japan", "norm": "japan", "aliases": [], "tier": 1, "rank": 3 },
+      { "label": "Russia", "norm": "russia", "aliases": ["russian federation"], "tier": 1, "rank": 4 },
+      { "label": "South Korea", "norm": "south korea", "aliases": ["korea"], "tier": 2, "rank": 5 },
+      { "label": "Indonesia", "norm": "indonesia", "aliases": [], "tier": 2, "rank": 6 },
+      { "label": "Saudi Arabia", "norm": "saudi arabia", "aliases": [], "tier": 2, "rank": 7 },
+      { "label": "Thailand", "norm": "thailand", "aliases": [], "tier": 3, "rank": 8 },
+      { "label": "Vietnam", "norm": "vietnam", "aliases": [], "tier": 3, "rank": 9 },
+      { "label": "Pakistan", "norm": "pakistan", "aliases": [], "tier": 3, "rank": 10 },
+      { "label": "Kazakhstan", "norm": "kazakhstan", "aliases": [], "tier": 4, "rank": 11 },
+      { "label": "Bhutan", "norm": "bhutan", "aliases": [], "tier": 4, "rank": 12 },
+      { "label": "Timor-Leste", "norm": "timor-leste", "aliases": ["east timor"], "tier": 5, "rank": 13 },
+      { "label": "Brunei", "norm": "brunei", "aliases": [], "tier": 5, "rank": 14 }
+    ]
+  },
+  {
+    "id": "geo_europe_rivers_01",
+    "family": "Geography",
+    "prompt": "Name a river in Europe.",
+    "entities": [
+      { "label": "Danube", "norm": "danube", "aliases": [], "tier": 1, "rank": 1 },
+      { "label": "Rhine", "norm": "rhine", "aliases": [], "tier": 1, "rank": 2 },
+      { "label": "Thames", "norm": "thames", "aliases": [], "tier": 1, "rank": 3 },
+      { "label": "Seine", "norm": "seine", "aliases": [], "tier": 2, "rank": 4 },
+      { "label": "Volga", "norm": "volga", "aliases": [], "tier": 2, "rank": 5 },
+      { "label": "Loire", "norm": "loire", "aliases": [], "tier": 3, "rank": 6 },
+      { "label": "Elbe", "norm": "elbe", "aliases": [], "tier": 3, "rank": 7 },
+      { "label": "Rhone", "norm": "rhone", "aliases": [], "tier": 3, "rank": 8 },
+      { "label": "Douro", "norm": "douro", "aliases": [], "tier": 4, "rank": 9 },
+      { "label": "Tagus", "norm": "tagus", "aliases": ["tejo"], "tier": 4, "rank": 10 },
+      { "label": "Po", "norm": "po", "aliases": [], "tier": 4, "rank": 11 },
+      { "label": "Oder", "norm": "oder", "aliases": [], "tier": 4, "rank": 12 },
+      { "label": "Ural", "norm": "ural", "aliases": [], "tier": 5, "rank": 13 },
+      { "label": "Dnieper", "norm": "dnieper", "aliases": [], "tier": 5, "rank": 14 }
+    ]
+  },
+  {
+    "id": "ent_ghibli_01",
+    "family": "Entertainment",
+    "prompt": "Name a Studio Ghibli film.",
+    "entities": [
+      { "label": "Spirited Away", "norm": "spirited away", "aliases": [], "tier": 1, "rank": 1 },
+      { "label": "My Neighbor Totoro", "norm": "my neighbor totoro", "aliases": ["totoro"], "tier": 1, "rank": 2 },
+      { "label": "Princess Mononoke", "norm": "princess mononoke", "aliases": ["mononoke"], "tier": 1, "rank": 3 },
+      { "label": "Howl's Moving Castle", "norm": "howl's moving castle", "aliases": ["howls moving castle"], "tier": 2, "rank": 4 },
+      { "label": "Ponyo", "norm": "ponyo", "aliases": [], "tier": 2, "rank": 5 },
+      { "label": "Castle in the Sky", "norm": "castle in the sky", "aliases": ["laputa"], "tier": 3, "rank": 6 },
+      { "label": "The Wind Rises", "norm": "the wind rises", "aliases": [], "tier": 3, "rank": 7 },
+      { "label": "The Tale of the Princess Kaguya", "norm": "the tale of the princess kaguya", "aliases": ["princess kaguya"], "tier": 4, "rank": 8 },
+      { "label": "Pom Poko", "norm": "pom poko", "aliases": [], "tier": 5, "rank": 9 },
+      { "label": "Ocean Waves", "norm": "ocean waves", "aliases": [], "tier": 5, "rank": 10 }
+    ]
+  },
+  {
+    "id": "ent_best_picture_01",
+    "family": "Entertainment",
+    "prompt": "Name a Best Picture Oscar winner.",
+    "entities": [
+      { "label": "Titanic", "norm": "titanic", "aliases": [], "tier": 1, "rank": 1 },
+      { "label": "The Godfather", "norm": "the godfather", "aliases": ["godfather"], "tier": 1, "rank": 2 },
+      { "label": "Oppenheimer", "norm": "oppenheimer", "aliases": [], "tier": 2, "rank": 3 },
+      { "label": "Parasite", "norm": "parasite", "aliases": [], "tier": 2, "rank": 4 },
+      { "label": "The Lord of the Rings: The Return of the King", "norm": "the lord of the rings: the return of the king", "aliases": ["return of the king", "lotr return of the king"], "tier": 2, "rank": 5 },
+      { "label": "Forrest Gump", "norm": "forrest gump", "aliases": [], "tier": 2, "rank": 6 },
+      { "label": "Gladiator", "norm": "gladiator", "aliases": [], "tier": 3, "rank": 7 },
+      { "label": "Moonlight", "norm": "moonlight", "aliases": [], "tier": 3, "rank": 8 },
+      { "label": "Ben-Hur", "norm": "ben-hur", "aliases": [], "tier": 4, "rank": 9 },
+      { "label": "The Hurt Locker", "norm": "the hurt locker", "aliases": ["hurt locker"], "tier": 4, "rank": 10 },
+      { "label": "Nomadland", "norm": "nomadland", "aliases": [], "tier": 4, "rank": 11 },
+      { "label": "Wings", "norm": "wings", "aliases": [], "tier": 5, "rank": 12 },
+      { "label": "Cimarron", "norm": "cimarron", "aliases": [], "tier": 5, "rank": 13 },
+      { "label": "The Broadway Melody", "norm": "the broadway melody", "aliases": [], "tier": 5, "rank": 14 }
+    ]
+  },
+  {
+    "id": "sci_elements_01",
+    "family": "Science",
+    "prompt": "Name a chemical element.",
+    "entities": [
+      { "label": "Hydrogen", "norm": "hydrogen", "aliases": ["h"], "tier": 1, "rank": 1 },
+      { "label": "Oxygen", "norm": "oxygen", "aliases": ["o"], "tier": 1, "rank": 2 },
+      { "label": "Carbon", "norm": "carbon", "aliases": ["c"], "tier": 1, "rank": 3 },
+      { "label": "Gold", "norm": "gold", "aliases": ["au"], "tier": 1, "rank": 4 },
+      { "label": "Iron", "norm": "iron", "aliases": ["fe"], "tier": 1, "rank": 5 },
+      { "label": "Uranium", "norm": "uranium", "aliases": ["u"], "tier": 2, "rank": 6 },
+      { "label": "Helium", "norm": "helium", "aliases": ["he"], "tier": 2, "rank": 7 },
+      { "label": "Neon", "norm": "neon", "aliases": ["ne"], "tier": 2, "rank": 8 },
+      { "label": "Titanium", "norm": "titanium", "aliases": ["ti"], "tier": 3, "rank": 9 },
+      { "label": "Tungsten", "norm": "tungsten", "aliases": ["w", "wolfram"], "tier": 3, "rank": 10 },
+      { "label": "Plutonium", "norm": "plutonium", "aliases": ["pu"], "tier": 3, "rank": 11 },
+      { "label": "Americium", "norm": "americium", "aliases": ["am"], "tier": 4, "rank": 12 },
+      { "label": "Berkelium", "norm": "berkelium", "aliases": ["bk"], "tier": 5, "rank": 13 },
+      { "label": "Oganesson", "norm": "oganesson", "aliases": ["og"], "tier": 5, "rank": 14 }
+    ]
+  },
+  {
+    "id": "sci_moons_jupiter_01",
+    "family": "Science",
+    "prompt": "Name a moon of Jupiter.",
+    "entities": [
+      { "label": "Io", "norm": "io", "aliases": [], "tier": 1, "rank": 1 },
+      { "label": "Europa", "norm": "europa", "aliases": [], "tier": 1, "rank": 2 },
+      { "label": "Ganymede", "norm": "ganymede", "aliases": [], "tier": 1, "rank": 3 },
+      { "label": "Callisto", "norm": "callisto", "aliases": [], "tier": 1, "rank": 4 },
+      { "label": "Amalthea", "norm": "amalthea", "aliases": [], "tier": 3, "rank": 5 },
+      { "label": "Himalia", "norm": "himalia", "aliases": [], "tier": 4, "rank": 6 },
+      { "label": "Pasiphae", "norm": "pasiphae", "aliases": [], "tier": 5, "rank": 7 }
+    ]
+  },
+  {
+    "id": "sci_planets_01",
+    "family": "Science",
+    "prompt": "Name a planet in our Solar System.",
+    "entities": [
+      { "label": "Earth", "norm": "earth", "aliases": [], "tier": 1, "rank": 1 },
+      { "label": "Mars", "norm": "mars", "aliases": [], "tier": 1, "rank": 2 },
+      { "label": "Jupiter", "norm": "jupiter", "aliases": [], "tier": 1, "rank": 3 },
+      { "label": "Saturn", "norm": "saturn", "aliases": [], "tier": 1, "rank": 4 },
+      { "label": "Venus", "norm": "venus", "aliases": [], "tier": 1, "rank": 5 },
+      { "label": "Mercury", "norm": "mercury", "aliases": [], "tier": 1, "rank": 6 },
+      { "label": "Uranus", "norm": "uranus", "aliases": [], "tier": 2, "rank": 7 },
+      { "label": "Neptune", "norm": "neptune", "aliases": [], "tier": 2, "rank": 8 }
+    ]
+  },
+  {
+    "id": "food_pasta_01",
+    "family": "Food",
+    "prompt": "Name a pasta dish.",
+    "entities": [
+      { "label": "Spaghetti", "norm": "spaghetti", "aliases": ["spaghetti bolognese", "spaghetti and meatballs"], "tier": 1, "rank": 1 },
+      { "label": "Lasagna", "norm": "lasagna", "aliases": ["lasagne"], "tier": 1, "rank": 2 },
+      { "label": "Macaroni and Cheese", "norm": "macaroni and cheese", "aliases": ["mac and cheese", "mac & cheese"], "tier": 1, "rank": 3 },
+      { "label": "Carbonara", "norm": "carbonara", "aliases": [], "tier": 2, "rank": 4 },
+      { "label": "Fettuccine Alfredo", "norm": "fettuccine alfredo", "aliases": ["alfredo"], "tier": 2, "rank": 5 },
+      { "label": "Penne", "norm": "penne", "aliases": ["penne alla vodka"], "tier": 3, "rank": 6 },
+      { "label": "Ravioli", "norm": "ravioli", "aliases": [], "tier": 3, "rank": 7 },
+      { "label": "Gnocchi", "norm": "gnocchi", "aliases": [], "tier": 3, "rank": 8 },
+      { "label": "Linguine", "norm": "linguine", "aliases": ["linguini"], "tier": 4, "rank": 9 },
+      { "label": "Rigatoni", "norm": "rigatoni", "aliases": [], "tier": 4, "rank": 10 },
+      { "label": "Puttanesca", "norm": "puttanesca", "aliases": [], "tier": 4, "rank": 11 },
+      { "label": "Cacio e Pepe", "norm": "cacio e pepe", "aliases": [], "tier": 5, "rank": 12 },
+      { "label": "Arrabbiata", "norm": "arrabbiata", "aliases": ["penne arrabbiata"], "tier": 5, "rank": 13 }
+    ]
+  },
+  {
+    "id": "food_cheese_01",
+    "family": "Food",
+    "prompt": "Name a type of cheese.",
+    "entities": [
+      { "label": "Cheddar", "norm": "cheddar", "aliases": [], "tier": 1, "rank": 1 },
+      { "label": "Mozzarella", "norm": "mozzarella", "aliases": [], "tier": 1, "rank": 2 },
+      { "label": "Parmesan", "norm": "parmesan", "aliases": ["parmigiano reggiano"], "tier": 1, "rank": 3 },
+      { "label": "Brie", "norm": "brie", "aliases": [], "tier": 2, "rank": 4 },
+      { "label": "Feta", "norm": "feta", "aliases": [], "tier": 2, "rank": 5 },
+      { "label": "Gouda", "norm": "gouda", "aliases": [], "tier": 2, "rank": 6 },
+      { "label": "Swiss", "norm": "swiss", "aliases": ["swiss cheese"], "tier": 2, "rank": 7 },
+      { "label": "Blue Cheese", "norm": "blue cheese", "aliases": ["bleu cheese"], "tier": 3, "rank": 8 },
+      { "label": "Camembert", "norm": "camembert", "aliases": [], "tier": 3, "rank": 9 },
+      { "label": "Gorgonzola", "norm": "gorgonzola", "aliases": [], "tier": 3, "rank": 10 },
+      { "label": "Stilton", "norm": "stilton", "aliases": [], "tier": 4, "rank": 11 },
+      { "label": "Manchego", "norm": "manchego", "aliases": [], "tier": 4, "rank": 12 },
+      { "label": "Halloumi", "norm": "halloumi", "aliases": [], "tier": 4, "rank": 13 },
+      { "label": "Roquefort", "norm": "roquefort", "aliases": [], "tier": 4, "rank": 14 },
+      { "label": "Limburger", "norm": "limburger", "aliases": [], "tier": 5, "rank": 15 },
+      { "label": "Vieux Boulogne", "norm": "vieux boulogne", "aliases": [], "tier": 5, "rank": 16 }
+    ]
+  },
+  {
+    "id": "hist_roman_emperors_01",
+    "family": "History",
+    "prompt": "Name a Roman emperor.",
+    "entities": [
+      { "label": "Augustus", "norm": "augustus", "aliases": ["octavian"], "tier": 1, "rank": 1 },
+      { "label": "Nero", "norm": "nero", "aliases": [], "tier": 1, "rank": 2 },
+      { "label": "Julius Caesar", "norm": "julius caesar", "aliases": ["caesar"], "tier": 1, "rank": 3 },
+      { "label": "Constantine", "norm": "constantine", "aliases": ["constantine the great"], "tier": 2, "rank": 4 },
+      { "label": "Marcus Aurelius", "norm": "marcus aurelius", "aliases": [], "tier": 2, "rank": 5 },
+      { "label": "Caligula", "norm": "caligula", "aliases": [], "tier": 2, "rank": 6 },
+      { "label": "Hadrian", "norm": "hadrian", "aliases": [], "tier": 3, "rank": 7 },
+      { "label": "Trajan", "norm": "trajan", "aliases": [], "tier": 3, "rank": 8 },
+      { "label": "Diocletian", "norm": "diocletian", "aliases": [], "tier": 4, "rank": 9 },
+      { "label": "Vespasian", "norm": "vespasian", "aliases": [], "tier": 4, "rank": 10 },
+      { "label": "Antoninus Pius", "norm": "antoninus pius", "aliases": [], "tier": 5, "rank": 11 },
+      { "label": "Didius Julianus", "norm": "didius julianus", "aliases": [], "tier": 5, "rank": 12 }
+    ]
+  },
+  {
+    "id": "hist_us_presidents_01",
+    "family": "History",
+    "prompt": "Name a US President.",
+    "entities": [
+      { "label": "George Washington", "norm": "george washington", "aliases": ["washington"], "tier": 1, "rank": 1 },
+      { "label": "Abraham Lincoln", "norm": "abraham lincoln", "aliases": ["lincoln"], "tier": 1, "rank": 2 },
+      { "label": "Thomas Jefferson", "norm": "thomas jefferson", "aliases": ["jefferson"], "tier": 1, "rank": 3 },
+      { "label": "Franklin D. Roosevelt", "norm": "franklin d. roosevelt", "aliases": ["fdr", "roosevelt"], "tier": 1, "rank": 4 },
+      { "label": "John F. Kennedy", "norm": "john f. kennedy", "aliases": ["jfk", "kennedy"], "tier": 1, "rank": 5 },
+      { "label": "Barack Obama", "norm": "barack obama", "aliases": ["obama"], "tier": 1, "rank": 6 },
+      { "label": "Ronald Reagan", "norm": "ronald reagan", "aliases": ["reagan"], "tier": 2, "rank": 7 },
+      { "label": "Donald Trump", "norm": "donald trump", "aliases": ["trump"], "tier": 2, "rank": 8 },
+      { "label": "Joe Biden", "norm": "joe biden", "aliases": ["biden"], "tier": 2, "rank": 9 },
+      { "label": "Richard Nixon", "norm": "richard nixon", "aliases": ["nixon"], "tier": 2, "rank": 10 },
+      { "label": "Jimmy Carter", "norm": "jimmy carter", "aliases": ["carter"], "tier": 3, "rank": 11 },
+      { "label": "John Adams", "norm": "john adams", "aliases": ["adams"], "tier": 3, "rank": 12 },
+      { "label": "Andrew Jackson", "norm": "andrew jackson", "aliases": ["jackson"], "tier": 3, "rank": 13 },
+      { "label": "Ulysses S. Grant", "norm": "ulysses s. grant", "aliases": ["grant"], "tier": 3, "rank": 14 },
+      { "label": "Chester A. Arthur", "norm": "chester a. arthur", "aliases": ["arthur"], "tier": 5, "rank": 15 },
+      { "label": "Millard Fillmore", "norm": "millard fillmore", "aliases": ["fillmore"], "tier": 5, "rank": 16 }
+    ]
+  },
+  {
+    "id": "sports_olympic_cities_01",
+    "family": "Sports",
+    "prompt": "Name a Summer Olympics host city.",
+    "entities": [
+      { "label": "Paris", "norm": "paris", "aliases": [], "tier": 1, "rank": 1 },
+      { "label": "London", "norm": "london", "aliases": [], "tier": 1, "rank": 2 },
+      { "label": "Tokyo", "norm": "tokyo", "aliases": [], "tier": 1, "rank": 3 },
+      { "label": "Los Angeles", "norm": "los angeles", "aliases": ["la"], "tier": 1, "rank": 4 },
+      { "label": "Athens", "norm": "athens", "aliases": [], "tier": 1, "rank": 5 },
+      { "label": "Rio de Janeiro", "norm": "rio de janeiro", "aliases": ["rio"], "tier": 2, "rank": 6 },
+      { "label": "Beijing", "norm": "beijing", "aliases": [], "tier": 2, "rank": 7 },
+      { "label": "Sydney", "norm": "sydney", "aliases": [], "tier": 2, "rank": 8 },
+      { "label": "Rome", "norm": "rome", "aliases": [], "tier": 3, "rank": 9 },
+      { "label": "Berlin", "norm": "berlin", "aliases": [], "tier": 3, "rank": 10 },
+      { "label": "Moscow", "norm": "moscow", "aliases": [], "tier": 3, "rank": 11 },
+      { "label": "Seoul", "norm": "seoul", "aliases": [], "tier": 4, "rank": 12 },
+      { "label": "Barcelona", "norm": "barcelona", "aliases": [], "tier": 4, "rank": 13 },
+      { "label": "Atlanta", "norm": "atlanta", "aliases": [], "tier": 4, "rank": 14 },
+      { "label": "St. Louis", "norm": "st. louis", "aliases": ["saint louis"], "tier": 5, "rank": 15 },
+      { "label": "Antwerp", "norm": "antwerp", "aliases": [], "tier": 5, "rank": 16 },
+      { "label": "Helsinki", "norm": "helsinki", "aliases": [], "tier": 5, "rank": 17 }
+    ]
+  },
+  {
+    "id": "sports_ball_01",
+    "family": "Sports",
+    "prompt": "Name a sport played with a ball.",
+    "entities": [
+      { "label": "Soccer", "norm": "soccer", "aliases": ["football", "association football"], "tier": 1, "rank": 1 },
+      { "label": "Basketball", "norm": "basketball", "aliases": [], "tier": 1, "rank": 2 },
+      { "label": "Baseball", "norm": "baseball", "aliases": [], "tier": 1, "rank": 3 },
+      { "label": "Tennis", "norm": "tennis", "aliases": [], "tier": 1, "rank": 4 },
+      { "label": "Golf", "norm": "golf", "aliases": [], "tier": 2, "rank": 5 },
+      { "label": "Volleyball", "norm": "volleyball", "aliases": [], "tier": 2, "rank": 6 },
+      { "label": "Cricket", "norm": "cricket", "aliases": [], "tier": 2, "rank": 7 },
+      { "label": "Rugby", "norm": "rugby", "aliases": [], "tier": 3, "rank": 8 },
+      { "label": "Bowling", "norm": "bowling", "aliases": [], "tier": 3, "rank": 9 },
+      { "label": "Table Tennis", "norm": "table tennis", "aliases": ["ping pong"], "tier": 3, "rank": 10 },
+      { "label": "Lacrosse", "norm": "lacrosse", "aliases": [], "tier": 4, "rank": 11 },
+      { "label": "Handball", "norm": "handball", "aliases": [], "tier": 4, "rank": 12 },
+      { "label": "Squash", "norm": "squash", "aliases": [], "tier": 4, "rank": 13 },
+      { "label": "Polo", "norm": "polo", "aliases": [], "tier": 5, "rank": 14 },
+      { "label": "Jai Alai", "norm": "jai alai", "aliases": [], "tier": 5, "rank": 15 },
+      { "label": "Basque Pelota", "norm": "basque pelota", "aliases": ["pelota"], "tier": 5, "rank": 16 }
+    ]
+  },
+  {
+    "id": "animal_big_cats_01",
+    "family": "Animals",
+    "prompt": "Name a big cat.",
+    "entities": [
+      { "label": "Lion", "norm": "lion", "aliases": [], "tier": 1, "rank": 1 },
+      { "label": "Tiger", "norm": "tiger", "aliases": [], "tier": 1, "rank": 2 },
+      { "label": "Leopard", "norm": "leopard", "aliases": [], "tier": 2, "rank": 3 },
+      { "label": "Cheetah", "norm": "cheetah", "aliases": [], "tier": 2, "rank": 4 },
+      { "label": "Jaguar", "norm": "jaguar", "aliases": [], "tier": 2, "rank": 5 },
+      { "label": "Cougar", "norm": "cougar", "aliases": ["puma", "mountain lion"], "tier": 3, "rank": 6 },
+      { "label": "Snow Leopard", "norm": "snow leopard", "aliases": [], "tier": 3, "rank": 7 },
+      { "label": "Clouded Leopard", "norm": "clouded leopard", "aliases": [], "tier": 5, "rank": 8 },
+      { "label": "Sunda Clouded Leopard", "norm": "sunda clouded leopard", "aliases": [], "tier": 5, "rank": 9 }
+    ]
+  },
+  {
+    "id": "animal_sharks_01",
+    "family": "Animals",
+    "prompt": "Name a type of shark.",
+    "entities": [
+      { "label": "Great White Shark", "norm": "great white shark", "aliases": ["great white"], "tier": 1, "rank": 1 },
+      { "label": "Hammerhead Shark", "norm": "hammerhead shark", "aliases": ["hammerhead"], "tier": 2, "rank": 2 },
+      { "label": "Tiger Shark", "norm": "tiger shark", "aliases": [], "tier": 2, "rank": 3 },
+      { "label": "Whale Shark", "norm": "whale shark", "aliases": [], "tier": 2, "rank": 4 },
+      { "label": "Bull Shark", "norm": "bull shark", "aliases": [], "tier": 3, "rank": 5 },
+      { "label": "Mako Shark", "norm": "mako shark", "aliases": ["mako"], "tier": 4, "rank": 6 },
+      { "label": "Goblin Shark", "norm": "goblin shark", "aliases": [], "tier": 5, "rank": 7 },
+      { "label": "Megamouth Shark", "norm": "megamouth shark", "aliases": [], "tier": 5, "rank": 8 }
+    ]
+  }
+]

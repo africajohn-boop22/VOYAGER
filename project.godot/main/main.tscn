@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://7npfbr2i6tt8"]
+
+[ext_resource type="Script" uid="uid://c8bgohgj4ca6u" path="res://main/main.gd" id="1_main"]
+
+[node name="Main" type="Node" unique_id=1758704307]
+script = ExtResource("1_main")
+
+[node name="ScreenHost" type="Control" parent="." unique_id=1426393058]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScreenFade" type="CanvasLayer" parent="." unique_id=652719857]
+layer = 100
+
+[node name="FadeRect" type="ColorRect" parent="ScreenFade" unique_id=179573990]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

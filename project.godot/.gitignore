@@ -1,0 +1,13 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+# --- Research Infrastructure ---
+research/cache/
+research/checkpoints/
+research/logs/
+research/data/raw/
+research/data/processed/
+research/data/exports/
+# --- Python ---
+__pycache__/
+*.py[cod]

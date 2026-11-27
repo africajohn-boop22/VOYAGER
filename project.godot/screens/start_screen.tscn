@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://xrfsxg2h1pea"]
+
+[ext_resource type="Script" uid="uid://4fc3q1j3gewm" path="res://screens/start_screen.gd" id="1_ss"]
+
+[node name="StartScreen" type="Control" unique_id=31937598]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ss")
+
+[node name="Background" type="ColorRect" parent="." unique_id=182230711]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.039, 0.082, 0.125, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2133477019]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer" unique_id=1348897704]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="CenterContainer/VBox" unique_id=189773549]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "VOYAGER"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CenterContainer/VBox" unique_id=743206212]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Cosmic Rarity Odyssey"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="CenterContainer/VBox" unique_id=833728213]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "BEGIN"
+
+[connection signal="pressed" from="CenterContainer/VBox/StartButton" to="." method="_on_start_button_pressed"]

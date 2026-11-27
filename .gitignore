@@ -1,0 +1,31 @@
+﻿# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Godot generated files
+.godot/
+
+# Node and frontend dependencies/builds
+node_modules/
+dist/
+.vite/
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+*.local
+
+# Research runtime data
+project.godot/research/cache/
+project.godot/research/checkpoints/
+project.godot/research/logs/
+project.godot/research/data/raw/
+project.godot/research/data/processed/
+project.godot/research/data/exports/
+
+# Operating system files
+.DS_Store
+Thumbs.db

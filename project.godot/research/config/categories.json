@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "categories": [
+    {
+      "id": "geography",
+      "label": "Geography",
+      "sparql_classes": [
+        { "qid": "Q6256",  "label": "country",  "relationship_query": false },
+        { "qid": "Q515",   "label": "city",     "relationship_query": false },
+        { "qid": "Q4022",  "label": "river",    "relationship_query": true, "extra_props": ["P403", "P17", "P2043"] },
+        { "qid": "Q8502",  "label": "mountain", "relationship_query": true, "extra_props": ["P131", "P2044"] },
+        { "qid": "Q23442", "label": "island",   "relationship_query": true, "extra_props": ["P131", "P17", "P2046"] }
+      ],
+      "limit": 500
+    },
+    {
+      "id": "animals",
+      "label": "Animals",
+      "sparql_classes": [
+        { "qid": "Q16521", "label": "taxon", "relationship_query": true, "extra_props": ["P171", "P105"] }
+      ],
+      "limit": 500
+    },
+    {
+      "id": "science",
+      "label": "Science",
+      "sparql_classes": [
+        { "qid": "Q11344", "label": "chemical element", "relationship_query": false },
+        { "qid": "Q11173", "label": "chemical compound", "relationship_query": false }
+      ],
+      "limit": 500
+    },
+    {
+      "id": "astronomy",
+      "label": "Astronomy",
+      "sparql_classes": [
+        { "qid": "Q634",   "label": "planet",       "relationship_query": true, "extra_props": ["P397", "P61", "P575"] },
+        { "qid": "Q2537",  "label": "moon",         "relationship_query": true, "extra_props": ["P397", "P61", "P575"] },
+        { "qid": "Q8928",  "label": "constellation","relationship_query": false },
+        { "qid": "Q3863",  "label": "asteroid",     "relationship_query": true, "extra_props": ["P61", "P575", "P397"] }
+      ],
+      "limit": 500
+    },
+    {
+      "id": "food",
+      "label": "Food",
+      "sparql_classes": [
+        { "qid": "Q2095", "label": "food", "relationship_query": false },
+        { "qid": "Q746549", "label": "dish", "relationship_query": false }
+      ],
+      "limit": 500
+    },
+    {
+      "id": "history",
+      "label": "History",
+      "sparql_classes": [
+        { "qid": "Q116", "label": "monarch", "relationship_query": false }
+      ],
+      "limit": 500
+    }
+  ]
+}

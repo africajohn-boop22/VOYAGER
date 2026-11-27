@@ -1,0 +1,8 @@
+[
+  { "id": "leo", "name": "Low Earth Orbit", "logKm": 2.61 },
+  { "id": "moon", "name": "The Moon", "logKm": 5.58 },
+  { "id": "jupiter", "name": "Jupiter", "logKm": 8.89 },
+  { "id": "neptune", "name": "Neptune", "logKm": 9.65 },
+  { "id": "proxima", "name": "Proxima Centauri", "logKm": 13.60 },
+  { "id": "crab", "name": "Crab Nebula", "logKm": 16.79 }
+]

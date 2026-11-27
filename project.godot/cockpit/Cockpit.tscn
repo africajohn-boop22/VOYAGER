@@ -1,0 +1,320 @@
+[gd_scene format=3 uid="uid://dcgi2qovgaut4"]
+
+[ext_resource type="Script" uid="uid://c18bd7kh8m38h" path="res://cockpit/cockpit.gd" id="1_cockpit"]
+[ext_resource type="Script" uid="uid://cckv3el3ldtt7" path="res://src/ui/console_controller.gd" id="1_cockpit_ui"]
+
+[node name="Cockpit" type="Control" unique_id=691997268]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cockpit")
+
+[node name="SpaceWindow" type="Control" parent="." unique_id=1747657863]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WindowFrame" type="Control" parent="." unique_id=46838748]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftStrut" type="ColorRect" parent="WindowFrame" unique_id=282083278]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -0.91854274
+offset_top = 115.96861
+offset_right = 214.2565
+offset_bottom = -2.6311035
+grow_vertical = 2
+rotation = -0.2617994
+color = Color(0.078, 0.08, 0.1, 1)
+
+[node name="RightStrut" type="ColorRect" parent="WindowFrame" unique_id=1547801734]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -187.48926
+offset_top = 67.067444
+offset_right = 12.510742
+offset_bottom = -0.87353516
+grow_horizontal = 0
+grow_vertical = 2
+rotation = 0.2617994
+color = Color(0.078, 0.08, 0.1, 1)
+
+[node name="TopBar" type="ColorRect" parent="WindowFrame" unique_id=1695600665]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 120.0
+grow_horizontal = 2
+color = Color(0.078, 0.08, 0.1, 1)
+
+[node name="CockpitInterior" type="Control" parent="." unique_id=386654634]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ConsoleBase" type="ColorRect" parent="CockpitInterior" unique_id=365596780]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -350.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.117, 0.058, 0.062, 1)
+
+[node name="ConsoleDisplays" type="Control" parent="." unique_id=1944426604]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftScreen" type="ColorRect" parent="ConsoleDisplays" unique_id=2031443993]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 133.209
+offset_top = -197.86499
+offset_right = 454.57947
+offset_bottom = -12.745483
+grow_vertical = 0
+rotation = -0.2617994
+color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="LeftLabel" type="Label" parent="ConsoleDisplays/LeftScreen" unique_id=958601734]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Hyreuma III
+Quasar.wpg"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightScreen" type="ColorRect" parent="ConsoleDisplays" unique_id=962820726]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -450.0
+offset_top = -300.0
+offset_right = -150.0
+offset_bottom = -100.0
+grow_horizontal = 0
+grow_vertical = 0
+rotation = 0.2617994
+color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="RightLabel" type="Label" parent="ConsoleDisplays/RightScreen" unique_id=1648846242]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Positron Ejector
+HEAT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HologramProjector" type="Control" parent="." unique_id=362978490]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -400.0
+offset_right = 250.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="ProjectorBase" type="ColorRect" parent="HologramProjector" unique_id=2086784260]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -66.66499
+offset_bottom = -6.664795
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.2, 0.05, 0.05, 1)
+
+[node name="HoloRing1" type="ColorRect" parent="HologramProjector" unique_id=174145576]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -200.0
+offset_right = 150.0
+offset_bottom = -190.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1, 0.4)
+offset_transform_enabled = true
+color = Color(0.9, 0.5, 0.1, 1)
+
+[node name="HoloRing2" type="ColorRect" parent="HologramProjector" unique_id=504754469]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -140.0
+offset_right = 100.0
+offset_bottom = -135.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1, 0.4)
+color = Color(0.9, 0.5, 0.1, 1)
+
+[node name="HoloRing3" type="ColorRect" parent="HologramProjector" unique_id=1050667312]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -83.615005
+offset_right = 50.0
+offset_bottom = -80.615005
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1, 0.4)
+color = Color(0.9, 0.5, 0.1, 1)
+
+[node name="GameplayHUD" type="Control" parent="." unique_id=1960036521]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 113.0
+offset_right = 1.0
+offset_bottom = 113.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="ConsoleUI" type="Control" parent="GameplayHUD" unique_id=1978424833]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -340.34497
+offset_top = -440.935
+offset_right = 359.6548
+offset_bottom = -240.935
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("1_cockpit_ui")
+
+[node name="VBox" type="VBoxContainer" parent="GameplayHUD/ConsoleUI" unique_id=201537822]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="PromptLabel" type="Label" parent="GameplayHUD/ConsoleUI/VBox" unique_id=835903675]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Name a chemical element."
+horizontal_alignment = 1
+
+[node name="HBox" type="HBoxContainer" parent="GameplayHUD/ConsoleUI/VBox" unique_id=2082385921]
+layout_mode = 2
+
+[node name="AnswerInput" type="LineEdit" parent="GameplayHUD/ConsoleUI/VBox/HBox" unique_id=1686891425]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Type your answer here..."
+alignment = 1
+
+[node name="SubmitButton" type="Button" parent="GameplayHUD/ConsoleUI/VBox/HBox" unique_id=121675917]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "ENGAGE"
+
+[node name="FeedbackLabel" type="Label" parent="GameplayHUD/ConsoleUI/VBox" unique_id=1680227115]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="WaypointStatusLabel" type="Label" parent="GameplayHUD" unique_id=1934039227]
+layout_mode = 0
+offset_left = 784.0001
+offset_top = 371.00006
+offset_right = 1064.0001
+offset_bottom = 416.00006
+theme_override_colors/font_color = Color(0.101960786, 0.9411765, 0.98039216, 1)
+theme_override_font_sizes/font_size = 32
+text = "Destination: None"
+horizontal_alignment = 1
+
+[node name="StatsUI" type="HBoxContainer" parent="GameplayHUD" unique_id=417138291]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 628.0
+offset_right = 386.0
+offset_bottom = 668.0
+theme_override_constants/separation = 30
+
+[node name="ScoreLabel" type="Label" parent="GameplayHUD/StatsUI" unique_id=553701514]
+layout_mode = 2
+text = "\"Score: 0\""
+
+[node name="ShieldsLabel" type="Label" parent="GameplayHUD/StatsUI" unique_id=54162457]
+layout_mode = 2
+text = "Shields: 3"
+
+[node name="DistanceLabel" type="Label" parent="GameplayHUD/StatsUI" unique_id=1496642600]
+layout_mode = 2
+text = "Distance: 2.61 logKm"
+
+[connection signal="waypoint_changed" from="GameplayHUD/ConsoleUI" to="." method="update_waypoint_status"]
+[connection signal="text_submitted" from="GameplayHUD/ConsoleUI/VBox/HBox/AnswerInput" to="GameplayHUD/ConsoleUI" method="_submit_answer"]
+[connection signal="pressed" from="GameplayHUD/ConsoleUI/VBox/HBox/SubmitButton" to="GameplayHUD/ConsoleUI" method="_submit_answer"]
