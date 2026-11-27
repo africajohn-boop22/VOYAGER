@@ -1,135 +1,104 @@
-\# VOYAGER — Handoff
+# VOYAGER - Handoff
 
+> Concise operational context for the next developer or AI coding agent.
 
+## 1. What VOYAGER is
 
-> Short, portable context for the next person or agent. Keep under a page.
+VOYAGER is a Godot 4 space-exploration trivia game. Players type answers, valid rarer answers advance farther through a progression of astronomical waypoints, and score/shields determine the result of an expedition.
 
+The permanent product vision is in `PROJECT_BRIEF.md`.
 
+## 2. Unified repository layout
 
-\## Where we are
+- `E:\Krillion\` - unified repository root.
+- `E:\Krillion\project.godot\` - active Godot project.
+- `E:\Krillion\voyager\` - original Vite web prototype and gameplay behavior reference.
+- `E:\Krillion\voyager-original-hold\` - local backup; do not inspect or modify as part of implementation work.
 
+The Godot project is at `project.godot/`, not `voyager-godot/`.
 
+## 3. Current implementation status
 
-\- \*\*Milestone:\*\* M0 — \*\*complete and verified\*\*.
+Verified as present from static repository inspection:
 
-\- \*\*Godot version:\*\* 4.7 (exact build in DEVELOPMENT\_LOG.md).
+- Main scene: `main/main.tscn`; routed by `main/main.gd`.
+- Start and cockpit scenes exist.
+- Cockpit scene includes an empty `SpaceWindow`, frame, hologram placeholder, console UI, HUD, and waypoint label.
+- Core domain scripts exist for data loading, fuzzy matching, rarity, navigation, scoring, answer processing, run state, and expedition management.
+- JSON data exists for tiers, waypoints, prompts, and 16 prototype questions.
+- `ConsoleController` loads data and integrates typed answers with the expedition manager.
+- Victory state and victory bonus logic exist in `ExpeditionManager` and the console UI.
+- GUT test scripts exist under `tests/`.
+- R2 research HTTP infrastructure exists under `research/`; it is separate from gameplay.
 
-\- \*\*Project path:\*\* `E:\\Krillion\\project.godot\\`
+Not evidenced as implemented:
 
-\- \*\*Web prototype (do not touch):\*\* `E:\\Krillion\\voyager\\`
+- Daily Expedition shared-daily behavior.
+- The established requirements are seven questions per expedition, twenty-five seconds per question, and the same seed or prompt set shared across players for each calendar day.
+- Persistence and synchronization implementation for Daily Expedition remain unresolved.
+- Personal Exploration persistence and discovery state.
+- Zen Mode.
+- A complete M3.2 prototype-question cycle across all 16 questions.
+- Main-menu mode selection.
+- Runtime confirmation of scene behavior or test pass counts.
 
-\- \*\*Audit (technical reference for web behaviour):\*\* `VOYAGER\_PRE\_MIGRATION\_AUDIT.md`
+Do not mark a feature fully verified solely because source or scene files exist.
 
-\- \*\*Milestone:** M1 — Static Cockpit Block-out (Complete).
+## 4. Architecture and constraints
 
-\- \*\*Stage:** M1.1 complete (Documentation updated).
- 
-\- \*\*Stage:** M1.5 complete. 
+- Godot 4.7-compatible GDScript project.
+- Main scene and window settings are in `project.godot`.
+- GUT is enabled through `addons/gut/plugin.cfg`.
+- `src/domain/` should remain separate from scene/UI behavior.
+- `cockpit/Cockpit.tscn` is the primary cockpit scene.
+- `SpaceWindow` must remain empty of baked static visuals.
+- `research/` is not the game runtime. R3 is not authorized.
+- Preserve `E:\Krillion\voyager\` unchanged.
+- Prefer Godot's editor UI for version-sensitive Project Settings and Input Map changes.
 
-\- \*\*Godot version:** 4.7.2 (exact build in DEVELOPMENT_LOG.md).
+## 5. Tests and verification
 
-\- \*\*Project path:** `E:\Krillion\project.godot\`
+The repository contains 8 GUT test scripts in `tests/` and 4 Python unittest modules in `research/tests/`.
 
-\- \*\*Web prototype (do not touch):** `E:\Krillion\voyager\`
+- Historical M2.2 GUT result: 43 tests and 66 assertions.
+- Historical R2 Python result: 56 mocked tests.
+- Neither suite was rerun during the 2026-11-28 documentation reconciliation.
 
-\- \*\*Milestone:** M2 — Core Systems (In Progress).
+Runtime verification remains pending.
 
-\- \*\*Stage:** M2.2 complete (Domain logic and data are fully tested). 
+Do not claim a test result unless it was run in the current work:
 
-\- \*\*Stage:** M2.3 is closed. M2.4 (Functional Console) is in progress.
+- Godot tests: use the GUT panel or documented project command after owner authorization.
+- Research tests, if needed: `python -m unittest discover -s research\tests -p "test_*.py" -v`
 
-\- \*\*Milestone:** M2 — Core Systems (In Progress).
+No live research network requests were part of the existing R2 implementation.
 
-\- \*\*Stage:** M2.5 (First complete gameplay loop) is complete and verified.
+## 6. Known issues and open decisions
 
-\- \*\*Milestone:** M3 — Question and Answer Intelligence (In Progress).
+- The old M0/M1/M2 status claims have been reconciled, but editor and gameplay behavior still need fresh verification.
+- `AnswerProcessor` is designed to recognize manually assigned prototype question tiers before falling back to rank-based rarity calculation.
+- Integration of all 16 prototype questions into a complete question cycle remains pending.
+- Daily sharing, Personal persistence, and Zen Mode are unresolved product decisions.
+- Navigation fractions, waypoint provenance rules, and Personal Exploration schema need owner decisions.
+- The R2 HTTP infrastructure is implemented and pending review; R3 must not begin without explicit approval.
+- Historical UID or engine warnings do not prove a runtime defect.
 
-\- \*\*Stage:** M3.1 complete (Prototype content authored and validated). 
+## 7. Recommended next steps
 
-\- \*\*Godot version:** 4.7.2.
+1. Obtain owner/editor verification of the current Godot project: startup, start-to-cockpit routing, prompt/input/HUD behavior, victory/game-over states, and GUT results.
+2. Reconcile any runtime findings with this handoff and development log.
+3. Decide and document the M3.2 scope before integrating the prototype question cycle.
+4. Resolve navigation and data-decision gaps before designing new modes.
+5. Decide whether Daily, Personal, and Zen persistence belongs to separate milestones.
+6. Review R2; start R3 only with explicit owner authorization.
 
-\- \*\*Project path:** `E:\Krillion\project.godot\`
+## 8. Restrictions for implementation agents
 
-\- \*\*Research pipeline:** R2 HTTP infrastructure implemented and tested (56 mocked tests
-  passing); awaiting owner/ChatGPT review. R3 (canonical SQLite entity store) is not authorized.
-
-\- \*\*Research docs:** `research/README.md` is current. `research/VOYAGER_RESEARCH_README.md`
-  is a preserved historical handoff and is intentionally not kept in sync.
-
-
-
-
-
-
-
-\## What exists
-
-- **M0 Foundation:** `project.godot`, `main/main.tscn`, `screens/start_screen.tscn`, `themes/voyager_theme.tres`.
-- **M1 Cockpit:** `cockpit/Cockpit.tscn` with a strictly empty `SpaceWindow`, physical frame block-out, and screen routing.
-- **M2 Domain (Tested):** `DataLoader`, `FuzzyMatcher`, `Rarity`, `Navigation`, `Scoring`. All M2.2 and M2.3 logic is complete.
-- **M2 Gameplay Loop (Tested & Integrated):**
-  - `RunState`: Tracks score, streak, shields, distance.
-  - `ExpeditionManager`: Headless turn processor. Returns `TurnResult` and enforces game-over.
-  - `ConsoleController`: Reads input, runs the manager, updates HUD, and emits `waypoint_changed`.
-  - `Cockpit`: Receives the signal and updates the floating `WaypointStatusLabel` (strictly outside `SpaceWindow`).
-- **Testing:** GUT 9.x installed. 54 passing tests across 7 test scripts.
-
-
-\## What does NOT exist yet
-
-
-
-\- No gameplay UI (no typing console, no prompt display).
-
-\- No game modes.
-
-\- No persistence.
-
-\- The cockpit is currently a static block-out with no interactive logic.
-
-\- No gameplay, no data loading, no modes.
-
-\- No autoloads, no tests, no audio.
-
-\- No victory condition (reaching the horizon does not yet trigger a win screen).
-
-\- No ship animations in the `SpaceWindow` (the label is the only visual representation of movement).
-
-\- No game modes (Daily, Personal, Zen).
-
-
-
-\## Immediate next action
-
-
-**Gameplay:** Await approval for M3.2 (Integration).
-
-The next phase will connect the newly authored `data/prototype_questions.json` to the game loop. This requires updating `AnswerProcessor` to accept manual tiers, and `ConsoleController` to cycle through the 16 questions.
-
-**Research:** Await owner/ChatGPT review of R2. Do not start R3 (canonical SQLite entity store) until it is explicitly authorized. See `research/README.md` for R2 scope, test command, and limitations.
-
-
-\## Rules for the next agent
-
-
-
-\- Do not modify the web project.
-
-\- Do not claim anything is tested unless it was opened in Godot and observed.
-
-\- Do not start M1 before M0 is reviewed and approved.
-
-\- Do not add GUT, autoloads, modes, gameplay, or the wider folder tree until a milestone requires them.
-
-\- \*\*Prefer the Godot UI over hand-edited config files\*\* for version-sensitive sections (input map, autoload list, project settings). Hand-edited `.gd`, `.tscn`, `.tres` are fine; hand-edited `project.godot` sub-blocks are not.
-
-\- When a decision has significant consequences, surface the alternatives before choosing.
-
-
-
-\## Open design questions (not M0 blockers)
-
-
-
-See DEVELOPMENT\_LOG.md §"Open decisions carried forward to M1+".
-
+- Do not modify files outside the owner's approved scope.
+- Do not modify the web prototype.
+- Do not modify backup folders or Git remotes.
+- Do not change project data, scenes, scripts, or configuration unless explicitly authorized.
+- Do not install packages or run migrations as a side effect of documentation tasks.
+- Do not access live research sources unless explicitly authorized.
+- Do not claim implementation or test success without direct evidence.
+- Stop and report architecture conflicts or ambiguous requirements rather than inventing a decision.

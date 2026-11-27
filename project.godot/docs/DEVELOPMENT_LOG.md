@@ -1,28 +1,28 @@
-\# VOYAGER — Development Log
+# VOYAGER — Development Log
 
 
 
 > Append-only record of implemented changes, configuration, tests, current status and next steps.
 
-> The permanent vision lives in PROJECT\_BRIEF.md.
+> The permanent vision lives in PROJECT_BRIEF.md.
 
 
 
-\## M0 — Godot Foundation (2026-11-25) — CLOSED
+## M0 — Godot Foundation (2026-11-25) — CLOSED
 
 
 
-\### Godot version
+### Godot version
 
 
 
-\- \*\*Installed:\*\* v4.7.2.stable.official \[ed1daf0bf]
+- **Installed:** v4.7.2.stable.official [ed1daf0bf]
 
-\- `project.godot` `config/features` set to `"4.7"`.
+- `project.godot` `config/features` set to `"4.7"`.
 
 
 
-\### Files created in M0
+### Files created in M0
 
 
 
@@ -40,21 +40,21 @@
 
 | `main/main.tscn` | Main scene; ScreenHost + hidden ScreenFade | Provided by AI |
 
-| `screens/start\_screen.gd` | Placeholder screen; emits `start\_requested` | Provided by AI |
+| `screens/start_screen.gd` | Placeholder screen; emits `start_requested` | Provided by AI |
 
-| `screens/start\_screen.tscn` | Placeholder start screen | Provided by AI |
+| `screens/start_screen.tscn` | Placeholder start screen | Provided by AI |
 
-| `themes/voyager\_theme.tres` | Minimal Theme (font size + colors) | Provided by AI |
+| `themes/voyager_theme.tres` | Minimal Theme (font size + colors) | Provided by AI |
 
-| `docs/PROJECT\_BRIEF.md` | Permanent vision | Provided by AI |
+| `docs/PROJECT_BRIEF.md` | Permanent vision | Provided by AI |
 
-| `docs/DEVELOPMENT\_LOG.md` | This file | Provided by AI |
+| `docs/DEVELOPMENT_LOG.md` | This file | Provided by AI |
 
 | `docs/HANDOFF.md` | Next-agent context | Provided by AI |
 
 
 
-\### Folders created
+### Folders created
 
 
 
@@ -66,25 +66,25 @@ The wider approved tree (`src/`, `assets/`, `data/`, `tests/`, `modes/`, `domain
 
 
 
-\### Configuration
+### Configuration
 
 
 
-\- \*\*Base resolution:\*\* 1920×1080 (`window/size/viewport\_width/height`).
+- **Base resolution:** 1920×1080 (`window/size/viewport_width/height`).
 
-\- \*\*Default window size:\*\* 1600×900.
+- **Default window size:** 1600×900.
 
-\- \*\*Stretch:\*\* `canvas\_items` / `expand`.
+- **Stretch:** `canvas_items` / `expand`.
 
-\- \*\*Renderer:\*\* Forward+ (kept reversible via Project Settings → Rendering).
+- **Renderer:** Forward+ (kept reversible via Project Settings → Rendering).
 
-\- \*\*Input actions:\*\* `submit\_answer` (Enter), `open\_atlas` (M), `pause\_game` (Escape), `show\_hint` (H). Not bound to any gameplay handler yet.
+- **Input actions:** `submit_answer` (Enter), `open_atlas` (M), `pause_game` (Escape), `show_hint` (H). Not bound to any gameplay handler yet.
 
-\- \*\*Theme:\*\* loaded globally via `gui/theme/custom`.
+- **Theme:** loaded globally via `gui/theme/custom`.
 
 
 
-\### Verified results (M0)
+### Verified results (M0)
 
 
 
@@ -124,25 +124,25 @@ All tests performed in the actual Godot 4.7 editor, not assumed:
 
 
 
-\### Known warnings (non-blocking)
+### Known warnings (non-blocking)
 
 
 
-\- \*\*`display\_server\_windows.cpp:2409 - Condition "wd\_window.transient\_parent == p\_parent"`\*\* — Engine-internal Windows window-parenting diagnostic, observed during editor dialog use. Not a project error. Noted, not acted upon.
+- **`display_server_windows.cpp:2409 - Condition "wd_window.transient_parent == p_parent"`** — Engine-internal Windows window-parenting diagnostic, observed during editor dialog use. Not a project error. Noted, not acted upon.
 
-\- \*\*`ext\_resource, invalid UID: uid://...`\*\* — Hand-written `.tscn` files reference scripts by path; Godot generates UIDs on save. Cosmetic. Disappears after re-saving scenes from the editor. Not blocking.
-
-
-
-\### Incident during M0
+- **`ext_resource, invalid UID: uid://...`** — Hand-written `.tscn` files reference scripts by path; Godot generates UIDs on save. Cosmetic. Disappears after re-saving scenes from the editor. Not blocking.
 
 
 
-The hand-written `\[input]` block in `project.godot` (written against Godot 4.4 conventions) was \*\*not parsed correctly by Godot 4.7\*\* — the Input Map appeared empty. Resolved by deleting the `\[input]` block and re-adding the four actions via Project Settings → Input Map. Godot generated the correct 4.7 serialization. \*\*Lesson recorded:\*\* hand-editing `\[input]` in `project.godot` is version-fragile; prefer the UI for future input changes.
+### Incident during M0
 
 
 
-\### Next steps — M1 (Static Cockpit)
+The hand-written `[input]` block in `project.godot` (written against Godot 4.4 conventions) was **not parsed correctly by Godot 4.7** — the Input Map appeared empty. Resolved by deleting the `[input]` block and re-adding the four actions via Project Settings → Input Map. Godot generated the correct 4.7 serialization. **Lesson recorded:** hand-editing `[input]` in `project.godot` is version-fragile; prefer the UI for future input changes.
+
+
+
+### Next steps — M1 (Static Cockpit)
 
 
 
@@ -150,17 +150,17 @@ Not started. Awaiting approval. Planned scope:
 
 
 
-\- Layered `Cockpit` scene: `SpaceWindow` (SubViewport), `WindowFrame`, `HoloTop`, `ConsolePanel`, `RevealPanel`, `AltitudeTrack`.
+- Layered `Cockpit` scene: `SpaceWindow` (SubViewport), `WindowFrame`, `HoloTop`, `ConsolePanel`, `RevealPanel`, `AltitudeTrack`.
 
-\- Placeholder cockpit visual (framed shapes, not real art).
+- Placeholder cockpit visual (framed shapes, not real art).
 
-\- Placeholder UI content inside the console panel.
+- Placeholder UI content inside the console panel.
 
-\- No gameplay. No data. No modes. No input handlers.
+- No gameplay. No data. No modes. No input handlers.
 
 
 
-\### Open decisions carried forward to M1+
+### Open decisions carried forward to M1+
 
 
 
@@ -383,3 +383,72 @@ bulk downloads, entity storage, exports, or gameplay changes.
 
 **Next Step:** Await owner/ChatGPT review of R2. Do not start R3 (canonical SQLite entity store)
 until it is explicitly authorized.
+
+---
+
+## Documentation Reconciliation (2026-11-28) — COMPLETED
+
+Updated:
+
+- `docs/PROJECT_BRIEF.md`
+- `docs/DEVELOPMENT_LOG.md`
+- `docs/HANDOFF.md`
+
+Reason:
+
+- Restore and preserve the detailed original M0, M1, M2, M3.1, and R2 milestone history.
+- No separate R1 section was present in the original committed log, so no R1 details were reconstructed beyond the R2 entry's recorded scope.
+- Reconcile the previous handoff's duplicate and contradictory status claims against the current repository.
+- Correct escaped Markdown markers while preserving the meaning of the original entries.
+- Record the unified repository paths for future contributors and implementation agents.
+
+### Unified repository boundaries
+
+- `E:\Krillion\project.godot\` — the active Godot project.
+- `E:\Krillion\voyager\` — the original web prototype and gameplay reference; it remains untouched.
+- `E:\Krillion\voyager-original-hold\` — a local backup folder; it was not inspected or modified.
+
+`project.godot/docs/` is the location of this log, the permanent project brief, and the operational handoff.
+
+### Verified current project state
+
+Static repository inspection verified that the following implementation and infrastructure are present:
+
+- `main/main.tscn` and `main/main.gd` route between the start screen and cockpit.
+- `cockpit/Cockpit.tscn` contains the cockpit layout, empty `SpaceWindow`, console, HUD, and waypoint status label.
+- Core domain scripts exist for data loading, fuzzy matching, rarity, navigation, scoring, answer processing, run state, and expedition management.
+- JSON data exists for tiers, waypoints, prompts, and 16 prototype questions.
+- GUT test scripts exist under `tests/`.
+- R2 research HTTP infrastructure exists under `research/`; it is separate from the game runtime.
+
+No source, scene, configuration, data, test, dependency, web-prototype, or backup file was modified during this reconciliation.
+
+### Historical versus current verification
+
+The test counts, editor checks, pass claims, and verification statements above are historical milestones. They are preserved as their original records and are not new claims made by this reconciliation.
+
+No new Godot or Python tests were run during this reconciliation. Consequently, editor startup, scene rendering, gameplay behavior, and test pass counts remain unverified by fresh current-work evidence.
+
+### Completed work
+
+- M0 Godot foundation.
+- M1 static cockpit block-out.
+- M2 core systems and gameplay-loop integration.
+- M2 victory-condition implementation in the source tree.
+- M3.1 prototype question authoring.
+- R1-R2 research pipeline work.
+- Documentation reconciliation.
+
+### Pending work
+
+- M3.2 prototype question-cycle integration, if owner-approved.
+- Daily Expedition implementation and shared-daily behavior.
+- Personal Exploration persistence and discovery behavior.
+- Zen Mode.
+- Final navigation and waypoint provenance decisions.
+- Fresh Godot editor and test-suite verification.
+- R3 canonical SQLite entity-store work, only after explicit owner authorization.
+
+### Unverified work
+
+The repository shows implementation files and historical test records, but this reconciliation does not independently verify runtime behavior. Before claiming a feature is ready, open the project in Godot and run the relevant tests or document the exact command and observed result.
