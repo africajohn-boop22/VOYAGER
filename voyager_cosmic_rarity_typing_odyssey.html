@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOYAGER — Cosmic Rarity Typing Odyssey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030712;
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        #space-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .lcars-panel {
+            background: rgba(6, 11, 24, 0.72);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+        }
+        @keyframes slideUpFade {
+            0% { transform: translateY(14px) scale(0.98); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .animate-panel {
+            animation: slideUpFade 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes transwarpPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.45); }
+            50% { box-shadow: 0 0 28px 6px rgba(251, 191, 36, 0.35); }
+        }
+        .transwarp-glow {
+            animation: transwarpPulse 2s infinite;
+        }
+        /* Custom scrollbar for flight log & map */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+        ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 9999px; }
+    </style>
+</head>
+<body class="relative h-screen w-screen overflow-hidden selection:bg-sky-400 selection:text-slate-950">
+
+    <!-- Full-Screen Vertical Space Journey & Federation Starship Canvas -->
+    <canvas id="space-canvas"></canvas>
+
+    <!-- Minimal Floating Top HUD Strip -->
+    <header class="fixed top-0 left-0 right-0 z-20 px-4 py-3 flex items-center justify-between gap-3 pointer-events-none">
+        <div class="flex items-center gap-2.5 pointer-events-auto bg-slate-950/65 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-sky-400/25">
+            <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2zm0 4.8l3.7 9.1-3.7-1.6-3.7 1.6L12 6.8z"/>
+            </svg>
+            <span class="font-black tracking-widest text-sm sm:text-base text-white">VOYAGER</span>
+            <span id="hdr-zone-tag" class="hidden sm:inline text-[10px] font-mono-tech font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300">
+                CISLUNAR SPACE
+            </span>
+        </div>
+
+        <!-- Live Telemetry Pills (Shown during flight) -->
+        <div id="flight-telemetry-bar" class="hidden flex items-center gap-2 sm:gap-3 pointer-events-auto bg-slate-950/75 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-sky-400/30 text-xs font-mono-tech">
+            <span class="text-slate-400">DIST <strong id="hud-distance" class="text-sky-300">408 km</strong></span>
+            <span class="text-slate-700">|</span>
+            <span class="text-slate-400">PTS <strong id="hud-score" class="text-white">0</strong></span>
+            <span class="text-slate-700">|</span>
+            <span id="hud-shields" title="Deflector Shields">🛡️🛡️🛡️</span>
+            <span id="hud-timer-box" class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200 font-black">20.0s</span>
+        </div>
+
+        <div class="flex items-center gap-2 pointer-events-auto">
+            <button id="btn-universe-map" type="button" class="px-3 py-1.5 rounded-full bg-slate-950/75 hover:bg-sky-500/20 backdrop-blur-md border border-sky-400/30 text-xs font-bold text-sky-300 transition cursor-pointer">
+                🌌 Map
+            </button>
+            <button id="btn-sound" type="button" class="w-8 h-8 rounded-full bg-slate-950/75 hover:bg-slate-800 backdrop-blur-md border border-slate-700/80 text-xs flex items-center justify-center transition cursor-pointer" title="Toggle Audio">
+                🔊
+            </button>
+        </div>
+    </header>
+
+    <!-- =============================================================== -->
+    <!-- SCREEN 1: COMPACT LAUNCH OVERLAY (SPACE DOMINATES SCREEN)       -->
+    <!-- =============================================================== -->
+    <section id="screen-start" class="fixed inset-0 z-10 flex items-end sm:items-center justify-center p-4 pb-8 pointer-events-none">
+        <div class="lcars-panel rounded-3xl p-5 sm:p-7 max-w-lg w-full space-y-4 pointer-events-auto animate-panel">
+            <div class="text-center space-y-1.5">
+                <div class="text-[11px] font-mono-tech font-bold uppercase tracking-widest text-sky-300">
+                    🖖 Starfleet Deep-Space Ascent
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white">
+                    Ascend Into the <span class="bg-gradient-to-r from-sky-300 via-cyan-300 to-amber-300 bg-clip-text text-transparent">Universe</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Type any valid answer. Rarer answers fire higher warp factors—propelling your starship upward from Earth out past the Solar System toward <strong class="text-amber-300">46.5 Billion Light-Years</strong>.
+                </p>
+            </div>
+
+            <!-- Compact 5-Tier Rarity Legend -->
+            <div class="flex flex-wrap items-center justify-center gap-1.5 text-[10px] font-mono-tech font-bold">
+                <span class="px-2 py-1 rounded-lg bg-slate-800/90 text-slate-300 border border-slate-700">1. Common → Impulse</span>
+                <span class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">2. Uncommon → Warp 2</span>
+                <span class="px-2 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-400/35">3. Rare → Warp 5</span>
+                <span class="px-2 py-1 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-400/40">4. Deep Cut → Leaves System</span>
+                <span class="px-2 py-1 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/50">5. 1-in-a-Million → Transwarp</span>
+            </div>
+
+            <!-- Compact Controls Row -->
+            <div class="grid grid-cols-3 gap-2">
+                <button type="button" id="btn-toggle-clock" class="px-3 py-2 rounded-xl bg-slate-900/90 border border-sky-400/40 text-xs font-bold text-sky-200 hover:bg-slate-800 transition cursor-pointer text-center">
+                    🚨 20s Clock
+                </button>
+                <select id="genre-select" class="px-2.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 focus:outline-none text-xs font-bold text-white cursor-pointer">
+                    <option value="ALL">🌐 All Genres</option>
+                    <option value="Geography">🗺️ Geography</option>
+                    <option value="Science & Nature">⚛️ Science</option>
+                    <option value="Pop Culture & Cinema">🎬 Cinema</option>
+                    <option value="Music">🎸 Music</option>
+                    <option value="History & Myth">🏛️ History</option>
+                    <option value="Gaming & Geek">💻 Tech/Geek</option>
+                    <option value="Food & Sports">🏆 Sports</option>
+                </select>
+                <button type="button" id="btn-toggle-source" class="px-2.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/50 text-xs font-bold text-emerald-300 transition cursor-pointer truncate">
+                    🌐 Wikidata
+                </button>
+            </div>
+
+            <button id="btn-start-mission" type="button" class="w-full py-3.5 rounded-2xl font-black text-sm sm:text-base tracking-wider uppercase text-slate-950 bg-gradient-to-r from-sky-400 via-cyan-300 to-amber-300 hover:brightness-110 active:scale-[0.99] transition shadow-xl shadow-sky-500/25 cursor-pointer">
+                🖖 ENGAGE WARP — DEPART EARTH
+            </button>
+        </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- SCREEN 2: BOTTOM COMMAND DOCK (SPACE VIEWPORT STAYS OPEN)       -->
+    <!-- =============================================================== -->
+    <section id="screen-game" class="hidden fixed inset-x-0 bottom-0 z-20 p-3 sm:p-5 pointer-events-none">
+        <div class="max-w-2xl mx-auto pointer-events-auto space-y-2">
+
+            <!-- Slim Timer Progress Bar -->
+            <div id="timer-track" class="w-full h-1 rounded-full bg-slate-900/80 overflow-hidden">
+                <div id="timer-bar" class="h-full bg-gradient-to-r from-sky-400 via-cyan-300 to-amber-300 transition-all duration-100" style="width: 100%;"></div>
+            </div>
+
+            <!-- Compact Transparent Bridge Console -->
+            <div class="lcars-panel rounded-3xl p-4 sm:p-5 animate-panel">
+                <!-- Minimal Prompt Header -->
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span id="q-category-pill" class="text-[10px] font-mono-tech font-extrabold uppercase tracking-widest text-sky-300">
+                        🪐 SECTOR
+                    </span>
+                    <div class="flex items-center gap-3 text-[11px] font-mono-tech text-slate-400">
+                        <span id="hud-streak" class="text-amber-300 font-bold">0x Streak</span>
+                        <button id="btn-end-early" type="button" class="text-rose-400 hover:text-rose-300 underline cursor-pointer">End</button>
+                    </div>
+                </div>
+
+                <!-- Question Prompt -->
+                <h2 id="q-text" class="text-base sm:text-xl font-black text-white leading-snug mb-3">
+                    Scanning sector...
+                </h2>
+
+                <!-- Loading State -->
+                <div id="q-loading-box" class="hidden py-4 flex items-center justify-center gap-3 text-xs font-mono-tech font-bold text-sky-300">
+                    <span class="w-4 h-4 border-2 border-sky-400/30 border-t-sky-400 rounded-full animate-spin"></span>
+                    <span>QUERYING WIKIDATA SUBSPACE...</span>
+                </div>
+
+                <!-- PHASE A: SINGLE-LINE TYPING INPUT -->
+                <form id="answer-form" class="space-y-1.5" autocomplete="off">
+                    <div class="flex gap-2">
+                        <input
+                            id="answer-input"
+                            type="text"
+                            placeholder="Type any valid answer & press ENTER..."
+                            class="flex-1 min-w-0 px-4 py-3 rounded-2xl bg-slate-950/85 border border-sky-400/45 focus:border-amber-300 focus:outline-none text-sm sm:text-base font-bold text-white placeholder-slate-500 transition"
+                            spellcheck="false"
+                        />
+                        <button
+                            type="submit"
+                            class="px-5 py-3 rounded-2xl font-black text-xs sm:text-sm uppercase tracking-wider text-slate-950 bg-gradient-to-r from-sky-400 to-cyan-300 hover:brightness-110 transition shrink-0 cursor-pointer"
+                        >
+                            WARP ↵
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] px-1">
+                        <span id="input-feedback" class="text-slate-400 truncate">Think obscure for higher warp speed</span>
+                        <button type="button" id="btn-scan-hint" class="text-sky-300 hover:text-amber-300 font-mono-tech font-bold shrink-0 ml-2 cursor-pointer">
+                            [Hint]
+                        </button>
+                    </div>
+                    <div id="hint-banner" class="hidden px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/30 text-[11px] text-sky-200 font-mono-tech"></div>
+                </form>
+
+                <!-- PHASE B: COMPACT ARRIVAL & RARITY STRIP -->
+                <div id="reveal-panel" class="hidden space-y-3">
+                    <div id="result-banner" class="p-3 rounded-2xl border flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span id="result-tier-badge" class="text-[10px] font-mono-tech font-black uppercase px-2 py-0.5 rounded">TIER</span>
+                                <span id="result-warp-badge" class="text-[10px] font-mono-tech font-bold text-slate-300">WARP</span>
+                            </div>
+                            <div id="result-title" class="font-black text-sm sm:text-base text-white truncate mt-0.5"></div>
+                            <div id="result-sub" class="text-xs text-slate-300 truncate"></div>
+                        </div>
+                        <div id="result-points-badge" class="text-base sm:text-lg font-mono-tech font-black px-3 py-1 rounded-xl bg-slate-950/80 shrink-0">
+                            +0
+                        </div>
+                    </div>
+
+                    <!-- Inline Rarity Benchmark + Next Button -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+                        <div id="spectrum-inline" class="text-[11px] font-mono-tech text-slate-300 truncate px-1"></div>
+                        <button id="btn-next-jump" type="button" class="px-6 py-3 rounded-2xl font-black text-xs sm:text-sm uppercase tracking-wider text-slate-950 bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-300 hover:brightness-110 transition shrink-0 cursor-pointer">
+                            NEXT WARP VECTOR ↵
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- SCREEN 3: COMPACT CAPTAIN'S VOYAGE SUMMARY                      -->
+    <!-- =============================================================== -->
+    <section id="screen-gameover" class="hidden fixed inset-0 z-30 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="lcars-panel rounded-3xl p-6 max-w-xl w-full space-y-5 animate-panel">
+            <div class="text-center space-y-1">
+                <div id="end-badge" class="inline-block px-3 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-300 text-[11px] font-mono-tech font-extrabold uppercase">
+                    🛡️ DEFLECTOR SHIELDS DEPLETED
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">
+                    Reached <span id="end-waypoint-name" class="text-sky-300">Mars</span>
+                </h2>
+                <p id="end-distance-desc" class="text-xs font-mono-tech text-amber-300">225,000,000 km from Earth</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="p-3 rounded-2xl bg-slate-950/85 border border-slate-800">
+                    <div class="text-[10px] font-mono-tech text-slate-400 uppercase">Score</div>
+                    <div id="end-score" class="text-lg sm:text-xl font-mono-tech font-black text-amber-300 mt-0.5">0</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-950/85 border border-slate-800">
+                    <div class="text-[10px] font-mono-tech text-slate-400 uppercase">Jumps</div>
+                    <div id="end-jumps" class="text-lg sm:text-xl font-mono-tech font-black text-sky-300 mt-0.5">0</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-950/85 border border-slate-800">
+                    <div class="text-[10px] font-mono-tech text-slate-400 uppercase">Rarest Pick</div>
+                    <div id="end-rarest" class="text-xs sm:text-sm font-black text-emerald-300 mt-1 truncate">—</div>
+                </div>
+            </div>
+
+            <div id="flight-log-list" class="max-h-44 overflow-y-auto space-y-1.5 pr-1"></div>
+
+            <div class="flex gap-2.5">
+                <button id="btn-play-again" type="button" class="flex-1 py-3.5 rounded-2xl font-black text-sm uppercase tracking-wider text-slate-950 bg-gradient-to-r from-sky-400 via-cyan-300 to-amber-300 hover:brightness-110 transition cursor-pointer">
+                    🖖 LAUNCH AGAIN
+                </button>
+                <button id="btn-go-home" type="button" class="px-5 py-3.5 rounded-2xl font-bold text-xs uppercase text-slate-200 bg-slate-800 hover:bg-slate-700 transition cursor-pointer">
+                    Console
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODAL: OBSERVABLE UNIVERSE ATLAS                                    -->
+    <!-- =================================================================== -->
+    <div id="universe-modal" class="hidden fixed inset-0 z-50 bg-slate-950/88 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="lcars-panel rounded-3xl max-w-3xl w-full p-5 sm:p-6 space-y-4 border border-sky-400/40 animate-panel max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between">
+                <div>
+                    <div class="text-[10px] font-mono-tech font-bold uppercase tracking-widest text-sky-300">Logarithmic Scale: 408 km → 46.5 Billion LY</div>
+                    <h3 class="text-lg sm:text-xl font-black text-white">Observable Universe Waypoints</h3>
+                </div>
+                <button type="button" id="btn-close-map" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono-tech font-bold text-slate-200 cursor-pointer">
+                    ✕ CLOSE
+                </button>
+            </div>
+            <div id="universe-atlas-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 overflow-y-auto pr-1 flex-1"></div>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // 2. FULL-SCREEN VERTICAL ASCENT CANVAS: STARSHIP + NASA LOCATION VISUALS
+        // =====================================================================
+        class StarshipCanvasEngine {
+            constructor(canvasId) {
+                this.canvas = document.getElementById(canvasId);
+                this.ctx = this.canvas.getContext('2d');
+                this.stars = [];
+                this.warpSpeed = 0.7;
+                this.targetWarpSpeed = 0.7;
+                this.shipSwayPhase = 0;
+
+                // Vertical upward climb state (0..1 across Cosmic Waypoints)
+                this.currentClimbNorm = 0;
+                this.targetClimbNorm = 0;
+
+                // Active celestial destination rendered directly in the space viewport
+                this.activeNode = null;
+                this.previousNode = null;
+                this.nodeTransition = 1; // 0 -> 1 glide in from top of screen
+                this.imageMap = new Map();
+
+                this.resize();
+                this.initStars(260);
+                window.addEventListener('resize', () => this.resize());
+            }
+
+            resize() {
+                this.w = this.canvas.width = window.innerWidth;
+                this.h = this.canvas.height = window.innerHeight;
+            }
+
+            initStars(count) {
+                this.stars = [];
+                for (let i = 0; i < count; i++) {
+                    this.stars.push({
+                        x: Math.random() * this.w,
+                        y: Math.random() * this.h,
+                        z: 0.35 + Math.random() * 1.75,
+                        size: 0.8 + Math.random() * 1.8,
+                        hue: Math.random() > 0.8 ? 198 : (Math.random() > 0.9 ? 42 : 215)
+                    });
+                }
+            }
+
+            triggerWarpBurst(tierLevel) {
+                const burstMap = [0, 10, 19, 30, 44, 62];
+                this.targetWarpSpeed = burstMap[tierLevel] || 14;
+                setTimeout(() => {
+                    this.targetWarpSpeed = 0.85;
+                }, 750 + tierLevel * 150);
+            }
+
+            setWaypointVisual(wp, imageUrl = null) {
+                if (!wp) {
+                    this.activeNode = null;
+                    this.previousNode = null;
+                    this.targetClimbNorm = 0;
+                    return;
+                }
+
+                const minLog = COSMIC_WAYPOINTS[0].logKm;
+                const maxLog = COSMIC_WAYPOINTS[COSMIC_WAYPOINTS.length - 1].logKm;
+                this.targetClimbNorm = Math.max(0, Math.min(1, (wp.logKm - minLog) / (maxLog - minLog)));
+
+                if (this.activeNode && this.activeNode.wp.id !== wp.id) {
+                    this.previousNode = { ...this.activeNode };
+                }
+
+                this.activeNode = {
+                    wp,
+                    img: null
+                };
+                this.nodeTransition = 0;
+
+                const urlToLoad = imageUrl || this.imageMap.get(wp.id) || wp.fallbackImg;
+                this.loadNodeImage(wp.id, urlToLoad);
+            }
+
+            loadNodeImage(wpId, url) {
+                if (!url) return;
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    this.imageMap.set(wpId, url);
+                    if (this.activeNode && this.activeNode.wp.id === wpId) {
+                        this.activeNode.img = img;
+                    }
+                };
+                img.src = url;
+            }
+
+            // Starfleet Explorer Starship oriented UPWARD (heading 0 deg / North)
+            drawFederationStarship(cx, cy, scale, warpFactor) {
+                const ctx = this.ctx;
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.scale(scale, scale);
+
+                const glowStrength = Math.min(2.5, 0.95 + warpFactor * 0.06);
+
+                // 1. Twin Vertical Blue Warp Nacelle Plumes (streaming downward as ship climbs up)
+                const plumeLen = 68 + warpFactor * 8.2;
+                [-27, 27].forEach(nx => {
+                    const grad = ctx.createLinearGradient(nx, 44, nx, 54 + plumeLen);
+                    grad.addColorStop(0, `rgba(186, 230, 253, ${0.8 * glowStrength})`);
+                    grad.addColorStop(0.45, `rgba(56, 189, 248, ${0.28 * glowStrength})`);
+                    grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.ellipse(nx, 50 + plumeLen * 0.48, 4.6 + warpFactor * 0.11, plumeLen * 0.54, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // 2. Swept Nacelle Pylons
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(-8, 22);
+                ctx.lineTo(-27, 40);
+                ctx.moveTo(8, 22);
+                ctx.lineTo(27, 40);
+                ctx.stroke();
+
+                // 3. Twin Vertical Warp Nacelles + Red Bussard Collectors
+                [-27, 27].forEach(nx => {
+                    ctx.fillStyle = '#cbd5e1';
+                    ctx.strokeStyle = '#475569';
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.roundRect(nx - 4.5, 16, 9, 48, 4.5);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Glowing Blue Warp Grille
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.shadowColor = '#38bdf8';
+                    ctx.shadowBlur = 12 * glowStrength;
+                    ctx.fillRect(nx - 2, 24, 4, 34);
+                    ctx.shadowBlur = 0;
+
+                    // Top Red Bussard Collector Dome
+                    ctx.fillStyle = '#f97316';
+                    ctx.shadowColor = '#ef4444';
+                    ctx.shadowBlur = 10;
+                    ctx.beginPath();
+                    ctx.arc(nx, 16, 4.2, Math.PI, 0);
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                });
+
+                // 4. Secondary Engineering Hull & Deflector Dish
+                ctx.fillStyle = '#e2e8f0';
+                ctx.beginPath();
+                ctx.ellipse(0, 18, 9.5, 25, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Glowing Amber Deflector Dish
+                ctx.fillStyle = '#fbbf24';
+                ctx.shadowColor = '#f59e0b';
+                ctx.shadowBlur = 12;
+                ctx.beginPath();
+                ctx.ellipse(0, -6, 6.2, 3.2, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                // 5. Primary Saucer Hull (Top)
+                const saucerGrad = ctx.createRadialGradient(-4, -24, 4, 0, -22, 34);
+                saucerGrad.addColorStop(0, '#f8fafc');
+                saucerGrad.addColorStop(0.7, '#cbd5e1');
+                saucerGrad.addColorStop(1, '#64748b');
+                ctx.fillStyle = saucerGrad;
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.ellipse(0, -22, 28, 34, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Saucer Accent Ring & Bridge
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.ellipse(0, -22, 20, 24, 0, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.fillStyle = '#f8fafc';
+                ctx.beginPath();
+                ctx.arc(0, -22, 6.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#38bdf8';
+                ctx.beginPath();
+                ctx.arc(0, -23, 2.4, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Port Red & Starboard Green Running Lights
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.arc(-26.5, -22, 1.9, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#22c55e';
+                ctx.beginPath();
+                ctx.arc(26.5, -22, 1.9, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            // Draw the reached Celestial Location right inside the Space Canvas (NASA photo orb + clean HUD callout)
+            drawCelestialWaypoint(node, x, y, alpha) {
+                if (!node || alpha <= 0.01) return;
+                const ctx = this.ctx;
+                const wp = node.wp;
+                const radius = Math.max(54, Math.min(this.w, this.h) * 0.11);
+
+                ctx.save();
+                ctx.globalAlpha = alpha;
+
+                // Soft atmospheric / cosmic halo
+                const halo = ctx.createRadialGradient(x, y, radius * 0.65, x, y, radius * 1.65);
+                halo.addColorStop(0, wp.orbColors[0] + '55');
+                halo.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                ctx.fillStyle = halo;
+                ctx.beginPath();
+                ctx.arc(x, y, radius * 1.65, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Circular clipped NASA imagery (or procedural planetary gradient fallback)
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.clip();
+
+                if (node.img && node.img.complete && node.img.naturalWidth > 0) {
+                    const iw = node.img.naturalWidth;
+                    const ih = node.img.naturalHeight;
+                    const scale = Math.max((radius * 2) / iw, (radius * 2) / ih);
+                    ctx.drawImage(node.img, x - (iw * scale) / 2, y - (ih * scale) / 2, iw * scale, ih * scale);
+                } else {
+                    const orbGrad = ctx.createRadialGradient(x - radius * 0.3, y - radius * 0.3, radius * 0.1, x, y, radius);
+                    orbGrad.addColorStop(0, wp.orbColors[0]);
+                    orbGrad.addColorStop(1, wp.orbColors[1]);
+                    ctx.fillStyle = orbGrad;
+                    ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+                }
+                ctx.restore();
+
+                // Crisp Sensor Reticle Ring around the Celestial Body
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(x, y, radius + 3, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Minimalist Callout Label beside/below the celestial orb
+                const isMobile = this.w < 640;
+                const labelX = isMobile ? x : x + radius + 18;
+                const labelY = isMobile ? y + radius + 22 : y - 14;
+                ctx.textAlign = isMobile ? 'center' : 'left';
+
+                ctx.fillStyle = '#38bdf8';
+                ctx.font = '700 11px "JetBrains Mono", monospace';
+                ctx.fillText(`${wp.distLabel.toUpperCase()} • ${wp.lightTime.toUpperCase()}`, labelX, labelY);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '900 18px "Inter", sans-serif';
+                ctx.fillText(wp.name, labelX, labelY + 21);
+
+                // Short 1-line astronomical subtitle
+                ctx.fillStyle = '#cbd5e1';
+                ctx.font = '500 12px "Inter", sans-serif';
+                const shortDesc = wp.desc.length > 74 ? wp.desc.slice(0, 71) + '...' : wp.desc;
+                ctx.fillText(shortDesc, labelX, labelY + 40);
+
+                ctx.restore();
+            }
+
+            // Vertical Logarithmic Altitude Track along the right edge of space
+            drawVerticalAltitudeTrack() {
+                const ctx = this.ctx;
+                const trackX = this.w - (this.w < 640 ? 18 : 34);
+                const topY = 74;
+                const botY = this.h - (this.w < 640 ? 225 : 210);
+                if (botY <= topY + 60) return;
+
+                ctx.save();
+                // Track spine
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(trackX, botY);
+                ctx.lineTo(trackX, topY);
+                ctx.stroke();
+
+                // Filled climb progress
+                const curY = botY - this.currentClimbNorm * (botY - topY);
+                const progGrad = ctx.createLinearGradient(0, botY, 0, curY);
+                progGrad.addColorStop(0, '#38bdf8');
+                progGrad.addColorStop(1, '#fbbf24');
+                ctx.strokeStyle = progGrad;
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(trackX, botY);
+                ctx.lineTo(trackX, curY);
+                ctx.stroke();
+
+                // Milestone ticks
+                const milestones = [
+                    { norm: 0.0, label: 'EARTH' },
+                    { norm: 0.36, label: 'HELIOPAUSE' },
+                    { norm: 0.70, label: 'GALAXY CORE' },
+                    { norm: 1.0, label: '46.5B LY' }
+                ];
+                ctx.font = '700 9px "JetBrains Mono", monospace';
+                ctx.textAlign = 'right';
+                milestones.forEach(m => {
+                    const my = botY - m.norm * (botY - topY);
+                    ctx.fillStyle = this.currentClimbNorm >= m.norm - 0.01 ? '#38bdf8' : 'rgba(148, 163, 184, 0.5)';
+                    ctx.beginPath();
+                    ctx.arc(trackX, my, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (this.w >= 640) {
+                        ctx.fillText(m.label, trackX - 9, my + 3);
+                    }
+                });
+
+                // Glowing Ship Beacon Dot on Track
+                ctx.fillStyle = '#fbbf24';
+                ctx.shadowColor = '#fbbf24';
+                ctx.shadowBlur = 10;
+                ctx.beginPath();
+                ctx.arc(trackX, curY, 5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            render(dt) {
+                const ctx = this.ctx;
+                this.warpSpeed += (this.targetWarpSpeed - this.warpSpeed) * Math.min(1, dt * 5.5);
+                this.currentClimbNorm += (this.targetClimbNorm - this.currentClimbNorm) * Math.min(1, dt * 2.8);
+                this.shipSwayPhase += dt * 1.6;
+                if (this.nodeTransition < 1) {
+                    this.nodeTransition = Math.min(1, this.nodeTransition + dt * 1.9);
+                }
+
+                // Deep Space Gradient
+                const bg = ctx.createRadialGradient(this.w * 0.5, this.h * 0.35, 30, this.w * 0.5, this.h * 0.5, Math.max(this.w, this.h));
+                bg.addColorStop(0, '#0b1938');
+                bg.addColorStop(0.55, '#040917');
+                bg.addColorStop(1, '#010308');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, this.w, this.h);
+
+                // Vertical Downward Starfield Streaming (so Starship appears to fly UPWARD!)
+                for (const s of this.stars) {
+                    const speed = (22 + this.warpSpeed * 28) * s.z;
+                    s.y += speed * dt;
+                    if (s.y > this.h + 60) {
+                        s.y = -20;
+                        s.x = Math.random() * this.w;
+                    }
+
+                    const streakLen = Math.max(s.size, this.warpSpeed * 2.5 * s.z);
+                    ctx.strokeStyle = `hsla(${s.hue}, 90%, 88%, ${Math.min(0.95, 0.35 + s.z * 0.35)})`;
+                    ctx.lineWidth = s.size;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(s.x, s.y);
+                    ctx.lineTo(s.x, s.y - streakLen);
+                    ctx.stroke();
+                }
+
+                // Smooth ease-out for arriving Celestial Location
+                const ease = 1 - Math.pow(1 - this.nodeTransition, 3);
+                const centerX = this.w < 640 ? this.w * 0.5 : this.w * 0.42;
+                const targetNodeY = this.h * 0.25;
+
+                // Previous node drifts down and fades out as the ship climbs past it
+                if (this.previousNode && this.nodeTransition < 1) {
+                    const oldY = targetNodeY + ease * (this.h * 0.45);
+                    this.drawCelestialWaypoint(this.previousNode, centerX, oldY, 1 - ease);
+                }
+
+                // Active reached location glides down into position above the ascending starship
+                if (this.activeNode) {
+                    const entryY = -90 + ease * (targetNodeY + 90);
+                    this.drawCelestialWaypoint(this.activeNode, centerX, entryY, ease);
+                }
+
+                // Starship rises higher on the screen as you climb deeper into the universe!
+                const baseShipY = this.activeNode
+                    ? this.h * (0.57 - this.currentClimbNorm * 0.08)
+                    : this.h * 0.42;
+                const shipX = (this.w < 640 ? this.w * 0.5 : this.w * 0.42) + Math.sin(this.shipSwayPhase) * 6;
+                const shipY = baseShipY - Math.min(28, this.warpSpeed * 0.55);
+                const shipScale = this.w < 640 ? 0.85 : 1.12;
+
+                this.drawFederationStarship(shipX, shipY, shipScale, this.warpSpeed);
+
+                if (this.activeNode) {
+                    this.drawVerticalAltitudeTrack();
+                }
+            }
+        }
+
+        // =====================================================================
+        // 3. SCIENTIFICALLY CALIBRATED ASTRONOMICAL WAYPOINTS (EARTH -> 46.5B LY)
+        // =====================================================================
+        // logKm = log10(distance from Earth in kilometers), spanning 2.61 (408 km) to 23.64 (46.5B LY)
+        const COSMIC_WAYPOINTS = [
+            {
+                id: 'leo', name: 'Low Earth Orbit (ISS)', catalog: 'SOL III // ORBITAL',
+                region: 'Cislunar Space', knownLevel: 'HIGH (Human Outpost)',
+                logKm: 2.61, distLabel: '408 km', lightTime: '0.0014 sec',
+                nasaQuery: 'International Space Station Earth orbit',
+                fallbackImg: 'https://placehold.co/800x400/082f49/38bdf8?text=LOW+EARTH+ORBIT+(408+KM)',
+                credit: 'NASA Johnson Space Center',
+                orbColors: ['#38bdf8', '#1d4ed8'],
+                desc: 'Humanity’s orbital research laboratory traveling at 28,000 km/h—our starting point before engaging warp propulsion.'
+            },
+            {
+                id: 'moon', name: 'The Moon (Luna)', catalog: 'SOL III-A // LUNA',
+                region: 'Cislunar Space', knownLevel: 'HIGH (Apollo Landings)',
+                logKm: 5.58, distLabel: '384,400 km', lightTime: '1.28 sec',
+                nasaQuery: 'Apollo Moon surface lunar',
+                fallbackImg: 'https://placehold.co/800x400/1e293b/e2e8f0?text=THE+MOON+(384,400+KM)',
+                credit: 'NASA Lunar Reconnaissance Orbiter',
+                orbColors: ['#e2e8f0', '#64748b'],
+                desc: 'Earth’s sole natural satellite and the only world beyond Earth where humans have walked.'
+            },
+            {
+                id: 'venus', name: 'Venus', catalog: 'SOL II // VENUS',
+                region: 'Inner Solar System', knownLevel: 'HIGH (Venera / Magellan)',
+                logKm: 7.61, distLabel: '41 Million km (0.28 AU)', lightTime: '2 min 17 sec',
+                nasaQuery: 'Venus Magellan radar surface',
+                fallbackImg: 'https://placehold.co/800x400/78350f/fbbf24?text=VENUS+(0.28+AU)',
+                credit: 'NASA / JPL Magellan Mission',
+                orbColors: ['#fde68a', '#d97706'],
+                desc: 'Shrouded in sulfuric acid clouds with a runaway greenhouse surface temperature of 465°C—hotter than Mercury.'
+            },
+            {
+                id: 'mars', name: 'Mars', catalog: 'SOL IV // MARS',
+                region: 'Inner Solar System', knownLevel: 'HIGH (Perseverance / Curiosity)',
+                logKm: 7.89, distLabel: '78 Million km (0.52 AU)', lightTime: '4 min 20 sec',
+                nasaQuery: 'Mars Perseverance rover Jezero crater',
+                fallbackImg: 'https://placehold.co/800x400/7f1d1d/fca5a5?text=MARS+(0.52+AU)',
+                credit: 'NASA / JPL-Caltech',
+                orbColors: ['#f87171', '#991b1b'],
+                desc: 'Home to Olympus Mons, the tallest volcano in the Solar System, and ancient river deltas explored by NASA rovers.'
+            },
+            {
+                id: 'ceres', name: 'Ceres (Main Asteroid Belt)', catalog: '1 CERES // DWARF PLANET',
+                region: 'Main Asteroid Belt', knownLevel: 'HIGH (Dawn Orbiter)',
+                logKm: 8.62, distLabel: '414 Million km (2.77 AU)', lightTime: '23 min',
+                nasaQuery: 'Ceres Dawn Occator crater',
+                fallbackImg: 'https://placehold.co/800x400/334155/94a3b8?text=CERES+ASTEROID+BELT+(2.77+AU)',
+                credit: 'NASA / JPL Dawn Mission',
+                orbColors: ['#94a3b8', '#475569'],
+                desc: 'The largest object in the asteroid belt between Mars and Jupiter, featuring bright sodium carbonate salt deposits.'
+            },
+            {
+                id: 'jupiter', name: 'Jupiter & Europa', catalog: 'SOL V // JOVIAN SYSTEM',
+                region: 'Outer Solar System', knownLevel: 'HIGH (Juno / Galileo)',
+                logKm: 8.89, distLabel: '778 Million km (5.2 AU)', lightTime: '43 min 15 sec',
+                nasaQuery: 'Jupiter Juno Great Red Spot',
+                fallbackImg: 'https://placehold.co/800x400/7c2d12/fdba74?text=JUPITER+(5.2+AU)',
+                credit: 'NASA / SwRI JunoCam',
+                orbColors: ['#fdba74', '#c2410c'],
+                desc: 'King of the planets—more than twice as massive as all other planets combined, orbited by subsurface-ocean moon Europa.'
+            },
+            {
+                id: 'saturn', name: 'Saturn & Enceladus', catalog: 'SOL VI // CRONIAN SYSTEM',
+                region: 'Outer Solar System', knownLevel: 'HIGH (Cassini-Huygens)',
+                logKm: 9.15, distLabel: '1.43 Billion km (9.5 AU)', lightTime: '1 hr 19 min',
+                nasaQuery: 'Saturn Cassini rings',
+                fallbackImg: 'https://placehold.co/800x400/713f12/fde047?text=SATURN+(9.5+AU)',
+                credit: 'NASA / JPL Cassini',
+                orbColors: ['#fde047', '#a16207'],
+                hasRing: true,
+                desc: 'Adorned by an icy ring system spanning 282,000 km across, while its moon Enceladus vents water-ice geysers into space.'
+            },
+            {
+                id: 'uranus', name: 'Uranus', catalog: 'SOL VII // ICE GIANT',
+                region: 'Outer Solar System', knownLevel: 'MODERATE (Voyager 2 Flyby)',
+                logKm: 9.46, distLabel: '2.87 Billion km (19.2 AU)', lightTime: '2 hr 40 min',
+                nasaQuery: 'Uranus James Webb rings',
+                fallbackImg: 'https://placehold.co/800x400/164e63/67e8f9?text=URANUS+(19.2+AU)',
+                credit: 'NASA / ESA / CSA JWST',
+                orbColors: ['#67e8f9', '#0e7490'],
+                hasRing: true,
+                desc: 'An ice giant rotating on its side at a 98-degree axial tilt, visited only once by Voyager 2 in January 1986.'
+            },
+            {
+                id: 'neptune', name: 'Neptune & Triton', catalog: 'SOL VIII // ICE GIANT',
+                region: 'Outer Solar System', knownLevel: 'MODERATE (Voyager 2 Flyby)',
+                logKm: 9.65, distLabel: '4.5 Billion km (30.1 AU)', lightTime: '4 hr 10 min',
+                nasaQuery: 'Neptune Voyager 2 Great Dark Spot',
+                fallbackImg: 'https://placehold.co/800x400/1e3a8a/60a5fa?text=NEPTUNE+(30.1+AU)',
+                credit: 'NASA / JPL Voyager 2',
+                orbColors: ['#60a5fa', '#1d4ed8'],
+                desc: 'Swept by supersonic methane winds reaching 2,100 km/h—the outermost major planet in our Solar System.'
+            },
+            {
+                id: 'pluto', name: 'Pluto & Kuiper Belt', catalog: '134340 PLUTO // KUIPER BELT',
+                region: 'Kuiper Belt', knownLevel: 'MODERATE (New Horizons)',
+                logKm: 9.77, distLabel: '5.9 Billion km (39.5 AU)', lightTime: '5 hr 28 min',
+                nasaQuery: 'Pluto New Horizons Tombaugh Regio',
+                fallbackImg: 'https://placehold.co/800x400/312e81/c7d2fe?text=PLUTO+%26+KUIPER+BELT+(39.5+AU)',
+                credit: 'NASA / JHUAPL / SwRI',
+                orbColors: ['#e2e8f0', '#94a3b8'],
+                desc: 'A nitrogen-ice heart (Sputnik Planitia) dominates this distant Kuiper Belt world imaged during New Horizons’ 2015 flyby.'
+            },
+            {
+                id: 'heliopause', name: 'Heliopause (Voyager 1 Boundary)', catalog: 'INTERSTELLAR BOUNDARY // 122 AU',
+                region: 'Solar System Edge', knownLevel: 'FRONTIER (Voyager 1 & 2)',
+                logKm: 10.26, distLabel: '18.3 Billion km (122 AU)', lightTime: '16 hr 55 min',
+                nasaQuery: 'Voyager interstellar space heliosphere',
+                fallbackImg: 'https://placehold.co/800x400/1e1b4b/a5b4fc?text=HELIOPAUSE+BOUNDARY+(122+AU)',
+                credit: 'NASA / JPL Voyager Interstellar Mission',
+                orbColors: ['#818cf8', '#312e81'],
+                desc: 'YOU HAVE LEFT THE SOLAR SYSTEM! Here the Sun’s solar wind bows to the pressure of interstellar space—only Voyager 1 & 2 have crossed this threshold.'
+            },
+            {
+                id: 'oort', name: 'Outer Oort Cloud', catalog: 'COMETARY HALO // ~1.5 LY',
+                region: 'Interstellar Fringe', knownLevel: 'SPARSE (Theoretical / Unvisited)',
+                logKm: 13.15, distLabel: '1.5 Light-Years (94,800 AU)', lightTime: '1.5 Years',
+                nasaQuery: 'Comet Hale Bopp Oort cloud',
+                fallbackImg: 'https://placehold.co/800x400/0f172a/7dd3fc?text=OORT+CLOUD+(1.5+LIGHT-YEARS)',
+                credit: 'NASA / ESA Hubble Archive',
+                orbColors: ['#7dd3fc', '#1e293b'],
+                desc: 'Uncharted spherical shell of trillions of icy planetesimals surrounding the Sun—no spacecraft will reach here for 30,000 years.'
+            },
+            {
+                id: 'proxima', name: 'Proxima Centauri & Proxima b', catalog: 'ALPHA CENTAURI C // M5.5Ve',
+                region: 'Local Interstellar Cloud', knownLevel: 'TELESCOPE ONLY (4.24 LY)',
+                logKm: 13.60, distLabel: '4.24 Light-Years', lightTime: '4 Years, 88 Days',
+                nasaQuery: 'Proxima Centauri Hubble',
+                fallbackImg: 'https://placehold.co/800x400/450a0a/fca5a5?text=PROXIMA+CENTAURI+(4.24+LY)',
+                credit: 'NASA / ESA Hubble Space Telescope',
+                orbColors: ['#f87171', '#7f1d1d'],
+                desc: 'The closest known star to our Sun—a red dwarf flare star orbited by rocky exoplanet Proxima b inside its habitable zone.'
+            },
+            {
+                id: 'sirius', name: 'Sirius (The Dog Star)', catalog: 'ALPHA CANIS MAJORIS // A1V',
+                region: 'Local Bubble', knownLevel: 'TELESCOPE ONLY (8.6 LY)',
+                logKm: 13.91, distLabel: '8.6 Light-Years', lightTime: '8 Years, 219 Days',
+                nasaQuery: 'Sirius Hubble white dwarf',
+                fallbackImg: 'https://placehold.co/800x400/0c4a6e/bae6fd?text=SIRIUS+BINARY+(8.6+LY)',
+                credit: 'NASA / ESA Hubble',
+                orbColors: ['#bae6fd', '#0284c7'],
+                desc: 'The brightest star in Earth’s night sky—a binary system pairing a blazing white main-sequence star with white dwarf Sirius B.'
+            },
+            {
+                id: 'trappist1', name: 'TRAPPIST-1 Seven-Planet System', catalog: '2MASS J23062928-0502285',
+                region: 'Local Bubble', knownLevel: 'TELESCOPE ONLY (40.7 LY)',
+                logKm: 14.58, distLabel: '40.7 Light-Years', lightTime: '40.7 Years',
+                nasaQuery: 'TRAPPIST-1 exoplanets Spitzer',
+                fallbackImg: 'https://placehold.co/800x400/4c1d95/ddd6fe?text=TRAPPIST-1+SYSTEM+(40.7+LY)',
+                credit: 'NASA / JPL-Caltech / Spitzer',
+                orbColors: ['#c084fc', '#581c87'],
+                desc: 'An ultra-cool red dwarf orbited by seven Earth-sized rocky worlds—three of which lie within the temperate habitable zone.'
+            },
+            {
+                id: 'pleiades', name: 'Pleiades Open Star Cluster', catalog: 'MESSIER 45 // SEVEN SISTERS',
+                region: 'Orion Arm', knownLevel: 'TELESCOPE ONLY (444 LY)',
+                logKm: 15.62, distLabel: '444 Light-Years', lightTime: '444 Years (Galileo Era)',
+                nasaQuery: 'Pleiades M45 reflection nebula',
+                fallbackImg: 'https://placehold.co/800x400/172554/93c5fd?text=PLEIADES+M45+(444+LY)',
+                credit: 'NASA / ESA / AURA',
+                orbColors: ['#93c5fd', '#1d4ed8'],
+                desc: 'Hot, luminous B-type stars plowing through a dusty interstellar cloud, scattering eerie blue reflection light across 444 light-years.'
+            },
+            {
+                id: 'orion', name: 'Orion Nebula Stellar Nursery', catalog: 'MESSIER 42 // NGC 1976',
+                region: 'Orion-Cygnus Arm', knownLevel: 'TELESCOPE ONLY (1,344 LY)',
+                logKm: 16.10, distLabel: '1,344 Light-Years', lightTime: '1,344 Years',
+                nasaQuery: 'Orion Nebula Hubble Webb',
+                fallbackImg: 'https://placehold.co/800x400/581c87/f0abfc?text=ORION+NEBULA+M42+(1,344+LY)',
+                credit: 'NASA / ESA / CSA JWST & Hubble',
+                orbColors: ['#f0abfc', '#7e22ce'],
+                desc: 'The closest massive star-forming region to Earth, where protoplanetary disks are actively condensing into brand-new solar systems.'
+            },
+            {
+                id: 'crab', name: 'Crab Nebula Supernova Remnant', catalog: 'MESSIER 1 // NGC 1952',
+                region: 'Perseus Arm', knownLevel: 'TELESCOPE ONLY (6,500 LY)',
+                logKm: 16.79, distLabel: '6,500 Light-Years', lightTime: '6,500 Years',
+                nasaQuery: 'Crab Nebula Hubble Webb',
+                fallbackImg: 'https://placehold.co/800x400/7c2d12/fde047?text=CRAB+NEBULA+M1+(6,500+LY)',
+                credit: 'NASA / ESA / CSA',
+                orbColors: ['#fb923c', '#9a3412'],
+                desc: 'Expanding debris from a supernova witnessed by astronomers in 1054 AD, powered by a rapidly spinning neutron pulsar at its core.'
+            },
+            {
+                id: 'pillars', name: 'Pillars of Creation (Eagle Nebula)', catalog: 'MESSIER 16 // NGC 6611',
+                region: 'Sagittarius Arm', knownLevel: 'TELESCOPE ONLY (6,500 LY)',
+                logKm: 16.82, distLabel: '6,500 Light-Years', lightTime: '6,500 Years',
+                nasaQuery: 'Pillars of Creation Webb Hubble',
+                fallbackImg: 'https://placehold.co/800x400/422006/fbbf24?text=PILLARS+OF+CREATION+(6,500+LY)',
+                credit: 'NASA / ESA / CSA JWST',
+                orbColors: ['#fbbf24', '#78350f'],
+                desc: 'Towering spires of cold molecular hydrogen and dust five light-years tall, sculpted by ultraviolet radiation from newborn stars.'
+            },
+            {
+                id: 'sgrA', name: 'Sagittarius A* (Galactic Core)', catalog: 'MILKY WAY SMBH // 4.3M SOLAR MASSES',
+                region: 'Milky Way Galactic Center', knownLevel: 'EHT RADIO IMAGE (26,670 LY)',
+                logKm: 17.40, distLabel: '26,670 Light-Years', lightTime: '26,670 Years',
+                nasaQuery: 'Sagittarius A black hole Chandra',
+                fallbackImg: 'https://placehold.co/800x400/451a03/fb923c?text=SAGITTARIUS+A*+CORE+(26,670+LY)',
+                credit: 'NASA Chandra / Event Horizon Telescope',
+                orbColors: ['#f97316', '#000000'],
+                desc: 'The supermassive black hole anchoring the center of our entire Milky Way galaxy, weighing 4.3 million times the mass of our Sun.'
+            },
+            {
+                id: 'lmc', name: 'Large Magellanic Cloud & Tarantula Nebula', catalog: 'ESO 56-G 115 // SATELLITE GALAXY',
+                region: 'Milky Way Halo', knownLevel: 'EXTRAGALACTIC (163,000 LY)',
+                logKm: 18.19, distLabel: '163,000 Light-Years', lightTime: '163,000 Years',
+                nasaQuery: 'Tarantula Nebula Large Magellanic Cloud',
+                fallbackImg: 'https://placehold.co/800x400/1e1b4b/818cf8?text=LARGE+MAGELLANIC+CLOUD+(163,000+LY)',
+                credit: 'NASA / ESA / CSA JWST',
+                orbColors: ['#a5b4fc', '#3730a3'],
+                desc: 'You have exited the Milky Way! This dwarf satellite galaxy hosts the Tarantula Nebula—the most violent star-forming region in our local cosmic neighborhood.'
+            },
+            {
+                id: 'andromeda', name: 'Andromeda Galaxy', catalog: 'MESSIER 31 // NGC 224',
+                region: 'Local Group', knownLevel: 'EXTRAGALACTIC (2.54 Million LY)',
+                logKm: 19.38, distLabel: '2.54 Million Light-Years', lightTime: '2.54 Million Years',
+                nasaQuery: 'Andromeda Galaxy M31 Hubble',
+                fallbackImg: 'https://placehold.co/800x400/1e293b/38bdf8?text=ANDROMEDA+GALAXY+M31+(2.54M+LY)',
+                credit: 'NASA / ESA Hubble PHAT Survey',
+                orbColors: ['#38bdf8', '#1e3a8a'],
+                hasRing: true,
+                desc: 'A trillion-star spiral giant racing toward the Milky Way at 110 km/s—the most distant object easily visible to the naked human eye.'
+            },
+            {
+                id: 'sombrero', name: 'Sombrero Galaxy', catalog: 'MESSIER 104 // NGC 4594',
+                region: 'Virgo II Cloud', knownLevel: 'EXTRAGALACTIC (29.3 Million LY)',
+                logKm: 20.44, distLabel: '29.3 Million Light-Years', lightTime: '29.3 Million Years',
+                nasaQuery: 'Sombrero Galaxy M104 Hubble',
+                fallbackImg: 'https://placehold.co/800x400/312e81/fde68a?text=SOMBRERO+GALAXY+M104+(29.3M+LY)',
+                credit: 'NASA / ESA Hubble Heritage',
+                orbColors: ['#fde68a', '#312e81'],
+                hasRing: true,
+                desc: 'Famous for its brilliant white core, symmetrical dust lane, and a halo containing nearly 2,000 ancient globular star clusters.'
+            },
+            {
+                id: 'virgo', name: 'Messier 87 & Virgo Supercluster', catalog: 'VIRGO A // NGC 4486',
+                region: 'Laniakea Supercluster', knownLevel: 'EXTRAGALACTIC (53.5 Million LY)',
+                logKm: 20.70, distLabel: '53.5 Million Light-Years', lightTime: '53.5 Million Years',
+                nasaQuery: 'Messier 87 jet Hubble',
+                fallbackImg: 'https://placehold.co/800x400/4c1d95/f59e0b?text=M87+VIRGO+CLUSTER+(53.5M+LY)',
+                credit: 'NASA / ESA / EHT',
+                orbColors: ['#f59e0b', '#4c1d95'],
+                desc: 'A supergiant elliptical galaxy launching a 5,000-light-year relativistic plasma jet from a 6.5-billion-solar-mass black hole.'
+            },
+            {
+                id: 'coma', name: 'Coma Galaxy Cluster & Cosmic Web', catalog: 'ABELL 1656 // >1,000 GALAXIES',
+                region: 'CfA2 Great Wall', knownLevel: 'DEEP FIELD (321 Million LY)',
+                logKm: 21.48, distLabel: '321 Million Light-Years', lightTime: '321 Million Years',
+                nasaQuery: 'Coma Cluster galaxies Hubble',
+                fallbackImg: 'https://placehold.co/800x400/0f172a/c084fc?text=COMA+CLUSTER+(321M+LY)',
+                credit: 'NASA / ESA Hubble',
+                orbColors: ['#c084fc', '#1e1b4b'],
+                desc: 'A dense metropolis of over 1,000 galaxies bound together by dark matter along a massive filament of the Cosmic Web.'
+            },
+            {
+                id: 'ton618', name: 'TON 618 Hyperluminous Quasar', catalog: 'QUASAR // 66 BILLION SOLAR MASSES',
+                region: 'High-Redshift Universe', knownLevel: 'DEEP FIELD (10.8 Billion LY)',
+                logKm: 23.01, distLabel: '10.8 Billion Light-Years', lightTime: '10.8 Billion Years',
+                nasaQuery: 'Quasar Hubble gravitational lens',
+                fallbackImg: 'https://placehold.co/800x400/3b0764/38bdf8?text=TON+618+QUASAR+(10.8B+LY)',
+                credit: 'NASA / ESA Hubble Deep Space',
+                orbColors: ['#38bdf8', '#581c87'],
+                desc: 'Shining with the light of 140 trillion Suns, this ancient quasar harbors one of the most massive black holes ever discovered.'
+            },
+            {
+                id: 'edge', name: 'Cosmic Microwave Background Horizon', catalog: 'OBSERVABLE UNIVERSE EDGE // z = 1100',
+                region: 'Particle Horizon', knownLevel: 'COSMIC LIMIT (46.5 Billion LY)',
+                logKm: 23.64, distLabel: '46.5 Billion Light-Years', lightTime: '13.8 Billion Years (Big Bang Echo)',
+                nasaQuery: 'Planck Cosmic Microwave Background',
+                fallbackImg: 'https://placehold.co/800x400/1e1b4b/fbbf24?text=EDGE+OF+OBSERVABLE+UNIVERSE+(46.5B+LY)',
+                credit: 'ESA / NASA Planck Collaboration',
+                orbColors: ['#fbbf24', '#0284c7'],
+                desc: 'THE EDGE OF THE OBSERVABLE UNIVERSE! Beyond this fossil light from 380,000 years after the Big Bang, the universe is opaque to all photons.'
+            }
+        ];
+
+        // =====================================================================
+        // 4. LIVE NASA IMAGE API FETCHER (NO API KEY NEEDED)
+        // =====================================================================
+        const nasaImageCache = new Map();
+        async function fetchNasaWaypointImage(wp) {
+            if (nasaImageCache.has(wp.id)) {
+                return nasaImageCache.get(wp.id);
+            }
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 4500);
+                const url = `https://images-api.nasa.gov/search?q=${encodeURIComponent(wp.nasaQuery)}&media_type=image`;
+                const res = await fetch(url, { signal: controller.signal });
+                clearTimeout(timer);
+                if (!res.ok) throw new Error('NASA API status');
+                const json = await res.json();
+                const items = json?.collection?.items || [];
+                for (const item of items) {
+                    const thumb = item?.links?.find(l => l.rel === 'preview' && l.href)?.href;
+                    if (thumb) {
+                        nasaImageCache.set(wp.id, thumb);
+                        return thumb;
+                    }
+                }
+            } catch (e) {}
+            nasaImageCache.set(wp.id, wp.fallbackImg);
+            return wp.fallbackImg;
+        }
+
+        // =====================================================================
+        // 5. FREE-TEXT PROMPT & ENTITY POOL ENGINE (WIKIDATA + OFFLINE VAULT)
+        // =====================================================================
+        // Each prompt contains a full list of valid answers ranked from most famous (sitelinks)
+        // to rarest, so ANY valid typed answer is matched & placed into the 5 rarity tiers!
+        const LOCAL_PROMPTS = [
+            {
+                id: 'solar-moons',
+                genre: 'Science & Nature',
+                icon: '🪐',
+                q: 'Name any natural moon in our Solar System (excluding Earth’s Moon).',
+                hint: 'Think of moons orbiting Mars, Jupiter, Saturn, Uranus, Neptune, or Pluto.',
+                entities: [
+                    { label: 'Titan', aliases: [], sitelinks: 145 },
+                    { label: 'Europa', aliases: [], sitelinks: 138 },
+                    { label: 'Io', aliases: [], sitelinks: 132 },
+                    { label: 'Ganymede', aliases: [], sitelinks: 130 },
+                    { label: 'Callisto', aliases: [], sitelinks: 122 },
+                    { label: 'Phobos', aliases: [], sitelinks: 118 },
+                    { label: 'Deimos', aliases: [], sitelinks: 112 },
+                    { label: 'Enceladus', aliases: [], sitelinks: 108 },
+                    { label: 'Triton', aliases: [], sitelinks: 105 },
+                    { label: 'Charon', aliases: [], sitelinks: 98 },
+                    { label: 'Mimas', aliases: [], sitelinks: 86 },
+                    { label: 'Iapetus', aliases: [], sitelinks: 82 },
+                    { label: 'Rhea', aliases: [], sitelinks: 78 },
+                    { label: 'Titania', aliases: [], sitelinks: 74 },
+                    { label: 'Oberon', aliases: [], sitelinks: 72 },
+                    { label: 'Miranda', aliases: [], sitelinks: 70 },
+                    { label: 'Ariel', aliases: [], sitelinks: 68 },
+                    { label: 'Umbriel', aliases: [], sitelinks: 66 },
+                    { label: 'Dione', aliases: [], sitelinks: 65 },
+                    { label: 'Tethys', aliases: [], sitelinks: 64 },
+                    { label: 'Hyperion', aliases: [], sitelinks: 60 },
+                    { label: 'Phoebe', aliases: [], sitelinks: 58 },
+                    { label: 'Amalthea', aliases: [], sitelinks: 52 },
+                    { label: 'Nereid', aliases: [], sitelinks: 48 },
+                    { label: 'Proteus', aliases: [], sitelinks: 44 },
+                    { label: 'Nix', aliases: [], sitelinks: 42 },
+                    { label: 'Hydra', aliases: [], sitelinks: 41 },
+                    { label: 'Pan', aliases: [], sitelinks: 38 },
+                    { label: 'Daphnis', aliases: [], sitelinks: 32 },
+                    { label: 'Methone', aliases: [], sitelinks: 25 },
+                    { label: 'Despina', aliases: [], sitelinks: 22 },
+                    { label: 'Puck', aliases: [], sitelinks: 20 }
+                ]
+            },
+            {
+                id: 'noble-gases-elements',
+                genre: 'Science & Nature',
+                icon: '⚛️',
+                q: 'Name any chemical element on the Periodic Table.',
+                hint: 'There are 118 confirmed elements—from Hydrogen to Oganesson.',
+                entities: [
+                    { label: 'Oxygen', aliases: ['o'], sitelinks: 215 },
+                    { label: 'Gold', aliases: ['au'], sitelinks: 210 },
+                    { label: 'Hydrogen', aliases: ['h'], sitelinks: 208 },
+                    { label: 'Carbon', aliases: ['c'], sitelinks: 205 },
+                    { label: 'Iron', aliases: ['fe'], sitelinks: 204 },
+                    { label: 'Silver', aliases: ['ag'], sitelinks: 198 },
+                    { label: 'Helium', aliases: ['he'], sitelinks: 195 },
+                    { label: 'Nitrogen', aliases: ['n'], sitelinks: 192 },
+                    { label: 'Copper', aliases: ['cu'], sitelinks: 190 },
+                    { label: 'Uranium', aliases: ['u'], sitelinks: 182 },
+                    { label: 'Mercury', aliases: ['hg'], sitelinks: 180 },
+                    { label: 'Neon', aliases: ['ne'], sitelinks: 175 },
+                    { label: 'Platinum', aliases: ['pt'], sitelinks: 172 },
+                    { label: 'Titanium', aliases: ['ti'], sitelinks: 168 },
+                    { label: 'Plutonium', aliases: ['pu'], sitelinks: 162 },
+                    { label: 'Argon', aliases: ['ar'], sitelinks: 158 },
+                    { label: 'Krypton', aliases: ['kr'], sitelinks: 150 },
+                    { label: 'Xenon', aliases: ['xe'], sitelinks: 148 },
+                    { label: 'Tungsten', aliases: ['w', 'wolfram'], sitelinks: 145 },
+                    { label: 'Bismuth', aliases: ['bi'], sitelinks: 138 },
+                    { label: 'Osmium', aliases: ['os'], sitelinks: 130 },
+                    { label: 'Iridium', aliases: ['ir'], sitelinks: 128 },
+                    { label: 'Radon', aliases: ['rn'], sitelinks: 125 },
+                    { label: 'Molybdenum', aliases: ['mo'], sitelinks: 118 },
+                    { label: 'Ytterbium', aliases: ['yb'], sitelinks: 108 },
+                    { label: 'Praseodymium', aliases: ['pr'], sitelinks: 104 },
+                    { label: 'Gadolinium', aliases: ['gd'], sitelinks: 102 },
+                    { label: 'Astatine', aliases: ['at'], sitelinks: 98 },
+                    { label: 'Technetium', aliases: ['tc'], sitelinks: 95 },
+                    { label: 'Oganesson', aliases: ['og'], sitelinks: 88 },
+                    { label: 'Tennessine', aliases: ['ts'], sitelinks: 82 },
+                    { label: 'Darmstadtium', aliases: ['ds'], sitelinks: 78 }
+                ]
+            },
+            {
+                id: 'apollo-astronauts',
+                genre: 'History & Myth',
+                icon: '🚀',
+                q: 'Name any NASA astronaut who walked on the surface of the Moon.',
+                hint: '12 astronauts walked on the Moon between Apollo 11 (1969) and Apollo 17 (1972).',
+                entities: [
+                    { label: 'Neil Armstrong', aliases: ['armstrong'], sitelinks: 185 },
+                    { label: 'Buzz Aldrin', aliases: ['aldrin', 'edwin aldrin'], sitelinks: 148 },
+                    { label: 'Alan Shepard', aliases: ['shepard'], sitelinks: 104 },
+                    { label: 'John Young', aliases: ['young'], sitelinks: 82 },
+                    { label: 'Eugene Cernan', aliases: ['gene cernan', 'cernan'], sitelinks: 78 },
+                    { label: 'Pete Conrad', aliases: ['charles conrad', 'conrad'], sitelinks: 72 },
+                    { label: 'Harrison Schmitt', aliases: ['jack schmitt', 'schmitt'], sitelinks: 68 },
+                    { label: 'David Scott', aliases: ['scott'], sitelinks: 65 },
+                    { label: 'Charles Duke', aliases: ['charlie duke', 'duke'], sitelinks: 62 },
+                    { label: 'Alan Bean', aliases: ['bean'], sitelinks: 60 },
+                    { label: 'James Irwin', aliases: ['jim irwin', 'irwin'], sitelinks: 58 },
+                    { label: 'Edgar Mitchell', aliases: ['mitchell'], sitelinks: 56 }
+                ]
+            },
+            {
+                id: 'countries-equator',
+                genre: 'Geography',
+                icon: '🌍',
+                q: 'Name any country through which the Equator passes.',
+                hint: 'There are 13 countries across South America, Africa, and Asia/Oceania.',
+                entities: [
+                    { label: 'Brazil', aliases: [], sitelinks: 285 },
+                    { label: 'Indonesia', aliases: [], sitelinks: 265 },
+                    { label: 'Colombia', aliases: [], sitelinks: 250 },
+                    { label: 'Kenya', aliases: [], sitelinks: 235 },
+                    { label: 'Ecuador', aliases: [], sitelinks: 230 },
+                    { label: 'Uganda', aliases: [], sitelinks: 215 },
+                    { label: 'Somalia', aliases: [], sitelinks: 210 },
+                    { label: 'Democratic Republic of the Congo', aliases: ['drc', 'dr congo', 'congo kinshasa'], sitelinks: 205 },
+                    { label: 'Republic of the Congo', aliases: ['congo', 'congo brazzaville'], sitelinks: 195 },
+                    { label: 'Gabon', aliases: [], sitelinks: 190 },
+                    { label: 'Maldives', aliases: [], sitelinks: 185 },
+                    { label: 'Kiribati', aliases: [], sitelinks: 170 },
+                    { label: 'Sao Tome and Principe', aliases: ['sao tome'], sitelinks: 162 }
+                ]
+            },
+            {
+                id: 'star-trek-series',
+                genre: 'Pop Culture & Cinema',
+                icon: '🖖',
+                q: 'Name any official Star Trek television series.',
+                hint: 'From The Original Series (1966) to Strange New Worlds and Lower Decks.',
+                entities: [
+                    { label: 'Star Trek: The Original Series', aliases: ['the original series', 'tos', 'star trek'], sitelinks: 95 },
+                    { label: 'Star Trek: The Next Generation', aliases: ['the next generation', 'tng'], sitelinks: 86 },
+                    { label: 'Star Trek: Deep Space Nine', aliases: ['deep space nine', 'ds9'], sitelinks: 72 },
+                    { label: 'Star Trek: Voyager', aliases: ['voyager', 'voy'], sitelinks: 70 },
+                    { label: 'Star Trek: Enterprise', aliases: ['enterprise', 'ent'], sitelinks: 64 },
+                    { label: 'Star Trek: Discovery', aliases: ['discovery', 'dis', 'dsc'], sitelinks: 58 },
+                    { label: 'Star Trek: Picard', aliases: ['picard', 'pic'], sitelinks: 52 },
+                    { label: 'Star Trek: Strange New Worlds', aliases: ['strange new worlds', 'snw'], sitelinks: 44 },
+                    { label: 'Star Trek: Lower Decks', aliases: ['lower decks', 'ld'], sitelinks: 38 },
+                    { label: 'Star Trek: The Animated Series', aliases: ['the animated series', 'tas'], sitelinks: 34 },
+                    { label: 'Star Trek: Prodigy', aliases: ['prodigy', 'pro'], sitelinks: 28 }
+                ]
+            },
+            {
+                id: 'world-cup-winners',
+                genre: 'Food & Sports',
+                icon: '⚽',
+                q: 'Name any country that has won the FIFA Men’s World Cup.',
+                hint: 'Only 8 nations in history have lifted the trophy.',
+                entities: [
+                    { label: 'Brazil', aliases: [], sitelinks: 290 },
+                    { label: 'Germany', aliases: ['west germany'], sitelinks: 285 },
+                    { label: 'Italy', aliases: [], sitelinks: 280 },
+                    { label: 'France', aliases: [], sitelinks: 278 },
+                    { label: 'Argentina', aliases: [], sitelinks: 265 },
+                    { label: 'Spain', aliases: [], sitelinks: 260 },
+                    { label: 'England', aliases: [], sitelinks: 245 },
+                    { label: 'Uruguay', aliases: [], sitelinks: 225 }
+                ]
+            }
+        ];
+
+        // Live Wikidata SPARQL Templates returning LARGE entity pools (40-150 valid answers)
+        const WIKIDATA_POOL_TEMPLATES = [
+            {
+                id: 'wd-oscar-best-picture',
+                genre: 'Pop Culture & Cinema',
+                icon: '🏆',
+                q: 'Name any film that won the Academy Award (Oscar) for Best Picture.',
+                hint: 'Over 95 films have won Best Picture since Wings (1927) and Oppenheimer (2023).',
+                sparql: `SELECT DISTINCT ?item ?itemLabel ?sitelinks WHERE {
+  ?item wdt:P31 wd:Q11424; wdt:P166 wd:Q102427; wikibase:sitelinks ?sitelinks.
+  FILTER(?sitelinks >= 18)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} ORDER BY DESC(?sitelinks) LIMIT 120`
+            },
+            {
+                id: 'wd-pixar-films',
+                genre: 'Pop Culture & Cinema',
+                icon: '🎬',
+                q: 'Name any feature film produced by Pixar Animation Studios.',
+                hint: 'Think Toy Story, Finding Nemo, Coco, Ratatouille, Luca, or Turning Red.',
+                sparql: `SELECT DISTINCT ?item ?itemLabel ?sitelinks WHERE {
+  ?item wdt:P31 wd:Q11424; wdt:P272 wd:Q127552; wikibase:sitelinks ?sitelinks.
+  FILTER(?sitelinks >= 15)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} ORDER BY DESC(?sitelinks) LIMIT 60`
+            },
+            {
+                id: 'wd-ghibli-films',
+                genre: 'Pop Culture & Cinema',
+                icon: '🐉',
+                q: 'Name any animated film produced by Studio Ghibli.',
+                hint: 'Includes Miyazaki & Takahata classics like Spirited Away, Ponyo, or Whisper of the Heart.',
+                sparql: `SELECT DISTINCT ?item ?itemLabel ?sitelinks WHERE {
+  ?item wdt:P31 wd:Q11424; wdt:P272 wd:Q182950; wikibase:sitelinks ?sitelinks.
+  FILTER(?sitelinks >= 12)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} ORDER BY DESC(?sitelinks) LIMIT 50`
+            },
+            {
+                id: 'wd-eu-members',
+                genre: 'Geography',
+                icon: '🇪🇺',
+                q: 'Name any current member country of the European Union.',
+                hint: 'There are 27 member states—from France and Germany to Malta and Estonia.',
+                sparql: `SELECT DISTINCT ?item ?itemLabel ?sitelinks WHERE {
+  ?item wdt:P463 wd:Q458; wdt:P31 wd:Q3624078; wikibase:sitelinks ?sitelinks.
+  FILTER(?sitelinks >= 60)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} ORDER BY DESC(?sitelinks)`
+            },
+            {
+                id: 'wd-us-states',
+                genre: 'Geography',
+                icon: '🇺🇸',
+                q: 'Name any of the 50 U.S. States.',
+                hint: 'Every state from California and Texas to Delaware and North Dakota is indexed.',
+                sparql: `SELECT DISTINCT ?item ?itemLabel ?sitelinks WHERE {
+  ?item wdt:P31 wd:Q35657; wikibase:sitelinks ?sitelinks.
+  FILTER(?sitelinks >= 80)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} ORDER BY DESC(?sitelinks) LIMIT 60`
+            },
+            {
+                id: 'wd-nobel-physics',
+                genre: 'Science & Nature',
+                icon: '⚛️',
+                q: 'Name any scientist who won the Nobel Prize in Physics.',
+                hint: 'Over 220 laureates—from Albert Einstein and Marie Curie to Kip Thorne and Roger Penrose.',
+                sparql: `SELECT DISTINCT ?item ?itemLabel ?sitelinks WHERE {
+  ?item wdt:P31 wd:Q5; wdt:P166 wd:Q38104; wikibase:sitelinks ?sitelinks.
+  FILTER(?sitelinks >= 25)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} ORDER BY DESC(?sitelinks) LIMIT 150`
+            },
+            {
+                id: 'wd-chemical-elements',
+                genre: 'Science & Nature',
+                icon: '🧪',
+                q: 'Name any chemical element from the Periodic Table.',
+                hint: 'All 118 elements are valid—rarer lanthanides & actinides score huge warp jumps!',
+                sparql: `SELECT DISTINCT ?item ?itemLabel ?sitelinks WHERE {
+  ?item wdt:P31 wd:Q11344; wikibase:sitelinks ?sitelinks.
+  FILTER(?sitelinks >= 50)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} ORDER BY DESC(?sitelinks) LIMIT 130`
+            },
+            {
+                id: 'wd-beatles-albums',
+                genre: 'Music',
+                icon: '🎸',
+                q: 'Name any studio album by The Beatles.',
+                hint: 'From Please Please Me and Rubber Soul to Revolver, Abbey Road, and Let It Be.',
+                sparql: `SELECT DISTINCT ?item ?itemLabel ?sitelinks WHERE {
+  ?item wdt:P31 wd:Q482994; wdt:P175 wd:Q1299; wdt:P7937 wd:Q208569; wikibase:sitelinks ?sitelinks.
+  FILTER(?sitelinks >= 12)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} ORDER BY DESC(?sitelinks) LIMIT 40`
+            },
+            {
+                id: 'wd-roman-emperors',
+                genre: 'History & Myth',
+                icon: '🏛️',
+                q: 'Name any Emperor of the Roman Empire.',
+                hint: 'Includes Augustus, Nero, Trajan, Marcus Aurelius, Diocletian, and Constantine.',
+                sparql: `SELECT DISTINCT ?item ?itemLabel ?sitelinks WHERE {
+  ?item wdt:P31 wd:Q5; wdt:P39 wd:Q842606; wikibase:sitelinks ?sitelinks.
+  FILTER(?sitelinks >= 25)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} ORDER BY DESC(?sitelinks) LIMIT 110`
+            },
+            {
+                id: 'wd-programming-langs',
+                genre: 'Gaming & Geek',
+                icon: '💻',
+                q: 'Name any computer programming language.',
+                hint: 'From Python, Java, and C++ to Rust, Haskell, Lua, Erlang, or COBOL.',
+                sparql: `SELECT DISTINCT ?item ?itemLabel ?sitelinks WHERE {
+  ?item wdt:P31 wd:Q9143; wikibase:sitelinks ?sitelinks.
+  FILTER(?sitelinks >= 22)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} ORDER BY DESC(?sitelinks) LIMIT 120`
+            },
+            {
+                id: 'wd-olympic-cities',
+                genre: 'Food & Sports',
+                icon: '🏅',
+                q: 'Name any city that has hosted the Modern Summer Olympic Games.',
+                hint: 'From Athens, London, and Tokyo to Helsinki, Melbourne, or Antwerp.',
+                sparql: `SELECT DISTINCT ?item ?itemLabel ?sitelinks WHERE {
+  ?games wdt:P31 wd:Q159821; wdt:P276 ?item.
+  ?item wdt:P31 wd:Q515; wikibase:sitelinks ?sitelinks.
+  FILTER(?sitelinks >= 50)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} ORDER BY DESC(?sitelinks) LIMIT 45`
+            }
+        ];
+
+        // =====================================================================
+        // 6. FUZZY STRING MATCHING & 5-TIER RARITY CLASSIFIER
+        // =====================================================================
+        function normalizeText(str) {
+            return String(str || '')
+                .toLowerCase()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9\s]/g, ' ')
+                .replace(/\b(the|a|an)\b/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function levenshtein(a, b) {
+            if (a === b) return 0;
+            const m = a.length, n = b.length;
+            if (m === 0) return n;
+            if (n === 0) return m;
+            const dp = Array.from({ length: n + 1 }, (_, i) => i);
+            for (let i = 1; i <= m; i++) {
+                let prev = i - 1;
+                dp[0] = i;
+                for (let j = 1; j <= n; j++) {
+                    const temp = dp[j];
+                    const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+                    dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + cost);
+                    prev = temp;
+                }
+            }
+            return dp[n];
+        }
+
+        function matchTypedAnswer(typedRaw, entities) {
+            const normInput = normalizeText(typedRaw);
+            if (!normInput || normInput.length < 2) return null;
+
+            let bestMatch = null;
+            let bestDist = Infinity;
+
+            for (const ent of entities) {
+                const candidates = [ent.label, ...(ent.aliases || [])];
+                for (const cand of candidates) {
+                    const normCand = normalizeText(cand);
+                    if (!normCand) continue;
+                    if (normInput === normCand) {
+                        return ent; // Exact normalized hit
+                    }
+                    // Allow minor spelling typos based on word length
+                    const maxTypos = normCand.length >= 9 ? 2 : (normCand.length >= 5 ? 1 : 0);
+                    if (maxTypos > 0 && Math.abs(normInput.length - normCand.length) <= maxTypos) {
+                        const d = levenshtein(normInput, normCand);
+                        if (d <= maxTypos && d < bestDist) {
+                            bestDist = d;
+                            bestMatch = ent;
+                        }
+                    }
+                }
+            }
+            return bestMatch;
+        }
+
+        // Convert an entity's rank/sitelink position in the pool into a 1%..92% survey score
+        // and assign one of the 5 Rarity Tiers!
+        function evaluateEntityRarity(matchedEnt, sortedEntities) {
+            const total = sortedEntities.length;
+            const idx = sortedEntities.findIndex(e => e.label === matchedEnt.label);
+            const rankRatio = total > 1 ? idx / (total - 1) : 0.5; // 0 = most famous, 1 = rarest
+
+            // Map rankRatio into realistic survey percentage (92% down to 0.4%)
+            let surveyPct;
+            if (rankRatio < 0.22) {
+                surveyPct = Math.round(45 + (1 - rankRatio / 0.22) * 45); // 45% - 90%
+            } else if (rankRatio < 0.48) {
+                surveyPct = Math.round(20 + (1 - (rankRatio - 0.22) / 0.26) * 24); // 20% - 44%
+            } else if (rankRatio < 0.72) {
+                surveyPct = Math.round(8 + (1 - (rankRatio - 0.48) / 0.24) * 11); // 8% - 19%
+            } else if (rankRatio < 0.90) {
+                surveyPct = Number((2 + (1 - (rankRatio - 0.72) / 0.18) * 5).toFixed(1)); // 2.0% - 7.0%
+            } else {
+                surveyPct = Number((0.3 + (1 - (rankRatio - 0.90) / 0.10) * 1.5).toFixed(1)); // 0.3% - 1.8%
+            }
+
+            // Classify into the 5 Tiers
+            if (surveyPct >= 45) {
+                return {
+                    tierLevel: 1,
+                    tierName: 'COMMON',
+                    warpLabel: 'FULL IMPULSE DRIVE',
+                    pct: surveyPct,
+                    basePts: 200,
+                    logJump: 1.45, // Moves ~1-2 waypoints (e.g., Earth -> Moon/Venus)
+                    badgeClass: 'bg-slate-700 text-slate-100 border border-slate-500',
+                    bannerClass: 'border-slate-500/60 bg-slate-800/40 text-slate-100'
+                };
+            } else if (surveyPct >= 20) {
+                return {
+                    tierLevel: 2,
+                    tierName: 'UNCOMMON',
+                    warpLabel: 'WARP FACTOR 2',
+                    pct: surveyPct,
+                    basePts: 420,
+                    logJump: 2.8, // Moves ~3 waypoints (e.g., Earth -> Jupiter/Saturn)
+                    badgeClass: 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/50',
+                    bannerClass: 'border-emerald-400/50 bg-emerald-500/15 text-emerald-100'
+                };
+            } else if (surveyPct >= 8) {
+                return {
+                    tierLevel: 3,
+                    tierName: 'RARE',
+                    warpLabel: 'WARP FACTOR 5',
+                    pct: surveyPct,
+                    basePts: 680,
+                    logJump: 4.3, // Moves ~5 waypoints (e.g., Earth -> Neptune/Pluto)
+                    badgeClass: 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/50',
+                    bannerClass: 'border-cyan-400/50 bg-cyan-500/15 text-cyan-100'
+                };
+            } else if (surveyPct >= 2) {
+                return {
+                    tierLevel: 4,
+                    tierName: 'DEEP CUT',
+                    warpLabel: 'WARP FACTOR 8 // INTERSTELLAR BREACH',
+                    pct: surveyPct,
+                    basePts: 880,
+                    logJump: 8.6, // Immediately leaves Solar System on Turn 1! -> Oort Cloud / Proxima Centauri
+                    badgeClass: 'bg-purple-500/25 text-purple-200 border border-purple-400/60',
+                    bannerClass: 'border-purple-400/60 bg-purple-500/15 text-purple-100'
+                };
+            } else {
+                return {
+                    tierLevel: 5,
+                    tierName: 'ONE-IN-A-MILLION',
+                    warpLabel: 'TRANSWARP CONDUIT // DEEP SPACE LEAP',
+                    pct: surveyPct,
+                    basePts: 1000,
+                    logJump: 12.2, // Massive leap straight out of Solar System into deep space nebulae/stars!
+                    badgeClass: 'bg-amber-400/25 text-amber-200 border border-amber-400',
+                    bannerClass: 'border-amber-400/80 bg-amber-400/15 text-amber-100 transwarp-glow'
+                };
+            }
+        }
+
+        // =====================================================================
+        // 7. WIKIDATA LIVE BUFFER MANAGER
+        // =====================================================================
+        class WikidataPoolManager {
+            constructor() {
+                this.endpoint = 'https://query.wikidata.org/sparql';
+                this.enabled = true;
+                this.selectedGenre = 'ALL';
+                this.buffer = [];
+                this.isFetching = false;
+                this.usedIds = new Set();
+            }
+
+            setGenre(g) {
+                if (this.selectedGenre !== g) {
+                    this.selectedGenre = g;
+                    this.buffer = [];
+                    this.usedIds.clear();
+                    if (this.enabled) this.fillBuffer();
+                }
+            }
+
+            setEnabled(flag) {
+                this.enabled = flag;
+                if (!flag) this.buffer = [];
+                else this.fillBuffer();
+                this.updateUI();
+            }
+
+            updateUI() {
+                const btn = document.getElementById('btn-toggle-source');
+                const title = document.getElementById('source-mode-title');
+                const status = document.getElementById('source-buffer-status');
+                const dot = document.getElementById('source-dot');
+                if (!btn) return;
+
+                if (!this.enabled) {
+                    btn.className = 'w-full px-3 py-2.5 rounded-xl bg-slate-900 border-2 border-slate-700 text-left flex items-center justify-between transition cursor-pointer';
+                    title.className = 'font-extrabold text-xs text-slate-300';
+                    title.textContent = '📦 LOCAL ARCHIVE';
+                    status.textContent = 'Offline curated pools';
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-500';
+                } else {
+                    btn.className = 'w-full px-3 py-2.5 rounded-xl bg-emerald-500/15 border-2 border-emerald-400/60 text-left flex items-center justify-between transition cursor-pointer';
+                    title.className = 'font-extrabold text-xs text-emerald-300';
+                    title.textContent = '🌐 WIKIDATA LIVE';
+                    status.textContent = this.buffer.length > 0
+                        ? `${this.buffer.length} live sector${this.buffer.length === 1 ? '' : 's'} ready`
+                        : 'Indexing SPARQL pools...';
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+                }
+            }
+
+            pickTemplate() {
+                let pool = this.selectedGenre === 'ALL'
+                    ? WIKIDATA_POOL_TEMPLATES
+                    : WIKIDATA_POOL_TEMPLATES.filter(t => t.genre === this.selectedGenre);
+                if (pool.length === 0) pool = WIKIDATA_POOL_TEMPLATES;
+                let unused = pool.filter(t => !this.usedIds.has(t.id));
+                if (unused.length === 0) {
+                    this.usedIds.clear();
+                    unused = pool;
+                }
+                const chosen = unused[Math.floor(Math.random() * unused.length)];
+                this.usedIds.add(chosen.id);
+                return chosen;
+            }
+
+            async fetchPrompt(tpl) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 6500);
+                try {
+                    const url = `${this.endpoint}?format=json&query=${encodeURIComponent(tpl.sparql)}`;
+                    const res = await fetch(url, {
+                        headers: { 'Accept': 'application/sparql-results+json' },
+                        signal: controller.signal
+                    });
+                    clearTimeout(timer);
+                    if (!res.ok) throw new Error('HTTP error');
+                    const json = await res.json();
+                    const bindings = json?.results?.bindings || [];
+
+                    const seen = new Set();
+                    const entities = [];
+                    for (const row of bindings) {
+                        const label = row.itemLabel?.value?.trim();
+                        const sl = parseInt(row.sitelinks?.value || '0', 10);
+                        if (!label || /^Q\d+$/.test(label) || label.length > 44) continue;
+                        const norm = normalizeText(label);
+                        if (!norm || seen.has(norm)) continue;
+                        seen.add(norm);
+                        entities.push({ label, aliases: [], sitelinks: sl });
+                    }
+                    if (entities.length < 8) return null;
+                    entities.sort((a, b) => b.sitelinks - a.sitelinks);
+                    return {
+                        id: tpl.id,
+                        genre: tpl.genre,
+                        icon: tpl.icon,
+                        q: tpl.q,
+                        hint: tpl.hint,
+                        entities,
+                        source: 'WIKIDATA'
+                    };
+                } catch (e) {
+                    clearTimeout(timer);
+                    return null;
+                }
+            }
+
+            async fillBuffer() {
+                if (!this.enabled || this.isFetching || this.buffer.length >= 2) {
+                    this.updateUI();
+                    return;
+                }
+                this.isFetching = true;
+                this.updateUI();
+                while (this.enabled && this.buffer.length < 2) {
+                    const tpl = this.pickTemplate();
+                    const prompt = await this.fetchPrompt(tpl);
+                    if (prompt) {
+                        this.buffer.push(prompt);
+                        this.updateUI();
+                    } else {
+                        break;
+                    }
+                }
+                this.isFetching = false;
+                this.updateUI();
+            }
+
+            async getNextPrompt() {
+                if (!this.enabled) return null;
+                if (this.buffer.length > 0) {
+                    const next = this.buffer.shift();
+                    this.fillBuffer();
+                    return next;
+                }
+                const tpl = this.pickTemplate();
+                const direct = await this.fetchPrompt(tpl);
+                if (direct) {
+                    this.fillBuffer();
+                    return direct;
+                }
+                return null;
+            }
+        }
+        const wikiPools = new WikidataPoolManager();
+
+        // =====================================================================
+        // 8. GAME STATE & NAVIGATION LOGIC
+        // =====================================================================
+        const ROUND_SECONDS = 20.0;
+        const settings = { timed: true };
+
+        const records = {
+            bestLogKm: parseFloat(localStorage.getItem('voyager_best_logkm') || '2.61'),
+            bestDistLabel: localStorage.getItem('voyager_best_dist') || '408 km',
+            bestScore: parseInt(localStorage.getItem('voyager_best_score') || '0', 10)
+        };
+
+        const run = {
+            active: false,
+            phase: 'IDLE', // 'TYPING' | 'REVEAL'
+            score: 0,
+            shields: 3,
+            maxShields: 3,
+            streak: 0,
+            jumps: 0,
+            mythicCount: 0,
+            rarestAnswer: null, // { label, pct, tierName }
+            currentLogKm: 2.61, // Starts at Low Earth Orbit
+            currentWaypoint: COSMIC_WAYPOINTS[0],
+            flightLog: [],
+            usedAnswersInRun: new Set(),
+            localDeck: [],
+            currentPrompt: null,
+            timeLeft: ROUND_SECONDS,
+            lastTickSec: 20
+        };
+
+        function updateHeaderRecords() {
+            document.getElementById('hdr-best-dist').textContent = records.bestDistLabel;
+            document.getElementById('hdr-best-score').textContent = records.bestScore.toLocaleString();
+        }
+
+        function showScreen(id) {
+            ['screen-start', 'screen-game', 'screen-gameover'].forEach(s => {
+                document.getElementById(s).classList.toggle('hidden', s !== id);
+            });
+        }
+
+        function resolveWaypointForLogKm(logKm) {
+            // Find the closest waypoint at or below logKm
+            let chosen = COSMIC_WAYPOINTS[0];
+            for (const wp of COSMIC_WAYPOINTS) {
+                if (logKm >= wp.logKm - 0.15) {
+                    chosen = wp;
+                } else {
+                    break;
+                }
+            }
+            return chosen;
+        }
+
+        async function updateWaypointCard(wp, stepNum) {
+            run.currentWaypoint = wp;
+            document.getElementById('hud-distance').textContent = wp.distLabel;
+            document.getElementById('hdr-zone-tag').textContent = wp.region.toUpperCase();
+
+            // Immediately render waypoint on the space canvas with cached/fallback visual, then upgrade with live NASA photo
+            starshipCanvas.setWaypointVisual(wp, nasaImageCache.get(wp.id) || wp.fallbackImg);
+            const liveUrl = await fetchNasaWaypointImage(wp);
+            if (run.currentWaypoint.id === wp.id && liveUrl) {
+                starshipCanvas.loadNodeImage(wp.id, liveUrl);
+            }
+        }
+
+        function updateHUD() {
+            document.getElementById('hud-score').textContent = run.score.toLocaleString();
+            const mult = run.streak >= 6 ? 2.0 : run.streak >= 4 ? 1.5 : run.streak >= 2 ? 1.25 : 1.0;
+            document.getElementById('hud-streak').textContent = `${run.streak} (${mult}x)`;
+            document.getElementById('hud-shields').textContent =
+                '🛡️'.repeat(run.shields) + '⬛'.repeat(Math.max(0, run.maxShields - run.shields));
+
+            const timerBox = document.getElementById('hud-timer-box');
+            const timerTrack = document.getElementById('timer-track');
+            timerBox.classList.toggle('hidden', !settings.timed);
+            timerTrack.classList.toggle('hidden', !settings.timed);
+        }
+
+        // =====================================================================
+        // 9. VOYAGE FLOW: START, PROMPT LOADING, FREE-TEXT EVALUATION
+        // =====================================================================
+        function startVoyage() {
+            sfx.computerChirp();
+            run.active = true;
+            run.score = 0;
+            run.shields = 3;
+            run.streak = 0;
+            run.jumps = 0;
+            run.mythicCount = 0;
+            run.rarestAnswer = null;
+            run.currentLogKm = COSMIC_WAYPOINTS[0].logKm;
+            run.usedAnswersInRun.clear();
+            run.localDeck = [];
+            run.flightLog = [{
+                wp: COSMIC_WAYPOINTS[0],
+                answer: 'DEPARTURE',
+                tierName: 'LAUNCH',
+                pts: 0
+            }];
+
+            showScreen('screen-game');
+            updateWaypointCard(COSMIC_WAYPOINTS[0], 0);
+            updateHUD();
+            loadNextPrompt();
+            lastFrameTs = performance.now();
+            requestAnimationFrame(mainLoop);
+        }
+
+        async function loadNextPrompt() {
+            run.phase = 'TYPING';
+            run.timeLeft = ROUND_SECONDS;
+            run.lastTickSec = 20;
+
+            const form = document.getElementById('answer-form');
+            const revealPanel = document.getElementById('reveal-panel');
+            const loadingBox = document.getElementById('q-loading-box');
+            const input = document.getElementById('answer-input');
+            const hintBanner = document.getElementById('hint-banner');
+
+            revealPanel.classList.add('hidden');
+            form.classList.add('hidden');
+            hintBanner.classList.add('hidden');
+            loadingBox.classList.remove('hidden');
+            document.getElementById('q-text').textContent = 'Scanning sector frequencies...';
+
+            let prompt = await wikiPools.getNextPrompt();
+            if (!prompt) {
+                if (run.localDeck.length === 0) {
+                    const pool = wikiPools.selectedGenre === 'ALL'
+                        ? LOCAL_PROMPTS
+                        : LOCAL_PROMPTS.filter(p => p.genre.toLowerCase().includes(wikiPools.selectedGenre.split(' ')[0].toLowerCase()));
+                    const chosenPool = pool.length > 0 ? pool : LOCAL_PROMPTS;
+                    run.localDeck = [...chosenPool].sort(() => Math.random() - 0.5);
+                }
+                const picked = run.localDeck.pop();
+                const sorted = [...picked.entities].sort((a, b) => b.sitelinks - a.sitelinks);
+                prompt = { ...picked, entities: sorted, source: 'LOCAL' };
+            }
+
+            run.currentPrompt = prompt;
+            loadingBox.classList.add('hidden');
+            form.classList.remove('hidden');
+
+            document.getElementById('q-category-pill').textContent = `${prompt.icon} ${prompt.genre.toUpperCase()}`;
+            document.getElementById('q-pool-size-pill').textContent = `${prompt.entities.length} valid answers indexed`;
+            document.getElementById('q-source-label').textContent = prompt.source === 'WIKIDATA' ? '🌐 WIKIDATA LIVE' : '📦 LOCAL ARCHIVE';
+            document.getElementById('q-text').textContent = prompt.q;
+            document.getElementById('input-feedback').textContent = 'Type any valid answer—rarer answers propel Voyager exponentially farther!';
+            document.getElementById('input-feedback').className = 'text-slate-400 font-medium';
+
+            input.value = '';
+            setTimeout(() => input.focus(), 40);
+        }
+
+        function handleTypedSubmission(typedText) {
+            if (run.phase !== 'TYPING') return;
+
+            const trimmed = String(typedText || '').trim();
+            if (!trimmed && typedText !== null) {
+                const fb = document.getElementById('input-feedback');
+                fb.textContent = '⚠️ Enter an answer before engaging warp drive!';
+                fb.className = 'text-amber-300 font-bold';
+                return;
+            }
+
+            const prompt = run.currentPrompt;
+            const matched = typedText === null ? null : matchTypedAnswer(trimmed, prompt.entities);
+
+            // Prevent reusing the exact same entity in the same run
+            const duplicateKey = matched ? `${prompt.id}:${matched.label}` : null;
+            const isDuplicate = duplicateKey && run.usedAnswersInRun.has(duplicateKey);
+
+            run.phase = 'REVEAL';
+            document.getElementById('answer-form').classList.add('hidden');
+            document.getElementById('reveal-panel').classList.remove('hidden');
+
+            const banner = document.getElementById('result-banner');
+            const tierBadge = document.getElementById('result-tier-badge');
+            const warpBadge = document.getElementById('result-warp-badge');
+            const titleEl = document.getElementById('result-title');
+            const subEl = document.getElementById('result-sub');
+            const ptsBadge = document.getElementById('result-points-badge');
+
+            if (!matched || isDuplicate) {
+                // Invalid answer, duplicate, or timeout -> Shield Drain!
+                sfx.shieldHit();
+                run.shields = Math.max(0, run.shields - 1);
+                run.streak = 0;
+
+                banner.className = 'p-4 rounded-2xl border border-rose-500/60 bg-rose-500/15 text-rose-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                tierBadge.className = 'text-[11px] font-mono-tech font-black uppercase px-2.5 py-0.5 rounded-md bg-rose-500/30 text-rose-200 border border-rose-400';
+                tierBadge.textContent = 'WARP CORE STALL';
+                warpBadge.textContent = '-1 DEFLECTOR SHIELD';
+
+                if (typedText === null) {
+                    titleEl.textContent = '🚨 RED ALERT: Subspace Clock Expired!';
+                    subEl.textContent = 'Voyager held station at current coordinates while shields absorbed radiation.';
+                } else if (isDuplicate) {
+                    titleEl.textContent = `🔁 DUPLICATE COORDINATES: "${matched.label}" already used!`;
+                    subEl.textContent = 'Navigation computer requires a unique valid entity on each jump.';
+                } else {
+                    titleEl.textContent = `❌ UNRECOGNIZED TARGET: "${trimmed}"`;
+                    subEl.textContent = 'Target not found in valid sector database. Deflector shields took a hit!';
+                }
+                ptsBadge.textContent = '+0 PTS';
+                ptsBadge.className = 'text-xl sm:text-2xl font-mono-tech font-black px-3.5 py-1.5 rounded-xl bg-rose-950/85 text-rose-300 self-start sm:self-center shrink-0';
+            } else {
+                // Valid Hit! Evaluate 5-Tier Rarity & Propel Starship!
+                run.usedAnswersInRun.add(duplicateKey);
+                const rarity = evaluateEntityRarity(matched, prompt.entities);
+
+                sfx.warpJump(rarity.tierLevel);
+                starshipCanvas.triggerWarpBurst(rarity.tierLevel);
+
+                run.streak += 1;
+                run.jumps += 1;
+                if (rarity.tierLevel === 5) run.mythicCount += 1;
+
+                if (!run.rarestAnswer || rarity.pct < run.rarestAnswer.pct) {
+                    run.rarestAnswer = { label: matched.label, pct: rarity.pct, tierName: rarity.tierName };
+                }
+
+                // Auxiliary Shield Recharge on One-in-a-Million or every 4-streak
+                let shieldNote = '';
+                if (run.shields < run.maxShields && (rarity.tierLevel === 5 || run.streak % 4 === 0)) {
+                    run.shields += 1;
+                    shieldNote = ' • 🛡️ +1 SHIELD RECHARGED!';
+                }
+
+                const mult = run.streak >= 6 ? 2.0 : run.streak >= 4 ? 1.5 : run.streak >= 2 ? 1.25 : 1.0;
+                const earnedPts = Math.round(rarity.basePts * mult);
+                run.score += earnedPts;
+
+                // Advance Logarithmic Distance from Earth!
+                // On Turn 1: Common (logJump 1.45) lands on Moon/Venus; Deep Cut (8.6) lands in Oort/Proxima Centauri!
+                const prevWp = run.currentWaypoint;
+                run.currentLogKm = Math.min(
+                    COSMIC_WAYPOINTS[COSMIC_WAYPOINTS.length - 1].logKm,
+                    run.currentLogKm + rarity.logJump
+                );
+                const newWp = resolveWaypointForLogKm(run.currentLogKm);
+                const leftSolarSystem = prevWp.logKm <= 10.26 && newWp.logKm > 10.26;
+
+                run.flightLog.push({
+                    wp: newWp,
+                    answer: matched.label,
+                    tierName: rarity.tierName,
+                    pct: rarity.pct,
+                    pts: earnedPts
+                });
+
+                updateWaypointCard(newWp, run.jumps);
+
+                banner.className = `p-4 rounded-2xl border ${rarity.bannerClass} flex flex-col sm:flex-row sm:items-center justify-between gap-3`;
+                tierBadge.className = `text-[11px] font-mono-tech font-black uppercase px-2.5 py-0.5 rounded-md ${rarity.badgeClass}`;
+                tierBadge.textContent = `TIER ${rarity.tierLevel}: ${rarity.tierName} (${rarity.pct}%)`;
+                warpBadge.textContent = rarity.warpLabel;
+
+                titleEl.textContent = `✅ "${matched.label}" → Arrived at ${newWp.name}!${shieldNote}`;
+                subEl.textContent = leftSolarSystem
+                    ? `🌌 HELIOPAUSE CROSSED! You have officially left our Solar System (${newWp.distLabel} from Earth)!`
+                    : `Distance from Earth: ${newWp.distLabel} • Light travel time: ${newWp.lightTime}`;
+
+                ptsBadge.textContent = `+${earnedPts.toLocaleString()} PTS`;
+                ptsBadge.className = 'text-xl sm:text-2xl font-mono-tech font-black px-3.5 py-1.5 rounded-xl bg-slate-950/85 text-amber-300 self-start sm:self-center shrink-0';
+            }
+
+            updateHUD();
+            renderSpectrumExamples(prompt.entities, matched);
+
+            const nextBtn = document.getElementById('btn-next-jump');
+            if (run.shields <= 0) {
+                nextBtn.textContent = '📊 VOYAGE LOG ↵';
+                nextBtn.className = 'px-6 py-3 rounded-2xl font-black text-xs sm:text-sm uppercase tracking-wider text-white bg-gradient-to-r from-rose-500 to-amber-500 hover:brightness-110 transition shrink-0 cursor-pointer';
+            } else {
+                nextBtn.textContent = 'NEXT WARP VECTOR ↵';
+                nextBtn.className = 'px-6 py-3 rounded-2xl font-black text-xs sm:text-sm uppercase tracking-wider text-slate-950 bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-300 hover:brightness-110 transition shrink-0 cursor-pointer';
+            }
+        }
+
+        function renderSpectrumExamples(entities, matched) {
+            const inlineEl = document.getElementById('spectrum-inline');
+            if (!inlineEl) return;
+            const n = entities.length;
+            const commonEx = entities[0]?.label || '';
+            const mythicEx = entities[n - 1]?.label || '';
+            inlineEl.innerHTML = `Common: <strong class="text-slate-200">${commonEx}</strong> • 1-in-a-Million: <strong class="text-amber-300">${mythicEx}</strong>`;
+        }
+
+        function advanceOrEndVoyage() {
+            if (run.phase !== 'REVEAL') return;
+            if (run.shields <= 0) {
+                endVoyage('🛡️ DEFLECTOR SHIELDS DEPLETED');
+            } else {
+                sfx.computerChirp();
+                loadNextPrompt();
+            }
+        }
+
+        function endVoyage(badgeText = '🛡️ DEFLECTOR SHIELDS DEPLETED') {
+            run.active = false;
+            run.phase = 'IDLE';
+
+            const wp = run.currentWaypoint;
+            let isNewRecord = false;
+
+            if (wp.logKm > records.bestLogKm) {
+                records.bestLogKm = wp.logKm;
+                records.bestDistLabel = wp.distLabel;
+                localStorage.setItem('voyager_best_logkm', String(wp.logKm));
+                localStorage.setItem('voyager_best_dist', wp.distLabel);
+                isNewRecord = true;
+            }
+            if (run.score > records.bestScore) {
+                records.bestScore = run.score;
+                localStorage.setItem('voyager_best_score', String(run.score));
+                isNewRecord = true;
+            }
+            updateHeaderRecords();
+
+            document.getElementById('end-badge').textContent = badgeText;
+            document.getElementById('end-waypoint-name').textContent = wp.name;
+            document.getElementById('end-distance-desc').textContent = `${wp.distLabel} from Earth • ${wp.region}`;
+            document.getElementById('end-score').textContent = run.score.toLocaleString();
+            document.getElementById('end-jumps').textContent = run.jumps;
+            document.getElementById('end-rarest').textContent = run.rarestAnswer
+                ? `${run.rarestAnswer.label} (${run.rarestAnswer.pct}%)`
+                : 'None';
+
+            // Render Captain's Flight Log
+            const logList = document.getElementById('flight-log-list');
+            logList.innerHTML = '';
+            run.flightLog.forEach((entry, i) => {
+                const row = document.createElement('div');
+                row.className = 'p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-3 text-xs';
+                row.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="font-mono-tech font-bold text-sky-400 shrink-0">#${i}</span>
+                        <div class="truncate">
+                            <div class="font-extrabold text-white truncate">${entry.wp.name} <span class="text-slate-400 font-mono-tech font-normal">(${entry.wp.distLabel})</span></div>
+                            <div class="text-[11px] text-slate-400 truncate">
+                                ${i === 0 ? 'Spacedock Orbital Departure' : `Typed: <strong class="text-slate-200">${entry.answer}</strong> • ${entry.tierName} (${entry.pct}%)`}
+                            </div>
+                        </div>
+                    </div>
+                    <span class="font-mono-tech font-black text-amber-300 shrink-0">${i === 0 ? 'START' : `+${entry.pts}`}</span>
+                `;
+                logList.appendChild(row);
+            });
+
+            showScreen('screen-gameover');
+        }
+
+        // =====================================================================
+        // 10. OBSERVABLE UNIVERSE ATLAS MODAL
+        // =====================================================================
+        function renderUniverseAtlas() {
+            const grid = document.getElementById('universe-atlas-grid');
+            grid.innerHTML = '';
+            COSMIC_WAYPOINTS.forEach((wp, idx) => {
+                const visited = run.currentLogKm >= wp.logKm - 0.15 || records.bestLogKm >= wp.logKm - 0.15;
+                const card = document.createElement('div');
+                card.className = `p-3 rounded-2xl border ${
+                    visited ? 'bg-sky-500/10 border-sky-400/45' : 'bg-slate-950/75 border-slate-800/90 opacity-85'
+                } space-y-1`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 text-[10px] font-mono-tech">
+                        <span class="font-bold text-sky-300 uppercase">#${idx} // ${wp.region}</span>
+                        <span class="font-extrabold ${visited ? 'text-emerald-300' : 'text-slate-400'}">${wp.distLabel}</span>
+                    </div>
+                    <div class="font-black text-sm text-white flex items-center justify-between gap-2">
+                        <span>${wp.name}</span>
+                        ${visited ? '<span class="text-[10px] font-mono-tech px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">CHARTED</span>' : ''}
+                    </div>
+                    <p class="text-[11px] text-slate-300 leading-snug">${wp.desc}</p>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // =====================================================================
+        // 11. MAIN ANIMATION & CLOCK LOOP + EVENT BINDINGS
+        // =====================================================================
+        let starshipCanvas;
+        let lastFrameTs = performance.now();
+
+        function mainLoop(now) {
+            const dt = Math.min(0.1, (now - lastFrameTs) / 1000);
+            lastFrameTs = now;
+
+            if (starshipCanvas) {
+                starshipCanvas.render(dt);
+            }
+
+            if (run.active && settings.timed && run.phase === 'TYPING') {
+                const isLoading = !document.getElementById('q-loading-box').classList.contains('hidden');
+                if (!isLoading) {
+                    run.timeLeft = Math.max(0, run.timeLeft - dt);
+                    const timerBox = document.getElementById('hud-timer-box');
+                    const timerBar = document.getElementById('timer-bar');
+                    timerBox.textContent = `${run.timeLeft.toFixed(1)}s`;
+                    timerBar.style.width = `${(run.timeLeft / ROUND_SECONDS) * 100}%`;
+
+                    const ceilSec = Math.ceil(run.timeLeft);
+                    if (ceilSec <= 5 && ceilSec > 0 && ceilSec < run.lastTickSec) {
+                        run.lastTickSec = ceilSec;
+                        sfx.alertTick();
+                        timerBox.className = 'px-3 py-1.5 rounded-xl bg-rose-500/25 border border-rose-400 font-mono-tech font-black text-sm sm:text-base text-rose-200 min-w-[68px] text-center';
+                    } else if (ceilSec > 5) {
+                        timerBox.className = 'px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/40 font-mono-tech font-black text-sm sm:text-base text-sky-200 min-w-[68px] text-center';
+                    }
+
+                    if (run.timeLeft <= 0) {
+                        handleTypedSubmission(null);
+                    }
+                }
+            }
+
+            requestAnimationFrame(mainLoop);
+        }
+
+        function initApp() {
+            starshipCanvas = new StarshipCanvasEngine('space-canvas');
+            updateHeaderRecords();
+            wikiPools.fillBuffer();
+
+            // Start starfield background loop immediately
+            lastFrameTs = performance.now();
+            requestAnimationFrame(mainLoop);
+
+            // Clock mode buttons
+            const btnTimed = document.getElementById('mode-timed');
+            const btnZen = document.getElementById('mode-zen');
+            if (btnTimed) {
+                btnTimed.onclick = () => {
+                    settings.timed = true;
+                    sfx.computerChirp();
+                };
+            }
+            if (btnZen) {
+                btnZen.onclick = () => {
+                    settings.timed = false;
+                    sfx.computerChirp();
+                };
+            }
+
+            // Clock mode toggle button
+            const btnClock = document.getElementById('btn-toggle-clock');
+            btnClock.onclick = () => {
+                settings.timed = !settings.timed;
+                btnClock.textContent = settings.timed ? '🚨 20s Clock' : '🔭 Untimed';
+                btnClock.className = settings.timed
+                    ? 'px-3 py-2 rounded-xl bg-slate-900/90 border border-sky-400/40 text-xs font-bold text-sky-200 hover:bg-slate-800 transition cursor-pointer text-center'
+                    : 'px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-xs font-bold text-slate-300 hover:bg-slate-800 transition cursor-pointer text-center';
+                sfx.computerChirp();
+            };
+
+            // Genre & Live Wikidata toggle
+            const genreSelect = document.getElementById('genre-select');
+            genreSelect.onchange = () => {
+                sfx.computerChirp();
+                wikiPools.setGenre(genreSelect.value);
+            };
+            document.getElementById('btn-toggle-source').onclick = () => {
+                sfx.computerChirp();
+                wikiPools.setEnabled(!wikiPools.enabled);
+            };
+
+            // Sound toggle
+            const btnSound = document.getElementById('btn-sound');
+            btnSound.onclick = () => {
+                sfx.enabled = !sfx.enabled;
+                btnSound.textContent = sfx.enabled ? '🔊' : '🔇';
+                if (sfx.enabled) sfx.computerChirp();
+            };
+
+            // Universe Map Modal
+            document.getElementById('btn-universe-map').onclick = () => {
+                sfx.computerChirp();
+                renderUniverseAtlas();
+                document.getElementById('universe-modal').classList.remove('hidden');
+            };
+            document.getElementById('btn-close-map').onclick = () => {
+                document.getElementById('universe-modal').classList.add('hidden');
+            };
+
+            // Start, Form Submit, Hint, Next Jump, End Voyage
+            document.getElementById('btn-start-mission').onclick = startVoyage;
+
+            document.getElementById('answer-form').onsubmit = (e) => {
+                e.preventDefault();
+                const val = document.getElementById('answer-input').value;
+                handleTypedSubmission(val);
+            };
+
+            document.getElementById('btn-scan-hint').onclick = () => {
+                if (!run.currentPrompt) return;
+                sfx.computerChirp();
+                const banner = document.getElementById('hint-banner');
+                banner.textContent = `🛰️ SENSOR HINT: ${run.currentPrompt.hint}`;
+                banner.classList.remove('hidden');
+            };
+
+            document.getElementById('btn-next-jump').onclick = advanceOrEndVoyage;
+            document.getElementById('btn-play-again').onclick = startVoyage;
+            document.getElementById('btn-end-early').onclick = () => endVoyage('🖖 VOYAGE CONCLUDED AT COMMAND');
+            document.getElementById('btn-go-home').onclick = () => {
+                starshipCanvas.setWaypointVisual(null);
+                showScreen('screen-start');
+            };
+
+            // Enter key advances when on REVEAL screen
+            window.addEventListener('keydown', (e) => {
+                if (!document.getElementById('universe-modal').classList.contains('hidden')) {
+                    if (e.key === 'Escape') {
+                        document.getElementById('universe-modal').classList.add('hidden');
+                    }
+                    return;
+                }
+                if (run.active && run.phase === 'REVEAL' && e.key === 'Enter') {
+                    e.preventDefault();
+                    advanceOrEndVoyage();
+                }
+            });
+        }
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
