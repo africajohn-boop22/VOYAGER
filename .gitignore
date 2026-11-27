@@ -29,3 +29,6 @@ project.godot/research/data/exports/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Local backup of the original web repository
+voyager-original-hold/
