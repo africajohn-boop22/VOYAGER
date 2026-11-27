@@ -1,0 +1,739 @@
+[
+    {
+        "renderMode":  "sphere",
+        "id":  "leo-earth",
+        "preferKeywords":  [
+                               "earth",
+                               "orbit",
+                               "limb",
+                               "ocean",
+                               "atmosphere"
+                           ],
+        "viewMode":  "optical",
+        "category":  "planet",
+        "query":  "Blue Marble Earth",
+        "name":  "Earth \u0026 Low Earth Orbit",
+        "avoidKeywords":  [
+                              "diagram",
+                              "map",
+                              "chart",
+                              "illustration",
+                              "patch",
+                              "logo",
+                              "interior"
+                          ],
+        "parallaxDepth":  0.55
+    },
+    {
+        "renderMode":  "sphere",
+        "id":  "earth-night-lights",
+        "preferKeywords":  [
+                               "night",
+                               "lights",
+                               "earth",
+                               "city"
+                           ],
+        "viewMode":  "optical",
+        "category":  "planet",
+        "query":  "Earth city lights night space",
+        "name":  "Earth Nightside \u0026 City Lights",
+        "avoidKeywords":  [
+                              "diagram",
+                              "map",
+                              "chart",
+                              "illustration",
+                              "patch"
+                          ],
+        "parallaxDepth":  0.55
+    },
+    {
+        "renderMode":  "sphere",
+        "id":  "moon-craters",
+        "preferKeywords":  [
+                               "moon",
+                               "lunar",
+                               "craters",
+                               "surface"
+                           ],
+        "viewMode":  "optical",
+        "category":  "moon",
+        "query":  "Lunar Reconnaissance Orbiter craters",
+        "name":  "Lunar Craters \u0026 Highlands",
+        "avoidKeywords":  [
+                              "diagram",
+                              "map",
+                              "chart",
+                              "illustration",
+                              "astronaut",
+                              "patch"
+                          ],
+        "parallaxDepth":  0.58
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "moon-earthrise",
+        "preferKeywords":  [
+                               "earthrise",
+                               "moon",
+                               "horizon",
+                               "earth"
+                           ],
+        "viewMode":  "optical",
+        "category":  "moon",
+        "query":  "Earthrise Moon horizon Apollo",
+        "name":  "Lunar Horizon \u0026 Earthrise",
+        "avoidKeywords":  [
+                              "diagram",
+                              "map",
+                              "chart",
+                              "illustration",
+                              "astronaut"
+                          ],
+        "parallaxDepth":  0.56
+    },
+    {
+        "renderMode":  "sphere",
+        "id":  "the-sun",
+        "preferKeywords":  [
+                               "sun",
+                               "solar",
+                               "corona",
+                               "flare"
+                           ],
+        "viewMode":  "ultraviolet",
+        "category":  "star",
+        "query":  "Sun solar corona SDO ultraviolet",
+        "name":  "Solar Corona (EUV)",
+        "avoidKeywords":  [
+                              "diagram",
+                              "chart",
+                              "graph",
+                              "illustration",
+                              "eclipse glasses"
+                          ],
+        "parallaxDepth":  0.52
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "sun-active-region",
+        "preferKeywords":  [
+                               "solar",
+                               "flare",
+                               "prominence",
+                               "sun"
+                           ],
+        "viewMode":  "ultraviolet",
+        "category":  "star",
+        "query":  "solar flare prominence SDO",
+        "name":  "Solar Prominence \u0026 Magnetic Loops",
+        "avoidKeywords":  [
+                              "diagram",
+                              "chart",
+                              "graph",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.54
+    },
+    {
+        "renderMode":  "sphere",
+        "id":  "mercury-craters",
+        "preferKeywords":  [
+                               "mercury",
+                               "craters",
+                               "messenger"
+                           ],
+        "viewMode":  "optical",
+        "category":  "planet",
+        "query":  "Mercury MESSENGER craters",
+        "name":  "Mercury Basin \u0026 Scarps",
+        "avoidKeywords":  [
+                              "diagram",
+                              "map",
+                              "chart",
+                              "illustration",
+                              "trajectory",
+                              "radar",
+                              "mosaic",
+                              "topography",
+                              "elevation"
+                          ],
+        "parallaxDepth":  0.56
+    },
+    {
+        "renderMode":  "sphere",
+        "id":  "venus-clouds",
+        "preferKeywords":  [
+                               "venus",
+                               "clouds",
+                               "atmosphere"
+                           ],
+        "viewMode":  "ultraviolet",
+        "category":  "planet",
+        "query":  "Venus clouds atmosphere",
+        "name":  "Venus Upper Cloud Deck",
+        "avoidKeywords":  [
+                              "diagram",
+                              "map",
+                              "chart",
+                              "illustration",
+                              "radar map",
+                              "radar",
+                              "magellan",
+                              "topography"
+                          ],
+        "parallaxDepth":  0.55
+    },
+    {
+        "renderMode":  "sphere",
+        "id":  "mars-globe",
+        "preferKeywords":  [
+                               "mars",
+                               "martian",
+                               "craters",
+                               "canyon"
+                           ],
+        "viewMode":  "optical",
+        "category":  "planet",
+        "query":  "Mars global view orbiter surface",
+        "name":  "Mars Hemispheres \u0026 Canyons",
+        "avoidKeywords":  [
+                              "diagram",
+                              "map",
+                              "chart",
+                              "illustration",
+                              "rover selfie",
+                              "patch"
+                          ],
+        "parallaxDepth":  0.56
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "mars-valles-marineris",
+        "preferKeywords":  [
+                               "mars",
+                               "dunes",
+                               "craters"
+                           ],
+        "viewMode":  "infrared",
+        "category":  "planet",
+        "query":  "Mars dunes craters orbiter",
+        "name":  "Valles Marineris \u0026 Dunes",
+        "avoidKeywords":  [
+                              "diagram",
+                              "map",
+                              "chart",
+                              "illustration",
+                              "rover"
+                          ],
+        "parallaxDepth":  0.58
+    },
+    {
+        "renderMode":  "sphere",
+        "id":  "jupiter-system",
+        "preferKeywords":  [
+                               "jupiter",
+                               "bands",
+                               "spot",
+                               "europa"
+                           ],
+        "viewMode":  "optical",
+        "category":  "planet",
+        "query":  "Jupiter Cassini",
+        "name":  "Jupiter Cloud Belts \u0026 Storms",
+        "avoidKeywords":  [
+                              "diagram",
+                              "map",
+                              "chart",
+                              "illustration",
+                              "trajectory"
+                          ],
+        "parallaxDepth":  0.55
+    },
+    {
+        "renderMode":  "sphere",
+        "id":  "europa-ice-crust",
+        "preferKeywords":  [
+                               "europa",
+                               "ice",
+                               "jupiter"
+                           ],
+        "viewMode":  "optical",
+        "category":  "moon",
+        "query":  "Europa ice Jupiter moon",
+        "name":  "Europa Fractured Ice Shell",
+        "avoidKeywords":  [
+                              "diagram",
+                              "map",
+                              "chart",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.57
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "saturn-rings",
+        "preferKeywords":  [
+                               "saturn",
+                               "rings",
+                               "cassini",
+                               "titan"
+                           ],
+        "viewMode":  "optical",
+        "category":  "planet",
+        "query":  "Saturn Cassini rings",
+        "name":  "Saturn \u0026 Ring System",
+        "avoidKeywords":  [
+                              "diagram",
+                              "map",
+                              "chart",
+                              "illustration",
+                              "patch"
+                          ],
+        "parallaxDepth":  0.55
+    },
+    {
+        "renderMode":  "sphere",
+        "id":  "titan-haze",
+        "preferKeywords":  [
+                               "enceladus",
+                               "titan",
+                               "saturn"
+                           ],
+        "viewMode":  "infrared",
+        "category":  "moon",
+        "query":  "Enceladus Titan Cassini",
+        "name":  "Titan \u0026 Enceladus",
+        "avoidKeywords":  [
+                              "diagram",
+                              "map",
+                              "chart",
+                              "illustration",
+                              "radar",
+                              "mosaic",
+                              "swath",
+                              "contour"
+                          ],
+        "parallaxDepth":  0.56
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "carina-nebula",
+        "preferKeywords":  [
+                               "carina",
+                               "nebula",
+                               "cliffs",
+                               "star"
+                           ],
+        "viewMode":  "infrared",
+        "category":  "nebula",
+        "query":  "Carina Nebula",
+        "name":  "Carina Nebula (Cosmic Cliffs)",
+        "avoidKeywords":  [
+                              "diagram",
+                              "chart",
+                              "telescope mirror",
+                              "engineer",
+                              "spectrum",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.45
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "orion-nebula",
+        "preferKeywords":  [
+                               "orion",
+                               "nebula",
+                               "m42"
+                           ],
+        "viewMode":  "optical",
+        "category":  "nebula",
+        "query":  "Orion Nebula Hubble wide field",
+        "name":  "Orion Nebula (M42)",
+        "avoidKeywords":  [
+                              "diagram",
+                              "chart",
+                              "graph",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.45
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "crab-nebula",
+        "preferKeywords":  [
+                               "crab",
+                               "nebula",
+                               "m1",
+                               "supernova"
+                           ],
+        "viewMode":  "optical",
+        "category":  "nebula",
+        "query":  "Crab Nebula Hubble supernova remnant",
+        "name":  "Crab Nebula (M1)",
+        "avoidKeywords":  [
+                              "diagram",
+                              "chart",
+                              "graph",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.48
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "pillars-of-creation",
+        "preferKeywords":  [
+                               "eagle",
+                               "nebula",
+                               "pillars",
+                               "m16"
+                           ],
+        "viewMode":  "infrared",
+        "category":  "nebula",
+        "query":  "Eagle Nebula pillars Hubble",
+        "name":  "Eagle Nebula Pillars",
+        "avoidKeywords":  [
+                              "diagram",
+                              "chart",
+                              "graph",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.46
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "whirlpool-galaxy",
+        "preferKeywords":  [
+                               "whirlpool",
+                               "m51",
+                               "galaxy",
+                               "spiral"
+                           ],
+        "viewMode":  "optical",
+        "category":  "galaxy",
+        "query":  "Whirlpool Galaxy M51 Hubble",
+        "name":  "Whirlpool Galaxy (M51)",
+        "avoidKeywords":  [
+                              "diagram",
+                              "chart",
+                              "graph",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.42
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "sombrero-galaxy",
+        "preferKeywords":  [
+                               "sombrero",
+                               "m104",
+                               "galaxy"
+                           ],
+        "viewMode":  "infrared",
+        "category":  "galaxy",
+        "query":  "Sombrero Galaxy M104 Hubble",
+        "name":  "Sombrero Galaxy (M104)",
+        "avoidKeywords":  [
+                              "diagram",
+                              "chart",
+                              "graph",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.42
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "andromeda-galaxy",
+        "preferKeywords":  [
+                               "andromeda",
+                               "m31",
+                               "galaxy"
+                           ],
+        "viewMode":  "infrared",
+        "category":  "galaxy",
+        "query":  "Andromeda galaxy Spitzer Hubble",
+        "name":  "Andromeda Spiral (M31)",
+        "avoidKeywords":  [
+                              "diagram",
+                              "chart",
+                              "graph",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.4
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "deep-field-cosmos",
+        "preferKeywords":  [
+                               "deep field",
+                               "galaxies",
+                               "cluster",
+                               "hubble"
+                           ],
+        "viewMode":  "infrared",
+        "category":  "galaxy",
+        "query":  "Hubble deep field galaxies cluster",
+        "name":  "Deep Field Galaxy Cluster",
+        "avoidKeywords":  [
+                              "diagram",
+                              "chart",
+                              "graph",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.38
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "voyager-interstellar",
+        "preferKeywords":  [
+                               "voyager",
+                               "spacecraft",
+                               "saturn",
+                               "jupiter",
+                               "neptune",
+                               "space"
+                           ],
+        "viewMode":  "optical",
+        "category":  "probe",
+        "query":  "Voyager spacecraft",
+        "name":  "Voyager \u0026 Interstellar Frontier",
+        "avoidKeywords":  [
+                              "diagram",
+                              "map",
+                              "chart",
+                              "trajectory",
+                              "patch",
+                              "logo",
+                              "infographic"
+                          ],
+        "parallaxDepth":  0.44
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "sputnik-orbital-dawn",
+        "preferKeywords":  [
+                               "sputnik",
+                               "satellite",
+                               "orbit",
+                               "earth",
+                               "launch"
+                           ],
+        "viewMode":  "optical",
+        "category":  "probe",
+        "query":  "Sputnik satellite",
+        "name":  "Sputnik \u0026 Orbital Dawn",
+        "avoidKeywords":  [
+                              "diagram",
+                              "map",
+                              "chart",
+                              "stamp",
+                              "patch",
+                              "logo",
+                              "blueprint"
+                          ],
+        "parallaxDepth":  0.56
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "star-birth-nursery",
+        "preferKeywords":  [
+                               "star",
+                               "formation",
+                               "nebula",
+                               "protostar",
+                               "infrared"
+                           ],
+        "viewMode":  "infrared",
+        "category":  "star-formation",
+        "query":  "star formation nebula Hubble",
+        "name":  "Star Birth \u0026 Protostellar Nursery",
+        "avoidKeywords":  [
+                              "diagram",
+                              "chart",
+                              "graph",
+                              "spectrum",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.45
+    },
+    {
+        "renderMode":  "sphere",
+        "id":  "red-dwarf-flare",
+        "preferKeywords":  [
+                               "dwarf",
+                               "star",
+                               "flare",
+                               "red",
+                               "corona"
+                           ],
+        "viewMode":  "infrared",
+        "category":  "star",
+        "query":  "red dwarf star",
+        "name":  "Red Dwarf \u0026 Stellar Flare",
+        "avoidKeywords":  [
+                              "diagram",
+                              "chart",
+                              "graph",
+                              "infographic",
+                              "spectrum"
+                          ],
+        "parallaxDepth":  0.52
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "supernova-remnant",
+        "preferKeywords":  [
+                               "supernova",
+                               "remnant",
+                               "shock",
+                               "nebula",
+                               "filament"
+                           ],
+        "viewMode":  "ultraviolet",
+        "category":  "supernova",
+        "query":  "supernova remnant Hubble",
+        "name":  "Supernova Shockwave \u0026 Remnant",
+        "avoidKeywords":  [
+                              "diagram",
+                              "chart",
+                              "graph",
+                              "spectrum",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.46
+    },
+    {
+        "renderMode":  "sphere",
+        "id":  "neptune-triton-outer",
+        "preferKeywords":  [
+                               "neptune",
+                               "voyager",
+                               "blue",
+                               "clouds",
+                               "triton"
+                           ],
+        "viewMode":  "optical",
+        "category":  "planet",
+        "query":  "Neptune Voyager",
+        "name":  "Neptune \u0026 Outer Ice Frontier",
+        "avoidKeywords":  [
+                              "diagram",
+                              "map",
+                              "chart",
+                              "trajectory",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.55
+    },
+    {
+        "renderMode":  "sphere",
+        "id":  "uranus-rings-tilt",
+        "preferKeywords":  [
+                               "uranus",
+                               "rings",
+                               "atmosphere",
+                               "ice"
+                           ],
+        "viewMode":  "infrared",
+        "category":  "planet",
+        "query":  "Uranus",
+        "name":  "Uranus \u0026 Ring System",
+        "avoidKeywords":  [
+                              "diagram",
+                              "map",
+                              "chart",
+                              "trajectory",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.55
+    },
+    {
+        "renderMode":  "sphere",
+        "id":  "pluto-kuiper-horizon",
+        "preferKeywords":  [
+                               "pluto",
+                               "horizons",
+                               "surface",
+                               "haze",
+                               "ice"
+                           ],
+        "viewMode":  "optical",
+        "category":  "dwarf-planet",
+        "query":  "Pluto New Horizons",
+        "name":  "Pluto \u0026 Kuiper Belt Horizon",
+        "avoidKeywords":  [
+                              "diagram",
+                              "map",
+                              "chart",
+                              "trajectory",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.56
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "comet-coma-tail",
+        "preferKeywords":  [
+                               "comet",
+                               "tail",
+                               "coma",
+                               "nucleus"
+                           ],
+        "viewMode":  "optical",
+        "category":  "comet",
+        "query":  "comet space",
+        "name":  "Comet Coma \u0026 Ion Tail",
+        "avoidKeywords":  [
+                              "diagram",
+                              "chart",
+                              "graph",
+                              "orbit plot",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.5
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "black-hole-jet",
+        "preferKeywords":  [
+                               "black hole",
+                               "jet",
+                               "galaxy",
+                               "core"
+                           ],
+        "viewMode":  "ultraviolet",
+        "category":  "black-hole",
+        "query":  "black hole jet galaxy",
+        "name":  "Active Core \u0026 Relativistic Jet",
+        "avoidKeywords":  [
+                              "diagram",
+                              "chart",
+                              "graph",
+                              "spectrum",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.4
+    },
+    {
+        "renderMode":  "blend",
+        "id":  "colliding-galaxies",
+        "preferKeywords":  [
+                               "galaxies",
+                               "merging",
+                               "colliding",
+                               "antennae",
+                               "hubble"
+                           ],
+        "viewMode":  "optical",
+        "category":  "galaxy",
+        "query":  "colliding galaxies Hubble",
+        "name":  "Colliding \u0026 Merging Galaxies",
+        "avoidKeywords":  [
+                              "diagram",
+                              "chart",
+                              "graph",
+                              "illustration"
+                          ],
+        "parallaxDepth":  0.41
+    }
+]

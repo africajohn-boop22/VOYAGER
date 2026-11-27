@@ -1,0 +1,14 @@
+{
+  "name": "voyager-space-asset-pipeline",
+  "version": "1.0.0",
+  "description": "Automated Node.js pipeline to fetch, filter, download, and normalize high-resolution NASA Image API space assets for VOYAGER.",
+  "main": "fetch-space-assets.js",
+  "type": "module",
+  "scripts": {
+    "fetch": "node fetch-space-assets.js",
+    "fetch:dry": "node fetch-space-assets.js --dry-run"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

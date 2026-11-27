@@ -1,0 +1,40 @@
+{
+  "approvedIds": [
+    "Sputnik_asm",
+    "Sputnik_1"
+  ],
+  "rejectedIds": [
+    "0100075",
+    "0100074",
+    "jsc2012e242601",
+    "9248168",
+    "PIA19714",
+    "LRC-1957-B701_P-03113",
+    "PIA19841",
+    "jsc2012e224533",
+    "jsc2019e013418",
+    "jsc2019e013419"
+  ],
+  "learnedAvoidKeywords": [
+    "stamp",
+    "postage",
+    "blur",
+    "diagram",
+    "chart",
+    "patch",
+    "logo",
+    "early",
+    "rockets",
+    "jsc2012e242601",
+    "portion",
+    "pluto",
+    "echo",
+    "satellite",
+    "frozen",
+    "plains",
+    "jsc2012e224533",
+    "jsc2019e013418",
+    "jsc2019e013419"
+  ],
+  "learnedPreferKeywords": []
+}

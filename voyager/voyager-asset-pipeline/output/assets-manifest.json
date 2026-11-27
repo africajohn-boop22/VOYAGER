@@ -1,0 +1,1014 @@
+{
+  "generatedAt": "2026-11-24T09:42:58.125Z",
+  "sources": [
+    "NASA Astronomy Picture of the Day API (api.nasa.gov/planetary/apod)",
+    "NASA Image and Video Library API (images-api.nasa.gov)",
+    "Wikimedia Commons API (commons.wikimedia.org)"
+  ],
+  "feedbackApplied": {
+    "approvedCount": 2,
+    "rejectedCount": 10,
+    "learnedAvoidCount": 19,
+    "learnedPreferCount": 0
+  },
+  "totalWaypoints": 33,
+  "readyCount": 33,
+  "waypoints": [
+    {
+      "id": "leo-earth",
+      "name": "Earth & Low Earth Orbit",
+      "category": "planet",
+      "renderMode": "sphere",
+      "viewMode": "optical",
+      "parallaxDepth": 0.55,
+      "localPath": "./space/leo-earth.png",
+      "description": "NASA's Lunar Reconnaissance Orbiter (LRO) recently captured a unique view of Earth from the spacecraft's vantage point in orbit around the moon.  &quot;The image is simply stunning,&quot; said Noah Petro, Deputy Project Scientist for LRO at NASA's Goddard Space Flight Center in Greenbelt, Maryland. &quot;The image of the Earth evokes the famous 'Blue Marble' image taken by Astronaut Harrison Schmitt during Apollo 17, 43 years ago, which also showed Africa prominently in the picture.&quot;  In this composite image we see Earth appear to rise over the lunar horizon from the viewpoint of the spacecraft, with the center of the Earth just off the coast of Liberia (at 4.04 degrees North, 12.44 degrees West). The large tan area in the upper right is the Sahara Desert, and just beyond is Saudi Arabia. The Atlantic and Pacific coasts of South America are visible to the left. On the moon, we get a glimpse of the crater Compton, which is located just beyond the eastern limb of the moon, on the lunar farside.  LRO was launched on June 18, 2009, and has collected a treasure trove of data with its seven powerful instruments, making an invaluable contribution to our knowledge about the moon. LRO experiences 12 earthrises every day; however the spacecraft is almost always busy imaging the lunar surface so only rarely does an opportunity arise such that its camera instrument can capture a view of Earth. Occasionally LRO points off into space to acquire observations of the extremely thin lunar atmosphere and perform instrument calibration measurements. During these movements sometimes Earth (and other planets) pass through the camera's field of view and dramatic images such as the one shown here are acquired.  This image was composed from a series of images taken Oct. 12, when LRO was about 83 miles (134 kilometers) above the moon's farside crater Compton. Capturing an image of the Earth and moon with LRO's Lunar Reconnaissance Orbiter Camera (LROC) instrument is a complicated task. First the spacecraft must be rolled to the side (in this case 67 degrees), then the spacecraft slews with the direction of travel to maximize the width of the lunar horizon in LROC's Narrow Angle Camera image. All this takes place while LRO is traveling faster than 3,580 miles per hour (over 1,600 meters per second) relative to the lunar surface below the spacecraft!  The high-resolution Narrow Angle Camera (NAC) on LRO takes black-and-white images, while the lower resolution Wide Angle Camera (WAC) takes color images, so you might wonder how we got a high-resolution picture of the Earth in color. Since the spacecraft, Earth, and moon are all in motion, we had to do some special processing to create an image that represents the view of the Earth and moon at one particular time. The final Earth image contains both WAC and NAC information. WAC provides the color, and the NAC provides high-resolution detail.  &quot;From the Earth, the daily moonrise and moonset are always inspiring moments,&quot; said Mark Robinson of Arizona State University in Tempe, principal investigator for LROC. &quot;However, lunar astronauts will see something very different: viewed from the lunar surface, the Earth never rises or sets. Since the moon is tidally locked, Earth is always in the same spot above the horizon, varying only a small amount with the slight wobble of the moon. The Earth may not move across the 'sky', but the view is not static. Future astronauts will see the continents rotate in and out of view and the ever-changing pattern of clouds will always catch one's eye, at least on the nearside. The Earth is never visible from the farside; imagine a sky with no Earth or moon - what will farside explorers think with no Earth overhead?&quot;  NASA's first Earthrise image was taken with the Lunar Orbiter 1 spacecraft in 1966. Perhaps NASA's most iconic Earthrise photo was taken by the crew of the Apollo 8 mission as the spacecraft entered lunar orbit on Christmas Eve Dec. 24, 1968. That evening, the astronauts -- Commander Frank Borman, Command Module Pilot Jim Lovell, and Lunar Module Pilot William Anders -- held a live broadcast from lunar orbit, in which they showed pictures of the Earth and moon as seen from their spacecraft. Said Lovell, &quot;The vast loneliness is awe-inspiring and it makes you realize just what you have back there on Earth.&quot;  Credit: NASA/Goddard/Arizona State University  <b><a href=\"http://www.nasa.gov/audience/formedia/features/MP_Photo_Guidelines.html\" rel=\"nofollow\">NASA image use policy.</a></b>  <b><a href=\"http://www.nasa.gov/centers/goddard/home/index.html\" rel=\"nofollow\">NASA Goddard Space Flight Center</a></b> enables NASA’s mission through four scientific endeavors: Earth Science, Heliophysics, Solar System Exploration, and Astrophysics. Goddard plays a leading role in NASA’s accomplishments by contributing compelling scientific knowledge to advance the Agency’s mission.  <b>Follow us on <a href=\"http://twitter.com/NASAGoddardPix\" rel=\"nofollow\">Twitter</a></b>  <b>Like us on <a href=\"http://www.facebook.com/pages/Greenbelt-MD/NASA-Goddard/395013845897?ref=tsd\" rel=\"nofollow\">Facebook</a></b>  <b>Find us on <a href=\"http://instagrid.me/nasagoddard/?vm=grid\" rel=\"nofollow\">Instagram</a></b>",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "GSFC_20171208_Archive_e000496",
+        "title": "NASA Releases New High-Resolution Earthrise Image",
+        "sourceUrl": "http://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000496/GSFC_20171208_Archive_e000496~orig.png",
+        "queryUsed": "Blue Marble Earth",
+        "date": "2017-12-08T00:00:00Z",
+        "center": "GSFC",
+        "keywords": [
+          "NASA Releases New High-Resolution Earthrise Image",
+          "moon",
+          "earth",
+          "nasa",
+          "earthrise",
+          "bluemarble",
+          "lro",
+          "nasagoddard"
+        ],
+        "score": 100,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 952,
+          "height": 952
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "earth-night-lights",
+      "name": "Earth Nightside & City Lights",
+      "category": "planet",
+      "renderMode": "sphere",
+      "viewMode": "optical",
+      "parallaxDepth": 0.55,
+      "localPath": "./space/earth-night-lights.jpg",
+      "description": "Earth Observation taken during a night pass by the Expedition 40 crew aboard the International Space Station (ISS). Folder lists this as: night city lights California.",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "iss040e091208",
+        "title": "Earth Observation",
+        "sourceUrl": "http://images-assets.nasa.gov/image/iss040e091208/iss040e091208~orig.jpg",
+        "queryUsed": "Earth city lights night space",
+        "date": "2014-08-10T00:00:00Z",
+        "center": "JSC",
+        "keywords": [
+          "EARTH OBSERVATIONS (FROM SPACE)  EXPEDITION 40",
+          "TWEETED PHOTO",
+          "SOCIAL MEDIA"
+        ],
+        "score": 100,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 4256,
+          "height": 2832
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "moon-craters",
+      "name": "Lunar Craters & Highlands",
+      "category": "moon",
+      "renderMode": "sphere",
+      "viewMode": "optical",
+      "parallaxDepth": 0.58,
+      "localPath": "./space/moon-craters.jpg",
+      "description": "A junction between the rims of three craters on the floor of Peary crater near the lunar north pole is evident in this image taken by NASA Lunar Reconnaissance Orbiter.",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "PIA12937",
+        "title": "Peary Crater: Greetings from the North Pole of the Moon",
+        "sourceUrl": "http://images-assets.nasa.gov/image/PIA12937/PIA12937~orig.jpg",
+        "queryUsed": "Lunar Reconnaissance Orbiter craters",
+        "date": "2009-12-24T01:08:59Z",
+        "center": "JPL",
+        "keywords": [
+          "Moon",
+          "Lunar Reconnaissance Orbiter LRO"
+        ],
+        "score": 88,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 1500,
+          "height": 1500
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "moon-earthrise",
+      "name": "Lunar Horizon & Earthrise",
+      "category": "moon",
+      "renderMode": "blend",
+      "viewMode": "optical",
+      "parallaxDepth": 0.56,
+      "localPath": "./space/moon-earthrise.jpg",
+      "description": "Wikimedia Commons asset: File:AS08-14-2383 - Apollo 8 - Apollo 8 Mission image, Earth over the horizon of the moon - NARA - 16670351.jpg",
+      "sourceMetadata": {
+        "source": "wikimedia-commons",
+        "catalogId": "AS08-14-2383 - Apollo 8 - Apollo 8 Mission image, Earth over the horizon of the moon - NARA - 16670351.jpg",
+        "title": "File:AS08-14-2383 - Apollo 8 - Apollo 8 Mission image, Earth over the horizon of the moon - NARA - 16670351.jpg",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/AS08-14-2383_-_Apollo_8_-_Apollo_8_Mission_image%2C_Earth_over_the_horizon_of_the_moon_-_NARA_-_16670351.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "queryUsed": "Earthrise Moon horizon Apollo",
+        "date": null,
+        "center": null,
+        "keywords": [],
+        "score": 84,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 4136,
+          "height": 4136
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "the-sun",
+      "name": "Solar Corona (EUV)",
+      "category": "star",
+      "renderMode": "sphere",
+      "viewMode": "ultraviolet",
+      "parallaxDepth": 0.52,
+      "localPath": "./space/the-sun.jpg",
+      "description": "Wikimedia Commons asset: File:Sun Releases 50th X flare of Solar Cycle 25, Quickly Followed by Two More (SVS14599 - SDO June 1 2024 1837 171).jpg",
+      "sourceMetadata": {
+        "source": "wikimedia-commons",
+        "catalogId": "Sun Releases 50th X flare of Solar Cycle 25, Quickly Followed by Two More (SVS14599 - SDO June 1 2024 1837 171).jpg",
+        "title": "File:Sun Releases 50th X flare of Solar Cycle 25, Quickly Followed by Two More (SVS14599 - SDO June 1 2024 1837 171).jpg",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Sun_Releases_50th_X_flare_of_Solar_Cycle_25%2C_Quickly_Followed_by_Two_More_%28SVS14599_-_SDO_June_1_2024_1837_171%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "queryUsed": "Sun solar corona SDO ultraviolet",
+        "date": null,
+        "center": null,
+        "keywords": [],
+        "score": 84,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 4096,
+          "height": 4096
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "sun-active-region",
+      "name": "Solar Prominence & Magnetic Loops",
+      "category": "star",
+      "renderMode": "blend",
+      "viewMode": "ultraviolet",
+      "parallaxDepth": 0.54,
+      "localPath": "./space/sun-active-region.jpg",
+      "description": "Wikimedia Commons asset: File:A burst of solar material leaps off the left side of the sun in what’s known as a prominence eruption.jpg",
+      "sourceMetadata": {
+        "source": "wikimedia-commons",
+        "catalogId": "A burst of solar material leaps off the left side of the sun in what’s known as a prominence eruption.jpg",
+        "title": "File:A burst of solar material leaps off the left side of the sun in what’s known as a prominence eruption.jpg",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/A_burst_of_solar_material_leaps_off_the_left_side_of_the_sun_in_what%E2%80%99s_known_as_a_prominence_eruption.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "queryUsed": "solar flare prominence SDO",
+        "date": null,
+        "center": null,
+        "keywords": [],
+        "score": 84,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 4096,
+          "height": 4096
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "mercury-craters",
+      "name": "Mercury Basin & Scarps",
+      "category": "planet",
+      "renderMode": "sphere",
+      "viewMode": "optical",
+      "parallaxDepth": 0.56,
+      "localPath": "./space/mercury-craters.jpg",
+      "description": "An artist rendering of the MESSENGER spacecraft is shown passing near the crater Hokusai and its extensive system of rays. Both the monochrome and enhanced color views of Mercury were obtained during MESSENGER second Mercury flyby.",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "PIA18147",
+        "title": "MESSENGER Near Hokusai Crater Artist Concept",
+        "sourceUrl": "http://images-assets.nasa.gov/image/PIA18147/PIA18147~orig.jpg",
+        "queryUsed": "Mercury MESSENGER craters",
+        "date": "2008-10-29T23:00:00Z",
+        "center": "JPL",
+        "keywords": [
+          "Mercury",
+          "MESSENGER"
+        ],
+        "score": 100,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 3000,
+          "height": 2009
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "venus-clouds",
+      "name": "Venus Upper Cloud Deck",
+      "category": "planet",
+      "renderMode": "sphere",
+      "viewMode": "ultraviolet",
+      "parallaxDepth": 0.55,
+      "localPath": "./space/venus-clouds.jpg",
+      "description": "This Chandra image, the first x-ray image ever made of Venus, shows a half crescent due to the relative orientation of the Sun, Earth, and Venus. The x-rays are produced by fluorescent radiation from oxygen and other atoms in the atmosphere between 120 and 140 kilometers above the surface of the planet. In contrast, the optical light from Venus is caused by the reflection from clouds 50 to 70 kilometers above the surface.",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "0301101",
+        "title": "History of Chandra X-Ray Observatory",
+        "sourceUrl": "http://images-assets.nasa.gov/image/0301101/0301101~orig.jpg",
+        "queryUsed": "Venus clouds atmosphere",
+        "date": "2001-01-10T00:00:00Z",
+        "center": "MSFC",
+        "keywords": [
+          "Chandra",
+          "Venus"
+        ],
+        "score": 104,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 3000,
+          "height": 2641
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "mars-globe",
+      "name": "Mars Hemispheres & Canyons",
+      "category": "planet",
+      "renderMode": "sphere",
+      "viewMode": "optical",
+      "parallaxDepth": 0.56,
+      "localPath": "./space/mars-globe.jpg",
+      "description": "This Mars Global Surveyor (MGS) Mars Orbiter Camera (MOC) image shows a high resolution view of a surface composed almost entirely of eroded, exposed sedimentary rock in the Sinus Meridiani region of Mars. If one could vacuum up all of the dark sand and dust that covers the rocks at the Mars Exploration Rover, Opportunity, site, one might find a surface similar to that shown here. Note, just right of center, the occurrence of a circular feature. This is the site of a filled and buried meteor impact crater. Filled and buried craters are common among the sedimentary rocks of the Meridiani region.  Location near: 1.5°N, 359.4°W Image width: ~3 km (~1.9 mi) Illumination from: upper left Season: Northern Summer   http://photojournal.jpl.nasa.gov/catalog/PIA07887",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "PIA07887",
+        "title": "Meridiani Complexity",
+        "sourceUrl": "http://images-assets.nasa.gov/image/PIA07887/PIA07887~orig.jpg",
+        "queryUsed": "Mars global view orbiter surface",
+        "date": "2005-04-27T00:00:00Z",
+        "center": "JPL",
+        "keywords": [
+          "Mars Global Surveyor (MGS)",
+          "Mars",
+          "Sinus Meridiani"
+        ],
+        "score": 76,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 2048,
+          "height": 1408
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "mars-valles-marineris",
+      "name": "Valles Marineris & Dunes",
+      "category": "planet",
+      "renderMode": "blend",
+      "viewMode": "infrared",
+      "parallaxDepth": 0.58,
+      "localPath": "./space/mars-valles-marineris.jpg",
+      "description": "Sand dunes often accumulate in the floors of craters. In this region of Lyot Crater NASA's Mars Reconnaissance Orbiter (MRO) shows a field of classic barchan dunes.  Just to the south of the group of barchan dunes is one large dune with a more complex structure. This particular dune, appearing like turquoise blue in enhanced color, is made of finer material and/or has a different composition than the surrounding.  https://photojournal.jpl.nasa.gov/catalog/PIA22512",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "PIA22512",
+        "title": "Once in a Blue Dune",
+        "sourceUrl": "http://images-assets.nasa.gov/image/PIA22512/PIA22512~orig.jpg",
+        "queryUsed": "Mars dunes craters orbiter",
+        "date": "2018-06-11T00:00:00Z",
+        "center": "JPL",
+        "keywords": [
+          "Mars Reconnaissance Orbiter (MRO)",
+          "Mars",
+          "HiRISE"
+        ],
+        "score": 88,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 2880,
+          "height": 1800
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "jupiter-system",
+      "name": "Jupiter Cloud Belts & Storms",
+      "category": "planet",
+      "renderMode": "sphere",
+      "viewMode": "optical",
+      "parallaxDepth": 0.55,
+      "localPath": "./space/jupiter-system.jpg",
+      "description": "This Chandra image of Jupiter shows concentrations of aurora x-rays near the north and south poles due to a single `hot spot' that pulsates with a period of 45 minutes, similar to high-latitude radio pulsation previously detected by NASA's Galileo and Cassini spacecraft. Previous x-ray detections of Jupiter have been made with other x-ray telescopes, but did not reveal that the sources of the x-rays, energetic oxygen and sulfur ions, would be located so near the poles. Previous theories held that ions were mostly coming from Jupiter's moon, lo. Chandra's ability to pinpoint the source of the x-rays discards this theory since ions coming from near lo's orbit carnot reach the observed high latitudes. One possibility is that particles flowing out from the Sun are captured in the outer regions of Jupiter's magnetic field, then accelerated and directed toward its magnetic pole. Once captured, the ions would bounce back and forth in the magnetic field from Jupiter's north pole to the south pole in an oscillating motion that could explain the pulsation.",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "0301100",
+        "title": "History of Chandra X-Ray Observatory",
+        "sourceUrl": "http://images-assets.nasa.gov/image/0301100/0301100~orig.jpg",
+        "queryUsed": "Jupiter Cassini",
+        "date": "2000-12-18T00:00:00Z",
+        "center": "MSFC",
+        "keywords": [
+          "Chandra",
+          "Jupiter"
+        ],
+        "score": 100,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 3000,
+          "height": 3000
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "europa-ice-crust",
+      "name": "Europa Fractured Ice Shell",
+      "category": "moon",
+      "renderMode": "sphere",
+      "viewMode": "optical",
+      "parallaxDepth": 0.57,
+      "localPath": "./space/europa-ice-crust.jpg",
+      "description": "This artist's concept depicts NASA's Europa Clipper spacecraft as it orbits Jupiter and passes over the gas giant's ice-covered moon Europa. Scheduled to arrive at Jupiter in April 2030, the mission will be the first to specifically target Europa for detailed science investigation. Europa Clipper's three main science objectives are to determine the thickness of the moon's icy shell and its interactions with the ocean below, to investigate its composition, and to characterize its geology. The mission's detailed exploration of Europa will help scientists better understand the astrobiological potential for habitable worlds beyond our planet.  https://photojournal.jpl.nasa.gov/catalog/PIA26444",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "PIA26444",
+        "title": "Europa Clipper Explores an Icy Ocean World (Artist's Concept)",
+        "sourceUrl": "http://images-assets.nasa.gov/image/PIA26444/PIA26444~orig.jpg",
+        "queryUsed": "Europa ice Jupiter moon",
+        "date": "2024-09-18T00:00:00Z",
+        "center": "JPL",
+        "keywords": [
+          "Europa Clipper",
+          "Europa"
+        ],
+        "score": 104,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 1000,
+          "height": 1000
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "saturn-rings",
+      "name": "Saturn & Ring System",
+      "category": "planet",
+      "renderMode": "blend",
+      "viewMode": "optical",
+      "parallaxDepth": 0.55,
+      "localPath": "./space/saturn-rings.jpg",
+      "description": "Titan and Saturn have very few things in common, but a hazy appearance is one feature they share. Although their faces seem similar in images like this, appearances can be misleading.  Both Saturn and Titan have thick atmospheres, in a relative sense. But Saturn is a gas giant, covered in clouds, with no solid surface to speak of. Titan's atmosphere is a blanket of dense haze -- a photochemical smog -- surrounding an icy, solid body. Even their atmospheric compositions are different; Saturn is mostly hydrogen and helium with clouds of water, ammonia and ammonium hydrosulfide. Titan's atmosphere is primarily nitrogen and methane, with occasional methane clouds.  This view looks toward Saturn from the unilluminated side of the rings, 0.3 degrees below the ring plane. The image was taken in visible green light with the Cassini spacecraft wide-angle camera on May 22, 2015.  The view was obtained at a distance of approximately 1.4 million miles (2.2 million kilometers) from Saturn. Image scale is 81 miles (130 kilometers) per pixel.  http://photojournal.jpl.nasa.gov/catalog/PIA18335",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "PIA18335",
+        "title": "Veiled Worlds",
+        "sourceUrl": "http://images-assets.nasa.gov/image/PIA18335/PIA18335~orig.jpg",
+        "queryUsed": "Saturn Cassini rings",
+        "date": "2015-09-28T14:19:29Z",
+        "center": "JPL",
+        "keywords": [
+          "Titan",
+          "Cassini-Huygens",
+          "Saturn",
+          "Rings"
+        ],
+        "score": 100,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 1020,
+          "height": 811
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "titan-haze",
+      "name": "Titan & Enceladus",
+      "category": "moon",
+      "renderMode": "sphere",
+      "viewMode": "infrared",
+      "parallaxDepth": 0.56,
+      "localPath": "./space/titan-haze.jpg",
+      "description": "This artist concept shows a possible model of Titan internal structure that incorporates data from NASA Cassini spacecraft. A model of Cassini is shown making a targeted flyby over Titan cloudtops; Saturn and Enceladus appear at upper right.",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "PIA14445",
+        "title": "Layers of Titan Artist Concept",
+        "sourceUrl": "http://images-assets.nasa.gov/image/PIA14445/PIA14445~orig.jpg",
+        "queryUsed": "Enceladus Titan Cassini",
+        "date": "2014-03-15T23:00:01Z",
+        "center": "JPL",
+        "keywords": [
+          "Titan",
+          "Cassini-Huygens"
+        ],
+        "score": 104,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 2780,
+          "height": 1836
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "carina-nebula",
+      "name": "Carina Nebula (Cosmic Cliffs)",
+      "category": "nebula",
+      "renderMode": "blend",
+      "viewMode": "infrared",
+      "parallaxDepth": 0.45,
+      "localPath": "./space/carina-nebula.jpg",
+      "description": "The image captured by NASA’s James Webb Space Telescope of the star-forming region called NGC 3324 in the Carina Nebula is seen on a screen as members of the media and guests watch the broadcast releasing the first full-color images from NASA’s James Webb Space Telescope, Tuesday, July 12, 2022, at NASA’s Goddard Space Flight Center in Greenbelt, Md.  The first full-color images and spectroscopic data from the James Webb Space Telescope, a partnership with ESA (European Space Agency) and the Canadian Space Agency (CSA), are a demonstration of the power of Webb as the telescope begins its science mission to unfold the infrared universe. Photo Credit: (NASA/Taylor Mickal)",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "NHQ202207120010",
+        "title": "JWST’s First Full-Color Images",
+        "sourceUrl": "http://images-assets.nasa.gov/image/NHQ202207120010/NHQ202207120010~orig.jpg",
+        "queryUsed": "Carina Nebula",
+        "date": "2022-07-12T00:00:00Z",
+        "center": "HQ",
+        "keywords": [
+          "Canadian Space Agency (CSA)",
+          "ESA (European Space Agency)",
+          "Goddard Space Flight Center",
+          "Greenbelt",
+          "James Webb Space Telescope (JWST)",
+          "Maryland",
+          "Northrop Grumman",
+          "Space Telescope Science Institute (STScI)"
+        ],
+        "score": 112,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 5745,
+          "height": 3830
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "orion-nebula",
+      "name": "Orion Nebula (M42)",
+      "category": "nebula",
+      "renderMode": "blend",
+      "viewMode": "optical",
+      "parallaxDepth": 0.45,
+      "localPath": "./space/orion-nebula.jpg",
+      "description": "NASA image release July 13, 2010  To view a video of this image go to: <a href=\"http://www.flickr.com/photos/gsfc/4790394066/\">www.flickr.com/photos/gsfc/4790394066/</a> and here: <a href=\"http://www.flickr.com/photos/gsfc/4789786191/\">www.flickr.com/photos/gsfc/4789786191/</a>  A colourful star-forming region is featured in this stunning new NASA/ESA Hubble Space Telescope image of NGC 2467. Looking like a roiling cauldron of some exotic cosmic brew, huge clouds of gas and dust are sprinkled with bright blue hot young stars.  Strangely shaped dust clouds, resembling spilled liquids, are silhouetted against a colourful background of glowing gas in this newly released Hubble image. The star-forming region NGC 2467 is a vast cloud of gas – mostly hydrogen – that serves as an incubator for new stars. Some of these youthful stars have emerged from the dense clouds where they were born and now shine brightly, hot and blue in this picture, but many others remain hidden.  The full beauty of this object and hints of the astrophysical processes at work within it are revealed in this super-sharp image from Hubble. Hot young stars that recently formed from the cloud are emitting fierce ultraviolet radiation that is causing the whole scene to glow while also sculpting the environment and gradually eroding the gas clouds. Studies have shown that most of the radiation comes from the single hot and brilliant massive star just above the centre of the image. Its fierce radiation has cleared the surrounding region and some of the next generation of stars are forming in the denser regions around the edge.  One of the most familiar star-forming regions is the Orion Nebula, which can be seen with the naked eye. NGC 2467 is a similar but more distant example. Such stellar nurseries can be seen out to considerable distances in the Universe, and their study is important in determining the distance and chemical composition of other galaxies. Some galaxies contain huge star-forming regions, which may contain tens of thousands of stars. Another dramatic example is the 30 Doradus region in the Large Magellanic Cloud.  NGC 2467 was discovered in the nineteenth century and lies in the southern constellation of Puppis, which represents the poop deck of Jason's fabled ship Argo from Greek mythology. NGC 2467 is thought to lie about 13 000 light-years from Earth.  The picture was created from images taken with the Wide Field Channel of the Advanced Camera for Surveys through three different filters (F550M, F660N and F658N, shown in blue, green and red respectively). These data were taken in 2004.  The Hubble Space Telescope is a project of international cooperation between ESA and NASA.  Credit: NASA, ESA and Orsola De Marco (Macquarie University)  <b><a href=\"http://www.nasa.gov/centers/goddard/home/index.html\" rel=\"nofollow\">NASA Goddard Space Flight Center</a></b>  is home to the nation's largest organization of combined scientists, engineers and technologists that build spacecraft, instruments and new technology to study the Earth, the sun, our solar system, and the universe.",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "GSFC_20171208_Archive_e002063",
+        "title": "Hubble Snaps Sharp Image Of Cosmic Concoction",
+        "sourceUrl": "http://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002063/GSFC_20171208_Archive_e002063~orig.jpg",
+        "queryUsed": "Orion Nebula Hubble wide field",
+        "date": "2017-12-08T00:00:00Z",
+        "center": "GSFC",
+        "keywords": [
+          "Hubble Snaps Sharp Image Of Cosmic Concoction",
+          "star",
+          "space",
+          "nasa",
+          "hubble",
+          "goddardspaceflightcenter"
+        ],
+        "score": 52,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 4163,
+          "height": 4061
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "crab-nebula",
+      "name": "Crab Nebula (M1)",
+      "category": "nebula",
+      "renderMode": "blend",
+      "viewMode": "optical",
+      "parallaxDepth": 0.48,
+      "localPath": "./space/crab-nebula.jpg",
+      "description": "This image shows a composite view of the Crab nebula, an iconic supernova remnant in our Milky Way galaxy, as viewed by the Herschel Space Observatory and the Hubble Space Telescope.",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "PIA17563",
+        "title": "Crab Nebula, as Seen by Herschel and Hubble",
+        "sourceUrl": "http://images-assets.nasa.gov/image/PIA17563/PIA17563~orig.jpg",
+        "queryUsed": "Crab Nebula Hubble supernova remnant",
+        "date": "2013-12-12T21:10:50Z",
+        "center": "JPL",
+        "keywords": [
+          "Herschel Space Observatory,Hubble Space Telescope"
+        ],
+        "score": 112,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 3864,
+          "height": 3864
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "pillars-of-creation",
+      "name": "Eagle Nebula Pillars",
+      "category": "nebula",
+      "renderMode": "blend",
+      "viewMode": "infrared",
+      "parallaxDepth": 0.46,
+      "localPath": "./space/pillars-of-creation.jpg",
+      "description": "These eerie, dark, pillar-like structures are actually columns of cool interstellar hydrogen gas and dust that are also incubators for new stars. The pillars protrude from the interior wall of a dark molecular cloud like stalagmites from the floor of a cavern. They are part of the Eagle Nebula (also called M16), a nearby star-forming region 7,000 light-years away, in the constellation Serpens. The ultraviolet light from hot, massive, newborn stars is responsible for illuminating the convoluted surfaces of the columns and the ghostly streamers of gas boiling away from their surfaces, producing the dramatic visual effects that highlight the three-dimensional nature of the clouds. This image was taken on April 1, 1995 with the Hubble Space Telescope Wide Field Planetary Camera 2. The color image is constructed from three separate images taken in the light of emission from different types of atoms. Red shows emissions from singly-ionized sulfur atoms, green shows emissions from hydrogen, and blue shows light emitted by doubly-ionized oxygen atoms.",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "9514774",
+        "title": "History of Hubble Space Telescope (HST)",
+        "sourceUrl": "http://images-assets.nasa.gov/image/9514774/9514774~orig.jpg",
+        "queryUsed": "Eagle Nebula pillars Hubble",
+        "date": "1995-01-01T00:00:00Z",
+        "center": "MSFC",
+        "keywords": [
+          "Hubble Space Telescope",
+          "HST",
+          "Eagle Nebula",
+          "M16",
+          "Wide Field Planetary Camera 2"
+        ],
+        "score": 116,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 2329,
+          "height": 3000
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "whirlpool-galaxy",
+      "name": "Whirlpool Galaxy (M51)",
+      "category": "galaxy",
+      "renderMode": "blend",
+      "viewMode": "optical",
+      "parallaxDepth": 0.42,
+      "localPath": "./space/whirlpool-galaxy.jpg",
+      "description": "NASA image release January 13, 2011  <b><a href=\"http://www.flickr.com/photos/gsfc/5352962836\">These images</a></b> by NASA's Hubble Space Telescope show off two dramatically different face-on views of the spiral galaxy M51, dubbed the Whirlpool Galaxy.  <b>The image above,</b> taken in visible light, highlights the attributes of a typical spiral galaxy, including graceful, curving arms, pink star-forming regions, and brilliant blue strands of star clusters.  <b><a href=\"http://www.flickr.com/photos/gsfc/5352344517\">In the image here,</a></b> most of the starlight has been removed, revealing the Whirlpool's skeletal dust structure, as seen in near-infrared light. This new image is the sharpest view of the dense dust in M51. The narrow lanes of dust revealed by Hubble reflect the galaxy's moniker, the Whirlpool Galaxy, as if they were swirling toward the galaxy's core.  To map the galaxy's dust structure, researchers collected the galaxy's starlight by combining images taken in visible and near-infrared light. The visible-light image captured only some of the light; the rest was obscured by dust. The near-infrared view, however, revealed more starlight because near-infrared light penetrates dust. The researchers then subtracted the total amount of starlight from both images to see the galaxy's dust structure.  The red color in the near-infrared image traces the dust, which is punctuated by hundreds of tiny clumps of stars, each about 65 light-years wide. These stars have never been seen before. The star clusters cannot be seen in visible light because dense dust enshrouds them. The image reveals details as small as 35 light-years across.  Astronomers expected to see large dust clouds, ranging from about 100 light-years to more than 300 light-years wide. Instead, most of the dust is tied up in smooth and diffuse dust lanes. An encounter with another galaxy may have prevented giant clouds from forming.  Probing a galaxy's dust structure serves as an important diagnostic tool for astronomers, providing invaluable information on how the gas and dust collapse to form stars. Although Hubble is providing incisive views of the internal structure of galaxies such as M51, the planned James Webb Space Telescope (JWST) is expected to produce even crisper images.  Researchers constructed the image by combining visible-light exposures from Jan. 18 to 22, 2005, with the Advanced Camera for Surveys (ACS), and near-infrared light pictures taken in December 2005 with the Near Infrared Camera and Multi-Object Spectrometer (NICMOS).   Credit: NASA, ESA, S. Beckwith (STScI), and the Hubble Heritage Team (STScI/AURA)  The Hubble Space Telescope is a project of international cooperation between NASA and the European Space Agency. NASA's Goddard Space Flight Center manages the telescope. The Space Telescope Science Institute (STScI) conducts Hubble science operations. STScI is operated for NASA by the Association of Universities for Research in Astronomy, Inc., in Washington, D.C.  <b><a href=\"http://www.nasa.gov/centers/goddard/home/index.html\" rel=\"nofollow\">NASA Goddard Space Flight Center</a></b> enables NASA’s mission through four scientific endeavors: Earth Science, Heliophysics, Solar System Exploration, and Astrophysics. Goddard plays a leading role in NASA’s accomplishments by contributing compelling scientific knowledge to advance the Agency’s mission.  <b>Follow us on <a href=\"http://twitter.com/NASA_GoddardPix\" rel=\"nofollow\">Twitter</a></b>  <b>Join us on <a href=\"http://www.facebook.com/pages/Greenbelt-MD/NASA-Goddard/395013845897?ref=tsd\" rel=\"nofollow\">Facebook</a></b>",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "GSFC_20171208_Archive_e001925",
+        "title": "The Two-faced Whirlpool Galaxy",
+        "sourceUrl": "http://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001925/GSFC_20171208_Archive_e001925~orig.jpg",
+        "queryUsed": "Whirlpool Galaxy M51 Hubble",
+        "date": "2017-12-08T00:00:00Z",
+        "center": "GSFC",
+        "keywords": [
+          "The Two-faced Whirlpool Galaxy",
+          "heritage",
+          "nasa",
+          "hubble",
+          "twofacedwhirlpoolgalaxy"
+        ],
+        "score": 132,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 2685,
+          "height": 3617
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "sombrero-galaxy",
+      "name": "Sombrero Galaxy (M104)",
+      "category": "galaxy",
+      "renderMode": "blend",
+      "viewMode": "infrared",
+      "parallaxDepth": 0.42,
+      "localPath": "./space/sombrero-galaxy.jpg",
+      "description": "Wikimedia Commons asset: File:Sombrero Galaxy (Chandra + Hubble + Webb).jpg",
+      "sourceMetadata": {
+        "source": "wikimedia-commons",
+        "catalogId": "Sombrero Galaxy (Chandra + Hubble + Webb).jpg",
+        "title": "File:Sombrero Galaxy (Chandra + Hubble + Webb).jpg",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Sombrero_Galaxy_%28Chandra_%2B_Hubble_%2B_Webb%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "queryUsed": "Sombrero Galaxy M104 Hubble",
+        "date": null,
+        "center": null,
+        "keywords": [],
+        "score": 96,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 6000,
+          "height": 3737
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "andromeda-galaxy",
+      "name": "Andromeda Spiral (M31)",
+      "category": "galaxy",
+      "renderMode": "blend",
+      "viewMode": "infrared",
+      "parallaxDepth": 0.4,
+      "localPath": "./space/andromeda-galaxy.jpg",
+      "description": "Wikimedia Commons asset: File:The Infrared Andromeda Galaxy (M31).jpg",
+      "sourceMetadata": {
+        "source": "wikimedia-commons",
+        "catalogId": "The Infrared Andromeda Galaxy (M31).jpg",
+        "title": "File:The Infrared Andromeda Galaxy (M31).jpg",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/The_Infrared_Andromeda_Galaxy_%28M31%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "queryUsed": "Andromeda galaxy Spitzer Hubble",
+        "date": null,
+        "center": null,
+        "keywords": [],
+        "score": 84,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 6000,
+          "height": 4800
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "deep-field-cosmos",
+      "name": "Deep Field Galaxy Cluster",
+      "category": "galaxy",
+      "renderMode": "blend",
+      "viewMode": "infrared",
+      "parallaxDepth": 0.38,
+      "localPath": "./space/deep-field-cosmos.jpg",
+      "description": "Wikimedia Commons asset: File:Hubble & Webb- Galaxies IC 2163 and NGC 2207 ESA503087 - Hubble Webb Galaxies IC 2163 and NGC 2207.jpg",
+      "sourceMetadata": {
+        "source": "wikimedia-commons",
+        "catalogId": "Hubble & Webb- Galaxies IC 2163 and NGC 2207 ESA503087 - Hubble Webb Galaxies IC 2163 and NGC 2207.jpg",
+        "title": "File:Hubble & Webb- Galaxies IC 2163 and NGC 2207 ESA503087 - Hubble Webb Galaxies IC 2163 and NGC 2207.jpg",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Hubble_%26_Webb-_Galaxies_IC_2163_and_NGC_2207_ESA503087_-_Hubble_Webb_Galaxies_IC_2163_and_NGC_2207.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "queryUsed": "Hubble deep field galaxies cluster Hubble Webb telescope",
+        "date": null,
+        "center": null,
+        "keywords": [],
+        "score": 88,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 2533,
+          "height": 1944
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "voyager-interstellar",
+      "name": "Voyager & Interstellar Frontier",
+      "category": "probe",
+      "renderMode": "blend",
+      "viewMode": "optical",
+      "parallaxDepth": 0.44,
+      "localPath": "./space/voyager-interstellar.jpg",
+      "description": "This artist's concept puts solar system distances -- and the travels of NASA's Voyager 2 spacecraft -- in perspective. The scale bar is in astronomical units, with each set distance beyond 1 AU representing 10 times the previous distance. One AU is the distance from the Sun to Earth, which is about 93 million miles, or 150 million kilometers. Neptune, the most distant planet from the Sun, is about 30 AU.  Much of the solar system is actually in interstellar space. Informally, the term \"solar system\" is often used to mean the space out to the last planet. Scientific consensus, however, says the solar system goes out to the Oort Cloud, the source of the comets that swing by our sun on long time scales. Beyond the outer edge of the Oort Cloud, the gravity of other stars begins to dominate that of the Sun.  The inner edge of the main part of the Oort Cloud could be as close as 1,000 AU from our Sun. The outer edge is estimated to be around 100,000 AU.  Voyager 2, the second farthest human-made object after Voyager 1, is around 119 AU from the Sun. Indications from the scientific instruments suggest Voyager 2 passed beyond our heliosphere (the bubble of plasma the Sun blows around itself) and into interstellar space (the space between stars) in November 2018. The heliosphere has a turbulent outer boundary known as the heliosheath. The termination shock is the inner boundary of the heliosheath and the heliopause is the outer boundary, beyond which lies interstellar space. Voyager 2 crossed the termination shock at 84 AU in August 2007.  It will take about 300 years for Voyager 2 to reach the inner edge of the Oort Cloud and possibly about 30,000 years to fly beyond it.  Voyager 2 is heading away from the Sun about 36 degrees out of the ecliptic plane (plane of the planets) to the south, toward the constellations of Sagittarius and Pavo. In about 40,000 years, Voyager 2 will be closer to another star than our own Sun, coming within about 1.7 light years of a star called Ross 248, a small star in the constellation of Andromeda.  https://photojournal.jpl.nasa.gov/catalog/PIA22921",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "PIA22921",
+        "title": "Voyager 2 and the Scale of the Solar System (Artist Concept)",
+        "sourceUrl": "http://images-assets.nasa.gov/image/PIA22921/PIA22921~orig.jpg",
+        "queryUsed": "Voyager spacecraft",
+        "date": "2018-12-10T00:00:00Z",
+        "center": "JPL",
+        "keywords": [
+          "Voyager Interstellar Mission",
+          "artist concept"
+        ],
+        "score": 116,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "sputnik-orbital-dawn",
+      "name": "Sputnik & Orbital Dawn",
+      "category": "probe",
+      "renderMode": "blend",
+      "viewMode": "optical",
+      "parallaxDepth": 0.56,
+      "localPath": "./space/sputnik-orbital-dawn.jpg",
+      "description": "Wikimedia Commons asset: File:Sputnik.jpg",
+      "sourceMetadata": {
+        "source": "wikimedia-commons",
+        "catalogId": "Sputnik.jpg",
+        "title": "File:Sputnik.jpg",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Sputnik.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "queryUsed": "Sputnik satellite",
+        "date": null,
+        "center": null,
+        "keywords": [],
+        "score": 60,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 1360,
+          "height": 1024
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "star-birth-nursery",
+      "name": "Star Birth & Protostellar Nursery",
+      "category": "star-formation",
+      "renderMode": "blend",
+      "viewMode": "infrared",
+      "parallaxDepth": 0.45,
+      "localPath": "./space/star-birth-nursery.jpg",
+      "description": "What look like giant twisters are spotted by the Hubble Space Telescope (HST). These images are, in actuality, pillars of gases that are in the process of the formation of a new star. These pillars can be billions of miles in length and may have been forming for millions of years. This one formation is located in the Lagoon Nebula and was captured by the Hubble's wide field planetary camera-2 (WFPC-2). ",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "9700431",
+        "title": "History of Hubble Space Telescope (HST)",
+        "sourceUrl": "http://images-assets.nasa.gov/image/9700431/9700431~orig.jpg",
+        "queryUsed": "star formation nebula Hubble",
+        "date": "1997-01-02T00:00:00Z",
+        "center": "MSFC",
+        "keywords": [
+          "Hubble Telescope",
+          "Lagoon Nebula"
+        ],
+        "score": 104,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 784,
+          "height": 1000
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "red-dwarf-flare",
+      "name": "Red Dwarf & Stellar Flare",
+      "category": "star",
+      "renderMode": "sphere",
+      "viewMode": "infrared",
+      "parallaxDepth": 0.52,
+      "localPath": "./space/red-dwarf-flare.jpg",
+      "description": "This artist concept shows hundreds of brown dwarfs deep red, expected to be added to the population of known stars in our solar neighborhood. Our sun and other known stars appear white, yellow or red.",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "PIA13217",
+        "title": "Coolest Orbs on the Block Artist Concept",
+        "sourceUrl": "http://images-assets.nasa.gov/image/PIA13217/PIA13217~orig.jpg",
+        "queryUsed": "red dwarf star",
+        "date": "2010-06-24T20:00:02Z",
+        "center": "JPL",
+        "keywords": [
+          "Spitzer Space Telescope,Wide-field Infrared Survey Explorer WIS"
+        ],
+        "score": 120,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 3000,
+          "height": 2400
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "supernova-remnant",
+      "name": "Supernova Shockwave & Remnant",
+      "category": "supernova",
+      "renderMode": "blend",
+      "viewMode": "ultraviolet",
+      "parallaxDepth": 0.46,
+      "localPath": "./space/supernova-remnant.jpg",
+      "description": "NASA image release August 5, 2010  A beautiful new image of two colliding galaxies has been released by NASA's Great Observatories. The Antennae galaxies, located about 62 million light-years from Earth, are shown in this composite image from the Chandra X-ray Observatory (blue), the Hubble Space Telescope (gold and brown), and the Spitzer Space Telescope (red). The Antennae galaxies take their name from the long antenna-like &quot;arms,&quot; seen in wide-angle views of the system. These features were produced by tidal forces generated in the collision.  The collision, which began more than 100 million years ago and is still occurring, has triggered the formation of millions of stars in clouds of dusts and gas in the galaxies. The most massive of these young stars have already sped through their evolution in a few million years and exploded as supernovas.  The X-ray image from Chandra shows huge clouds of hot, interstellar gas that have been injected with rich deposits of elements from supernova explosions. This enriched gas, which includes elements such as oxygen, iron, magnesium, and silicon, will be incorporated into new generations of stars and planets. The bright, point-like sources in the image are produced by material falling onto black holes and neutron stars that are remnants of the massive stars. Some of these black holes may have masses that are almost one hundred times that of the Sun.  The Spitzer data show infrared light from warm dust clouds that have been heated by newborn stars, with the brightest clouds lying in the overlapping region between the two galaxies. The Hubble data reveal old stars and star-forming regions in gold and white, while filaments of dust appear in brown. Many of the fainter objects in the optical image are clusters containing thousands of stars.  The Chandra image was taken in December 1999. The Spitzer image was taken in December 2003. The Hubble image was taken in July 2004, and February 2005.   Credit: NASA, ESA, SAO, CXC, JPL-Caltech, and STScI  Acknowledgment: G. Fabbiano and Z. Wang (Harvard-Smithsonian CfA), and B. Whitmore (STScI)",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "A Galactic Spectacle_4862916839_o",
+        "title": "A Galactic Spectacle",
+        "sourceUrl": "http://images-assets.nasa.gov/image/A Galactic Spectacle_4862916839_o/A Galactic Spectacle_4862916839_o~orig.jpg",
+        "queryUsed": "supernova remnant Hubble",
+        "date": "2010-08-05T00:00:00Z",
+        "center": "GSFC",
+        "keywords": [
+          "Hubble",
+          "HST",
+          "Galaxy",
+          "NASA",
+          "Antennae galaxies"
+        ],
+        "score": 128,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 3545,
+          "height": 3600
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "neptune-triton-outer",
+      "name": "Neptune & Outer Ice Frontier",
+      "category": "planet",
+      "renderMode": "sphere",
+      "viewMode": "optical",
+      "parallaxDepth": 0.55,
+      "localPath": "./space/neptune-triton-outer.jpg",
+      "description": "Range :  4.86 million km (3 million mi.) This dramatic view of the crescents of Neptune and Triton was acquired by Voyager 2 approx. 3 days, 6 1/2 hours after its closest approach to Neptune.  The space craft was pluging southward at an angle of 48 degrees to the plane of the ecliptic.  This direction, combined with the current season of southern summer in the Neptune system, gives this picture its unique geometry.  The smallest detail discernible is approx. 90 km (56 mi.).  Color was produced using images taken through the narrow-angle camera's clear, orange and green filters.  Neptune does not appear as blue from this viewpoint because the forward scattering nature of its atmosphere is more important than its absorption of red light at this high phase angle (134 degrees).",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "ARC-1989-AC89-7062",
+        "title": "ARC-1989-AC89-7062",
+        "sourceUrl": "http://images-assets.nasa.gov/image/ARC-1989-AC89-7062/ARC-1989-AC89-7062~orig.jpg",
+        "queryUsed": "Neptune Voyager",
+        "date": "1989-08-29T00:00:00Z",
+        "center": "ARC",
+        "keywords": [
+          "Voyager 2"
+        ],
+        "score": 100,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 3072,
+          "height": 2048
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "uranus-rings-tilt",
+      "name": "Uranus & Ring System",
+      "category": "planet",
+      "renderMode": "sphere",
+      "viewMode": "infrared",
+      "parallaxDepth": 0.55,
+      "localPath": "./space/uranus-rings-tilt.jpg",
+      "description": "Artist: Rick Guidace This artist concept depicts the rings of Uranus in polar rotation as discovered by NASA Ames C-141 Kuiper Airborne Observatory",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "ARC-1977-AC77-1069",
+        "title": "ARC-1977-AC77-1069",
+        "sourceUrl": "http://images-assets.nasa.gov/image/ARC-1977-AC77-1069/ARC-1977-AC77-1069~orig.jpg",
+        "queryUsed": "Uranus",
+        "date": "1977-09-12T00:00:00Z",
+        "center": "ARC",
+        "keywords": [
+          "C-141",
+          "Kuiper"
+        ],
+        "score": 100,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 2048,
+          "height": 3072
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "pluto-kuiper-horizon",
+      "name": "Pluto & Kuiper Belt Horizon",
+      "category": "dwarf-planet",
+      "renderMode": "sphere",
+      "viewMode": "optical",
+      "parallaxDepth": 0.56,
+      "localPath": "./space/pluto-kuiper-horizon.jpg",
+      "description": "Wikimedia Commons asset: File:New Horizons encapsulation.jpg",
+      "sourceMetadata": {
+        "source": "wikimedia-commons",
+        "catalogId": "New Horizons encapsulation.jpg",
+        "title": "File:New Horizons encapsulation.jpg",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/New_Horizons_encapsulation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "queryUsed": "Pluto New Horizons",
+        "date": null,
+        "center": null,
+        "keywords": [],
+        "score": 60,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 2000,
+          "height": 3008
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "comet-coma-tail",
+      "name": "Comet Coma & Ion Tail",
+      "category": "comet",
+      "renderMode": "blend",
+      "viewMode": "optical",
+      "parallaxDepth": 0.5,
+      "localPath": "./space/comet-coma-tail.jpg",
+      "description": "With the help of NASA Spitzer Space Telescope, astronomers have discovered that what was thought to be a large asteroid called Don Quixote is in fact a comet.",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "PIA17443",
+        "title": "Spitzer Spies a Comet Coma and Tail",
+        "sourceUrl": "http://images-assets.nasa.gov/image/PIA17443/PIA17443~orig.jpg",
+        "queryUsed": "comet space",
+        "date": "2013-09-10T20:13:49Z",
+        "center": "JPL",
+        "keywords": [
+          "Comet",
+          "Spitzer Space Telescope"
+        ],
+        "score": 104,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 2400,
+          "height": 2400
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "black-hole-jet",
+      "name": "Active Core & Relativistic Jet",
+      "category": "black-hole",
+      "renderMode": "blend",
+      "viewMode": "ultraviolet",
+      "parallaxDepth": 0.4,
+      "localPath": "./space/black-hole-jet.jpg",
+      "description": "This image from NASA's Spitzer Space Telescope shows the elliptical galaxy Messier 87 (M87), the home galaxy of the supermassive black hole recently imaged by the Event Horizon Telescope (EHT). Spitzer's infrared view shows a faint trace of a jet of material spewing to the right of the galaxy - a feature that was previously one key indicator that a supermassive black hole lived at the galaxy's center.  More prominent in the image is the shockwave created by that jet. The inset in the image below shows a close-up view of the shockwave on the right side of the galaxy, as well as the shockwave from a second jet traveling to the left of the galaxy.  Located about 55 million light-years from Earth, M87 has been a subject of astronomical study for more than 100 years and has been imaged by many NASA observatories, including the Hubble Space Telescope, the Chandra X-ray Observatory and NuSTAR. In 1918, astronomer Heber Curtis first noticed \"a curious straight ray\" extending from the galaxy's center. This bright jet (which appears to extend to the right of the galaxy) is visible in multiple wavelengths of light, from radio waves through X-rays. The jet is produced by a disk of material spinning rapidly around the black hole, and spewing in opposite directions away from the galaxy. When the particles in the jet impact the interstellar medium (the sparse material filling the space between stars in M87), they create a shockwave that radiates in infrared and radio wavelengths of light, but not visible light.  The jet on the right is traveling almost directly toward Earth, and its brightness is amplified due to its high speed in our direction. But the jet's trajectory is just slightly offset from our line of sight with the galaxy, so we can still see some of the length of the jet. The shockwave begins around the point where the jet appears to curve down, highlighting the regions where the fast-moving particles are colliding with gas in the galaxy and slowing down.  There is also a second jet on the left that is moving so rapidly away from us it is rendered invisible at all wavelengths. But the shockwave it creates in the interstellar medium can still be seen here. In the Spitzer image, the shockwave is on the left side of the galaxy and looks like an inverted letter \"C.\"   Scientists are still striving for a solid theoretical understanding of how inflowing gas around black holes creates outflowing jets.  Infrared light at wavelengths of 3.6 and 4.5 microns are rendered in blue and green, showing the distribution of stars, while dust features that glow brightly at 8.0 microns are shown in red. The image was taken during Spitzer's initial \"cold\" mission.  https://photojournal.jpl.nasa.gov/catalog/PIA23122",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "PIA23122",
+        "title": "Spitzer Captures Messier 87",
+        "sourceUrl": "http://images-assets.nasa.gov/image/PIA23122/PIA23122~orig.jpg",
+        "queryUsed": "black hole jet galaxy",
+        "date": "2019-04-25T00:00:00Z",
+        "center": "JPL",
+        "keywords": [
+          "Spitzer Space Telescope",
+          "Messier 87"
+        ],
+        "score": 144,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 3226,
+          "height": 1814
+        }
+      },
+      "status": "downloaded"
+    },
+    {
+      "id": "colliding-galaxies",
+      "name": "Colliding & Merging Galaxies",
+      "category": "galaxy",
+      "renderMode": "blend",
+      "viewMode": "optical",
+      "parallaxDepth": 0.41,
+      "localPath": "./space/colliding-galaxies.jpg",
+      "description": "NASA image release August 5, 2010  A beautiful new image of two colliding galaxies has been released by NASA's Great Observatories. The Antennae galaxies, located about 62 million light-years from Earth, are shown in this composite image from the Chandra X-ray Observatory (blue), the Hubble Space Telescope (gold and brown), and the Spitzer Space Telescope (red). The Antennae galaxies take their name from the long antenna-like &quot;arms,&quot; seen in wide-angle views of the system. These features were produced by tidal forces generated in the collision.  The collision, which began more than 100 million years ago and is still occurring, has triggered the formation of millions of stars in clouds of dusts and gas in the galaxies. The most massive of these young stars have already sped through their evolution in a few million years and exploded as supernovas.  The X-ray image from Chandra shows huge clouds of hot, interstellar gas that have been injected with rich deposits of elements from supernova explosions. This enriched gas, which includes elements such as oxygen, iron, magnesium, and silicon, will be incorporated into new generations of stars and planets. The bright, point-like sources in the image are produced by material falling onto black holes and neutron stars that are remnants of the massive stars. Some of these black holes may have masses that are almost one hundred times that of the Sun.  The Spitzer data show infrared light from warm dust clouds that have been heated by newborn stars, with the brightest clouds lying in the overlapping region between the two galaxies. The Hubble data reveal old stars and star-forming regions in gold and white, while filaments of dust appear in brown. Many of the fainter objects in the optical image are clusters containing thousands of stars.  The Chandra image was taken in December 1999. The Spitzer image was taken in December 2003. The Hubble image was taken in July 2004, and February 2005.   Credit: NASA, ESA, SAO, CXC, JPL-Caltech, and STScI  Acknowledgment: G. Fabbiano and Z. Wang (Harvard-Smithsonian CfA), and B. Whitmore (STScI)",
+      "sourceMetadata": {
+        "source": "nasa",
+        "catalogId": "A Galactic Spectacle_4862916839_o",
+        "title": "A Galactic Spectacle",
+        "sourceUrl": "http://images-assets.nasa.gov/image/A Galactic Spectacle_4862916839_o/A Galactic Spectacle_4862916839_o~orig.jpg",
+        "queryUsed": "colliding galaxies Hubble",
+        "date": "2010-08-05T00:00:00Z",
+        "center": "GSFC",
+        "keywords": [
+          "Hubble",
+          "HST",
+          "Galaxy",
+          "NASA",
+          "Antennae galaxies"
+        ],
+        "score": 140,
+        "curatedApproved": false,
+        "dimensions": {
+          "width": 3545,
+          "height": 3600
+        }
+      },
+      "status": "downloaded"
+    }
+  ]
+}
