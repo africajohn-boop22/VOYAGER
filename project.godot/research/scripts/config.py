@@ -118,6 +118,19 @@ def load_collector_config(path: str | Path | None = None) -> dict[str, Any]:
     if not isinstance(cache_path, str) or not cache_path.strip():
         raise ConfigError("cache.path must be a non-empty string")
 
+    # Canonical research database (R3.1). Optional so older configs keep working;
+    # a default path is applied below.
+    database = config.get("database")
+    if database is None:
+        database = {}
+        config["database"] = database
+    if not isinstance(database, dict):
+        raise ConfigError("collector config 'database' must be an object")
+    db_path = database.get("path", "research/database/research.sqlite")
+    if not isinstance(db_path, str) or not db_path.strip():
+        raise ConfigError("database.path must be a non-empty string")
+    database.setdefault("path", db_path)
+
     # Normalize optional R2 values so consumers do not repeat defaults.
     http.setdefault("min_request_interval_seconds", min_interval)
     http.setdefault("max_response_bytes", max_response_bytes)
@@ -129,3 +142,8 @@ def load_collector_config(path: str | Path | None = None) -> dict[str, Any]:
 def collector_cache_path(config: dict[str, Any]) -> Path:
     """Return the absolute path of the HTTP cache configured for the client."""
     return resolve_project_path(config["cache"]["path"])
+
+
+def collector_database_path(config: dict[str, Any]) -> Path:
+    """Return the absolute path of the canonical research database."""
+    return resolve_project_path(config["database"]["path"])

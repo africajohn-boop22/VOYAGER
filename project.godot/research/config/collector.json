@@ -15,6 +15,9 @@
     "ttl_days": 30,
     "path": "research/cache/http_cache.sqlite"
   },
+  "database": {
+    "path": "research/database/research.sqlite"
+  },
   "collection": {
     "batch_size": 500,
     "raw_storage_strategy": "individual",

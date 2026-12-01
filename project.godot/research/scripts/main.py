@@ -22,6 +22,9 @@ def main():
     
     # Export command
     export_parser = subparsers.add_parser("export", help="Generate exports from the database")
+
+    # Upgrade database command
+    upgrade_parser = subparsers.add_parser("upgrade-database", help="Upgrade the research database schema")
     
     args = parser.parse_args()
     
@@ -35,6 +38,17 @@ def main():
     elif args.command == "export":
         logger.info("Starting export generation...")
         logger.warning("Exporters are not implemented yet (R6+).")
+    elif args.command == "upgrade-database":
+        from research_db import upgrade_database, default_database_path
+        db_path = default_database_path()
+        logger.info("Upgrading database: %s", db_path)
+        report = upgrade_database(db_path)
+        if report.get("ok"):
+            logger.info("Upgrade complete. Version: %s -> %s", report.get("pre_version"), report.get("post_version"))
+            if report.get("backup_path"):
+                logger.info("Backup: %s", report["backup_path"])
+        else:
+            logger.error("Upgrade failed: %s", report.get("error"))
     else:
         parser.print_help()
 

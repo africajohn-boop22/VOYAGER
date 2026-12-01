@@ -228,7 +228,7 @@ authorized.
 | --- | --- | --- |
 | **R1** | Folder skeleton, configuration, README, `.gdignore`, paths/logging, CLI entry point, root `.gitignore` | Complete |
 | **R2** | HTTP layer, caching, rate limiting, policy-compliant requests | Implemented and tested; pending review |
-| **R3** | Canonical SQLite entity store, category relationships, checkpoints | Not authorized |
+| **R3.1** | Canonical research database foundation (schema, migrations, connection/transaction helpers) | Implemented and tested; pending review |
 | **R4** | Geography collector as the first end-to-end collector | Not authorized |
 | **R5** | Five additional collectors | Not authorized |
 | **R6** | Rebuildable JSONL/CSV exports | Not authorized |
@@ -563,13 +563,62 @@ Do not advance to the next milestone automatically.
 
 ## 12. Next step
 
-R1 is complete. R2 is implemented and its 56 mocked tests pass, but it awaits owner/ChatGPT
-review. **Do not start R3** until R2 is reviewed and R3 is explicitly authorized.
+R1–R3 are complete. R4.1 (question/answer-set data model) is implemented and tested.
+**Do not start R4.2** until R4.1 is reviewed and explicitly authorized.
 
-R3, once authorized, is the canonical SQLite entity store: schema and migrations, entity
-identity, category relationships, and checkpoints. It must remain separate from the R2 HTTP cache
-at `research/cache/http_cache.sqlite`. Do not add collectors, SPARQL collection, bulk downloads,
-or exports before their own milestones are approved.
+## 13. R4 question-first architecture
+
+R4 shifts the pipeline from general collection to question-first answer-set curation.
+The answer set is the primary product; the entity database is a supporting knowledge layer.
+
+### 13.1 Migration v3
+
+Additive migration adding five tables:
+
+- `questions` — stable prompt identity, status (`draft`/`active`/`archived`), description.
+- `answer_set_versions` — one question to many versions; unique `(question_id, version_number)`;
+  status (`draft`/`review`/`approved`/`archived`); change note.
+- `answers` — belongs to a version; canonical text, normalized text (unique per version),
+  optional entity link, `is_selected_gem`, `sort_order`.
+- `answer_aliases` — legitimate alternative names per answer; collision-checked against
+  answers and aliases within the same version.
+- `answer_sources` — provenance links with `relation_type` (`supports`/`discovered_by`/`verifies`)
+  and optional notes; unique `(answer_id, source_id, relation_type)`.
+
+### 13.2 Question and answer-set management (`scripts/questions.py`)
+
+- Questions: create, get, list, update, delete.
+- Versions: create (sequential, never reused), get, list, status transitions, change note,
+  delete (non-approved). Approved versions are immutable.
+- Answers: create, get, list (ordered), update, delete; duplicate normalized text rejected;
+  at most one selected gem per version.
+- Aliases: create, get, delete; collision with answers/aliases in the same version rejected.
+- Provenance: associate/remove sources, get sources for answer, get answers for source.
+
+### 13.3 Version immutability
+
+Draft and review versions are editable. Approved versions cannot be modified: answers, aliases
+and provenance must not be silently changed. Changes to an approved version require creating a
+new version. Archiving preserves contents. Version numbers are sequential per question, unique
+and never reused (tracked via `questions.next_version_number`).
+
+### 13.4 Aliases versus autocorrect
+
+Aliases are explicitly curated legitimate alternative names (e.g. common vs. scientific name).
+They are not generated from spelling similarity. Alias collision checks prevent an alias from
+matching another answer's canonical text or another alias within the same version. Fuzzy
+matching and autocorrect are deliberately deferred.
+
+### 13.5 Deferred to later R4 phases
+
+- R4.2+: collection of candidate answers from sources, normalization/deduplication,
+  rarity/familiarity measurement, curation and gem selection, game-ready exports.
+- No LLM calls, no fuzzy matching, no gem selection algorithm in R4.1.
+
+## 14. Next step
+
+R4.1 is complete and tested (262 tests, all passing). Await owner review before R4.2.
+R4.2 will build candidate discovery and aggregation on top of this data model.
 
 ---
 

@@ -12,8 +12,9 @@ EXPORTS_DIR = DATA_DIR / "exports"
 CACHE_DIR = RESEARCH_ROOT / "cache"
 CHECKPOINTS_DIR = RESEARCH_ROOT / "checkpoints"
 LOGS_DIR = RESEARCH_ROOT / "logs"
+DATABASE_DIR = RESEARCH_ROOT / "database"
 
 def ensure_dirs():
     """Ensure all required directories exist."""
-    for path in [CONFIG_DIR, RAW_DIR, PROCESSED_DIR, EXPORTS_DIR, CACHE_DIR, CHECKPOINTS_DIR, LOGS_DIR]:
+    for path in [CONFIG_DIR, RAW_DIR, PROCESSED_DIR, EXPORTS_DIR, CACHE_DIR, CHECKPOINTS_DIR, LOGS_DIR, DATABASE_DIR]:
         path.mkdir(parents=True, exist_ok=True)
